@@ -1096,6 +1096,286 @@
       margin-top: 1px;
     }
 
+    .data-summary-stat.span-2 {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .data-summary-stat.span-2 strong {
+      margin-top: 0;
+    }
+
+    .circuit-history-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+    }
+
+    .circuit-progress-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .circuit-progress-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+    }
+
+    .circuit-progress-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .circuit-progress-val.complete {
+      color: var(--success);
+    }
+
+    .circuit-history-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .wh-section-label {
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 12px 0 6px 0;
+    }
+
+    .wh-section-label:first-child {
+      margin-top: 0;
+    }
+
+    .wh-card {
+      width: 100%;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .wh-card:active {
+      transform: scale(0.985);
+    }
+
+    .wh-card:hover {
+      border-color: var(--accent);
+    }
+
+    .wh-card.live {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .wh-card-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wh-card-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .wh-card-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wh-card-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .wh-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .wh-badge.accent {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+      color: var(--accent);
+    }
+
+    .wh-badge.safe {
+      background: var(--success-soft);
+      border-color: color-mix(in srgb, var(--success) 38%, transparent);
+      color: var(--success);
+    }
+
+    .wh-badge.warn {
+      background: var(--warning-soft);
+      border-color: color-mix(in srgb, var(--warning) 38%, transparent);
+      color: var(--warning);
+    }
+
+    .wh-chevron {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .wh-detail-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .wh-list {
+      border-top: 1px solid var(--border-color);
+      margin-top: 6px;
+    }
+
+    .wh-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 2px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.82rem;
+    }
+
+    .wh-row.skipped {
+      opacity: 0.56;
+    }
+
+    .wh-row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wh-status-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .wh-status-icon.done {
+      background: var(--success);
+      color: var(--success-text);
+      border-color: var(--success);
+    }
+
+    .wh-status-icon.partial {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .wh-ex-name {
+      font-weight: 700;
+      font-size: 0.83rem;
+      line-height: 1.3;
+    }
+
+    .wh-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .wh-sets-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .wh-sets-pill.done {
+      color: var(--success);
+    }
+
+    .wh-log-pill {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wh-detail-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .wh-del-btn {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+    }
+
+    .wh-del-btn.armed {
+      background: color-mix(in srgb, var(--danger) 14%, transparent);
+      border-color: var(--danger);
+    }
+
+    .wh-empty {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 18px 10px 8px 10px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1422,6 +1702,17 @@
           <div style="font-size:0.81rem; color:var(--text-secondary);" id="workout-focus-banner"></div>
         </div>
 
+        <div class="card circuit-history-bar" id="circuit-history-bar">
+          <div class="circuit-progress-meta">
+            <span class="circuit-progress-label" id="circuit-progress-label">Session Progress</span>
+            <span class="circuit-progress-val" id="circuit-progress-val">0 / 20 sets completed</span>
+          </div>
+          <div class="circuit-history-actions">
+            <button class="btn-secondary" data-action="open-workout-history" id="open-workout-history-btn" aria-haspopup="dialog">🕘 History</button>
+            <button class="btn-primary" data-action="save-workout-history" id="save-workout-history-btn">✓ Save Workout</button>
+          </div>
+        </div>
+
         <div id="workout-circuit-container"></div>
       </section>
 
@@ -1619,6 +1910,7 @@
         <div class="data-summary-stat">Exercise Logs<strong id="data-stat-logs">0</strong></div>
         <div class="data-summary-stat">Habits Checked<strong id="data-stat-habits">0</strong></div>
         <div class="data-summary-stat">Milestones Done<strong id="data-stat-milestones">0</strong></div>
+        <div class="data-summary-stat span-2">Workouts Saved<strong id="data-stat-workouts">0</strong></div>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
@@ -1673,6 +1965,25 @@
       <button class="btn-primary" data-action="close-modal" data-modal="celebration-modal" style="width:100%; justify-content:center;">
         Keep Striding 🚀
       </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 5: WORKOUT HISTORY & COMPLETED SUMMARY
+       ======================================================================== -->
+  <div class="modal-backdrop" id="workout-history-modal" role="dialog" aria-modal="true" aria-labelledby="workout-history-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <button class="btn-secondary" data-action="workout-history-back" id="wh-back-btn" style="display:none; padding:5px 10px; min-height:32px;" aria-label="Back to workout history list">← Back</button>
+          <div style="min-width:0;">
+            <h3 id="workout-history-modal-title" style="margin:0; font-size:1rem;">🕘 Workout History</h3>
+            <div id="workout-history-modal-sub" style="font-size:0.72rem; color:var(--text-secondary); display:none;"></div>
+          </div>
+        </div>
+        <button class="close-btn" data-action="close-modal" data-modal="workout-history-modal" aria-label="Close workout history">✕</button>
+      </div>
+      <div id="workout-history-body"></div>
     </div>
   </div>
 
@@ -2187,6 +2498,7 @@
         waistHistory: [],
         completedSets: {},
         exerciseLogs: {},
+        workoutHistory: [],
         mealIndices: { breakfast: 0, lunch: 0, dinner: 0, hydration: 0 },
         lockedMeals: {},
         checkedGroceries: {},
@@ -2201,6 +2513,16 @@
       const VALID_WAIST_TAGS = new Set(['mon', 'sun', 'checkin']);
       const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
       const FOCUS_SHORT_LABELS = { mon: 'Mon', wed: 'Wed', sat: 'Sat' };
+      const FOCUS_FULL_LABELS = {
+        mon: 'Mon — Crisp Form',
+        wed: 'Wed — Slow Tempo',
+        sat: 'Sat — Progressive Overload'
+      };
+      const SHOULDER_LABELS = {
+        good: 'Feeling Good',
+        tight: 'Mild Tightness',
+        protect: 'Protect Mode'
+      };
       const LEGACY_EXERCISE_IDS = new Set();
       WORKOUT_SUPERSETS.forEach(group => {
         group.exercises.forEach(ex => {
@@ -2329,6 +2651,58 @@
         return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
       }
 
+      function sanitizeWorkoutHistory(arr) {
+        if (!Array.isArray(arr)) return [];
+        const byId = new Map();
+        arr.forEach(item => {
+          if (!isPlainObject(item)) return;
+          const date = typeof item.date === 'string' ? item.date.trim() : '';
+          if (!isValidISODate(date)) return;
+          const focus = VALID_FOCUS.has(item.focus) ? item.focus : 'mon';
+          const rawId = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `wh_${date}_${focus}`;
+          if (!isSafeKey(rawId)) return;
+          const shoulderMode = VALID_SHOULDER.has(item.shoulderMode) ? item.shoulderMode : 'good';
+          const deloadMode = item.deloadMode === true;
+          const rawEx = Array.isArray(item.exercises) ? item.exercises : [];
+          const exercises = [];
+          rawEx.forEach(ex => {
+            if (!isPlainObject(ex)) return;
+            const id = typeof ex.id === 'string' ? ex.id.trim() : '';
+            const name = typeof ex.name === 'string' ? ex.name.trim() : '';
+            if (!id || !name) return;
+            const setsTotal = Math.max(1, Math.min(20, Math.floor(Number(ex.setsTotal) || 1)));
+            const setsDone = Math.max(0, Math.min(setsTotal, Math.floor(Number(ex.setsDone) || 0)));
+            exercises.push({
+              id,
+              name,
+              swapped: ex.swapped === true,
+              setsDone,
+              setsTotal,
+              wt: ex.wt != null ? String(ex.wt) : '',
+              reps: ex.reps != null ? String(ex.reps) : ''
+            });
+          });
+          if (!exercises.length) return;
+          const setsCompleted = exercises.reduce((acc, e) => acc + e.setsDone, 0);
+          const setsTotal = exercises.reduce((acc, e) => acc + e.setsTotal, 0);
+          byId.set(rawId, {
+            id: rawId,
+            date,
+            focus,
+            shoulderMode,
+            deloadMode,
+            setsCompleted,
+            setsTotal,
+            exercises
+          });
+        });
+        return Array.from(byId.values()).sort((a, b) => {
+          const cmp = b.date.localeCompare(a.date);
+          if (cmp !== 0) return cmp;
+          return b.id.localeCompare(a.id);
+        });
+      }
+
       function sanitizeState(parsed) {
         const base = cloneDefaults();
         if (!isPlainObject(parsed)) return base;
@@ -2365,6 +2739,7 @@
         base.checkedHabits = sanitizeBoolMap(parsed.checkedHabits);
         base.completedSets = sanitizeBoolMap(parsed.completedSets);
         base.exerciseLogs = sanitizeExerciseLogs(parsed.exerciseLogs, base.workoutFocus);
+        base.workoutHistory = sanitizeWorkoutHistory(parsed.workoutHistory);
         base.lockedMeals = sanitizeBoolMap(parsed.lockedMeals);
         base.checkedGroceries = sanitizeBoolMap(parsed.checkedGroceries);
         base.checkedMilestones = sanitizeBoolMap(parsed.checkedMilestones);
@@ -3085,6 +3460,7 @@
         const lEl = document.getElementById('data-stat-logs');
         const hEl = document.getElementById('data-stat-habits');
         const mEl = document.getElementById('data-stat-milestones');
+        const whEl = document.getElementById('data-stat-workouts');
 
         const nonEmptyLogs = Object.keys(state.exerciseLogs).filter(k => {
           const e = state.exerciseLogs[k];
@@ -3095,6 +3471,323 @@
         if (lEl) lEl.textContent = String(nonEmptyLogs);
         if (hEl) hEl.textContent = String(Object.keys(state.checkedHabits).filter(k => state.checkedHabits[k]).length);
         if (mEl) mEl.textContent = String(Object.keys(state.checkedMilestones).filter(k => state.checkedMilestones[k]).length);
+        if (whEl) whEl.textContent = String(state.workoutHistory.length);
+      }
+
+      function buildWorkoutSnapshot(focus, shoulderMode, deloadMode, dateStr) {
+        const f = VALID_FOCUS.has(focus) ? focus : 'mon';
+        const sMode = VALID_SHOULDER.has(shoulderMode) ? shoulderMode : 'good';
+        const useSwap = sMode === 'tight' || sMode === 'protect';
+        const isDeload = deloadMode === true;
+        const exercises = [];
+        let setsCompleted = 0;
+        let setsTotal = 0;
+        let hasAnyLog = false;
+
+        WORKOUT_SUPERSETS.forEach(group => {
+          group.exercises.forEach(raw => {
+            const isSwapped = !!(useSwap && raw.tightSwap);
+            const ex = isSwapped ? { ...raw, ...raw.tightSwap } : raw;
+            const targetSets = isDeload ? Math.max(1, Math.round(raw.defaultSets * 0.7)) : raw.defaultSets;
+            let doneCount = 0;
+            for (let s = 1; s <= targetSets; s++) {
+              if (state.completedSets[`${f}_${raw.id}_s${s}`]) doneCount++;
+            }
+            const logKey = getExerciseLogKey(f, ex);
+            const log = state.exerciseLogs[logKey] || { wt: '', reps: '' };
+            const wt = (log.wt || '').trim();
+            const reps = (log.reps || '').trim();
+            if (wt || reps) hasAnyLog = true;
+            setsCompleted += doneCount;
+            setsTotal += targetSets;
+            exercises.push({
+              id: ex.logId || ex.id,
+              name: ex.name,
+              swapped: isSwapped,
+              setsDone: doneCount,
+              setsTotal: targetSets,
+              wt,
+              reps
+            });
+          });
+        });
+
+        const date = isValidISODate(dateStr) ? dateStr : getTodayLocalISO();
+        return {
+          id: `wh_${date}_${f}`,
+          date,
+          focus: f,
+          shoulderMode: sMode,
+          deloadMode: isDeload,
+          setsCompleted,
+          setsTotal,
+          hasAnyLog,
+          exercises
+        };
+      }
+
+      function getLiveSessionSnapshots() {
+        const list = [];
+        ['mon', 'wed', 'sat'].forEach(f => {
+          const snap = buildWorkoutSnapshot(f, state.shoulderMode, state.deloadMode, getTodayLocalISO());
+          if (snap.setsCompleted > 0 || snap.hasAnyLog) {
+            list.push(snap);
+          }
+        });
+        return list;
+      }
+
+      function renderWorkoutHistoryBar() {
+        const lblEl = document.getElementById('circuit-progress-label');
+        const valEl = document.getElementById('circuit-progress-val');
+        const histBtn = document.getElementById('open-workout-history-btn');
+        const saveBtn = document.getElementById('save-workout-history-btn');
+
+        const snap = buildWorkoutSnapshot(state.workoutFocus, state.shoulderMode, state.deloadMode);
+        const focusShort = FOCUS_SHORT_LABELS[snap.focus] || 'Mon';
+        const isComplete = snap.setsTotal > 0 && snap.setsCompleted >= snap.setsTotal;
+
+        if (lblEl) lblEl.textContent = `${focusShort} Session Progress`;
+        if (valEl) {
+          valEl.textContent = isComplete
+            ? `✓ All ${snap.setsCompleted} / ${snap.setsTotal} sets done!`
+            : `${snap.setsCompleted} / ${snap.setsTotal} sets completed`;
+          valEl.classList.toggle('complete', isComplete);
+        }
+        if (histBtn) {
+          const count = state.workoutHistory.length;
+          histBtn.textContent = count > 0 ? `🕘 History (${count})` : '🕘 History';
+        }
+        if (saveBtn) {
+          const todayKey = `wh_${getTodayLocalISO()}_${snap.focus}`;
+          const savedToday = state.workoutHistory.some(w => w.id === todayKey);
+          saveBtn.textContent = savedToday ? '↻ Update Saved' : '✓ Save Workout';
+        }
+      }
+
+      function formatExerciseLogSummary(ex) {
+        const wt = (ex.wt || '').trim();
+        const reps = (ex.reps || '').trim();
+        if (wt && reps) {
+          const wtLabel = /^\d+(\.\d+)?$/.test(wt) ? `${wt} lb` : wt;
+          return `${wtLabel} × ${reps}`;
+        }
+        if (wt) return /^\d+(\.\d+)?$/.test(wt) ? `${wt} lb` : wt;
+        if (reps) return `${reps} reps`;
+        return '—';
+      }
+
+      function buildHistoryCardSubtitle(session) {
+        const doneCount = session.exercises.filter(e => e.setsDone > 0 || e.wt || e.reps).length;
+        const firstDone = session.exercises.find(e => e.setsDone > 0 || e.wt || e.reps);
+        if (!firstDone) return 'No sets recorded';
+        const cleanName = firstDone.name.replace(/^[1-3+][AB1]?\.\s*/, '');
+        const extra = doneCount > 1 ? ` + ${doneCount - 1} more` : '';
+        return `${doneCount}/${session.exercises.length} exercises • ${cleanName}${extra}`;
+      }
+
+      function renderWorkoutHistoryModal() {
+        const body = document.getElementById('workout-history-body');
+        const titleEl = document.getElementById('workout-history-modal-title');
+        const subEl = document.getElementById('workout-history-modal-sub');
+        const backBtn = document.getElementById('wh-back-btn');
+        if (!body) return;
+
+        // Detail view for either a saved workout or a live current-week focus session
+        if (activeWorkoutDetail) {
+          let session = null;
+          let isLive = false;
+          if (activeWorkoutDetail.kind === 'live') {
+            isLive = true;
+            session = buildWorkoutSnapshot(activeWorkoutDetail.focus, state.shoulderMode, state.deloadMode);
+          } else {
+            session = state.workoutHistory.find(w => w.id === activeWorkoutDetail.id) || null;
+          }
+
+          if (!session) {
+            activeWorkoutDetail = null;
+          } else {
+            if (backBtn) backBtn.style.display = 'inline-flex';
+            if (titleEl) titleEl.textContent = FOCUS_FULL_LABELS[session.focus] || 'Workout Summary';
+            if (subEl) {
+              subEl.style.display = 'block';
+              subEl.textContent = isLive ? 'Current Week • Unsaved Live Progress' : formatWaistDate(session.date);
+            }
+
+            const exCompleted = session.exercises.filter(e => e.setsDone > 0).length;
+            const pct = session.setsTotal > 0 ? Math.round((session.setsCompleted / session.setsTotal) * 100) : 0;
+
+            const tags = [];
+            if (isLive) tags.push('<span class="wh-badge accent">Live</span>');
+            if (session.deloadMode) tags.push('<span class="wh-badge warn">🔋 Deload (-30%)</span>');
+            if (session.shoulderMode === 'tight') tags.push('<span class="wh-badge warn">Mild Tightness</span>');
+            else if (session.shoulderMode === 'protect') tags.push('<span class="wh-badge warn">🛡️ Protect Mode</span>');
+            else tags.push('<span class="wh-badge safe">🛡️ Shoulder Good</span>');
+
+            const completedRows = [];
+            const skippedRows = [];
+            session.exercises.forEach(ex => {
+              const allDone = ex.setsDone >= ex.setsTotal && ex.setsTotal > 0;
+              const partial = ex.setsDone > 0 && !allDone;
+              const hasActivity = ex.setsDone > 0 || (ex.wt && ex.wt.trim()) || (ex.reps && ex.reps.trim());
+              const iconCls = allDone ? 'done' : (partial ? 'partial' : '');
+              const iconTxt = allDone ? '✓' : (partial ? '◐' : '○');
+              const swapBadge = ex.swapped ? ' <span class="wh-badge warn">Swap</span>' : '';
+              const rowHtml = `
+                <div class="wh-row ${hasActivity ? '' : 'skipped'}">
+                  <div class="wh-row-left">
+                    <span class="wh-status-icon ${iconCls}" aria-hidden="true">${iconTxt}</span>
+                    <div>
+                      <div class="wh-ex-name">${escHtml(ex.name)}${swapBadge}</div>
+                    </div>
+                  </div>
+                  <div class="wh-row-right">
+                    <span class="wh-sets-pill ${allDone ? 'done' : ''}">${ex.setsDone}/${ex.setsTotal} sets</span>
+                    <span class="wh-log-pill">${escHtml(formatExerciseLogSummary(ex))}</span>
+                  </div>
+                </div>`;
+              if (hasActivity) completedRows.push(rowHtml);
+              else skippedRows.push(rowHtml);
+            });
+
+            const listHtml = [
+              completedRows.length ? `<div class="wh-section-label">Completed (${completedRows.length})</div><div class="wh-list">${completedRows.join('')}</div>` : '',
+              skippedRows.length ? `<div class="wh-section-label" style="color:var(--text-muted);">Not Completed (${skippedRows.length})</div><div class="wh-list">${skippedRows.join('')}</div>` : ''
+            ].join('');
+
+            const isDelArmed = !isLive && armedWorkoutDeleteId === session.id;
+            const footerHtml = isLive
+              ? `<div class="wh-detail-footer">
+                  <button class="btn-secondary" data-action="workout-history-back">← All History</button>
+                  <button class="btn-primary" data-action="save-workout-from-live" data-focus="${escHtml(session.focus)}">✓ Save Snapshot</button>
+                </div>`
+              : `<div class="wh-detail-footer">
+                  <button class="btn-secondary wh-del-btn ${isDelArmed ? 'armed' : ''}" data-action="delete-workout-history" data-id="${escHtml(session.id)}">${isDelArmed ? '⚠️ Tap Again to Delete' : '🗑️ Delete'}</button>
+                  <button class="btn-secondary" data-action="close-modal" data-modal="workout-history-modal">Done</button>
+                </div>`;
+
+            body.innerHTML = `
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">${tags.join('')}</div>
+              <div class="wh-detail-stats">
+                <div class="waist-stat">
+                  <div class="waist-stat-label">Sets Done</div>
+                  <div class="waist-stat-val">${session.setsCompleted}/${session.setsTotal}</div>
+                </div>
+                <div class="waist-stat">
+                  <div class="waist-stat-label">Exercises</div>
+                  <div class="waist-stat-val">${exCompleted}/${session.exercises.length}</div>
+                </div>
+                <div class="waist-stat">
+                  <div class="waist-stat-label">Complete</div>
+                  <div class="waist-stat-val" style="color:${pct === 100 ? 'var(--success)' : 'var(--accent)'};">${pct}%</div>
+                </div>
+              </div>
+              ${listHtml}
+              ${footerHtml}`;
+            return;
+          }
+        }
+
+        // List view
+        if (backBtn) backBtn.style.display = 'none';
+        if (titleEl) titleEl.textContent = '🕘 Workout History';
+        if (subEl) {
+          subEl.style.display = 'none';
+          subEl.textContent = '';
+        }
+
+        const liveSnaps = getLiveSessionSnapshots();
+        const saved = state.workoutHistory;
+
+        if (!liveSnaps.length && !saved.length) {
+          body.innerHTML = '<p class="wh-empty">No completed workouts yet.<br />Check off sets or log weight/reps on the <strong>6+1 Circuit</strong> tab, then tap <strong>✓ Save Workout</strong> to build your history.</p>';
+          return;
+        }
+
+        let html = '';
+        if (liveSnaps.length) {
+          html += '<div class="wh-section-label">This Week (Live Progress)</div>';
+          html += liveSnaps.map(s => {
+            const full = s.setsCompleted >= s.setsTotal && s.setsTotal > 0;
+            const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Mon';
+            return `
+              <button class="wh-card live" data-action="view-live-detail" data-focus="${escHtml(s.focus)}">
+                <div class="wh-card-main">
+                  <div class="wh-card-top">
+                    <span>${escHtml(FOCUS_FULL_LABELS[s.focus] || focusShort)}</span>
+                    <span class="wh-badge accent">Live</span>
+                  </div>
+                  <div class="wh-card-sub">${escHtml(buildHistoryCardSubtitle(s))}</div>
+                </div>
+                <div class="wh-card-right">
+                  <span class="wh-badge ${full ? 'safe' : ''}">${full ? '✓ ' : ''}${s.setsCompleted}/${s.setsTotal}</span>
+                  <span class="wh-chevron" aria-hidden="true">›</span>
+                </div>
+              </button>`;
+          }).join('');
+        }
+
+        if (saved.length) {
+          html += `<div class="wh-section-label">Saved Workouts (${saved.length})</div>`;
+          html += saved.map(s => {
+            const full = s.setsCompleted >= s.setsTotal && s.setsTotal > 0;
+            const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Mon';
+            const deloadBadge = s.deloadMode ? '<span class="wh-badge warn">Deload</span>' : '';
+            const swapBadge = s.exercises.some(e => e.swapped) ? '<span class="wh-badge warn">Swap</span>' : '';
+            return `
+              <button class="wh-card" data-action="view-workout-detail" data-id="${escHtml(s.id)}">
+                <div class="wh-card-main">
+                  <div class="wh-card-top">
+                    <span>${escHtml(formatWaistDate(s.date))}</span>
+                    <span class="wh-badge accent">${escHtml(focusShort)}</span>
+                    ${deloadBadge}${swapBadge}
+                  </div>
+                  <div class="wh-card-sub">${escHtml(buildHistoryCardSubtitle(s))}</div>
+                </div>
+                <div class="wh-card-right">
+                  <span class="wh-badge ${full ? 'safe' : ''}">${full ? '✓ ' : ''}${s.setsCompleted}/${s.setsTotal}</span>
+                  <span class="wh-chevron" aria-hidden="true">›</span>
+                </div>
+              </button>`;
+          }).join('');
+        }
+
+        body.innerHTML = html;
+      }
+
+      function saveWorkoutSnapshot(focus) {
+        const snap = buildWorkoutSnapshot(focus, state.shoulderMode, state.deloadMode, getTodayLocalISO());
+        if (snap.setsCompleted === 0 && !snap.hasAnyLog) {
+          showToast('⚠️ Check off at least one set or enter weight/reps first.', 'warn');
+          return null;
+        }
+        const entry = {
+          id: snap.id,
+          date: snap.date,
+          focus: snap.focus,
+          shoulderMode: snap.shoulderMode,
+          deloadMode: snap.deloadMode,
+          setsCompleted: snap.setsCompleted,
+          setsTotal: snap.setsTotal,
+          exercises: snap.exercises
+        };
+        const idx = state.workoutHistory.findIndex(w => w.id === entry.id);
+        let updated = false;
+        if (idx >= 0) {
+          state.workoutHistory[idx] = entry;
+          updated = true;
+        } else {
+          state.workoutHistory.push(entry);
+        }
+        state.workoutHistory.sort((a, b) => {
+          const cmp = b.date.localeCompare(a.date);
+          if (cmp !== 0) return cmp;
+          return b.id.localeCompare(a.id);
+        });
+        saveState();
+        renderWorkoutHistoryBar();
+        renderDataModalSummary();
+        return { entry, updated };
       }
 
       function renderWeekTab() {
@@ -3270,6 +3963,7 @@
               ${cardsHtml}
             </div>`;
         }).join('');
+        renderWorkoutHistoryBar();
       }
 
       function renderMealsTab() {
@@ -3519,6 +4213,9 @@
       let resetWeekDisarmTimer = null;
       let armedWaistDeleteDate = null;
       let waistDeleteDisarmTimer = null;
+      let activeWorkoutDetail = null;
+      let armedWorkoutDeleteId = null;
+      let workoutDeleteDisarmTimer = null;
       let copyResetTimer = null;
       let lastFocusedEl = null;
       let modalBackdropMouseDownTarget = null;
@@ -3528,6 +4225,14 @@
         if (waistDeleteDisarmTimer) {
           clearTimeout(waistDeleteDisarmTimer);
           waistDeleteDisarmTimer = null;
+        }
+      }
+
+      function clearWorkoutDeleteArm() {
+        armedWorkoutDeleteId = null;
+        if (workoutDeleteDisarmTimer) {
+          clearTimeout(workoutDeleteDisarmTimer);
+          workoutDeleteDisarmTimer = null;
         }
       }
 
@@ -3547,6 +4252,10 @@
       function closeModal(modalId) {
         const m = document.getElementById(modalId);
         if (m) m.classList.remove('open');
+        if (modalId === 'workout-history-modal') {
+          activeWorkoutDetail = null;
+          clearWorkoutDeleteArm();
+        }
         if (modalId === 'data-modal') {
           setResetButtonIdle();
           setResetWeekButtonIdle();
@@ -3559,6 +4268,8 @@
 
       function closeAllModals() {
         document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        activeWorkoutDetail = null;
+        clearWorkoutDeleteArm();
         setResetButtonIdle();
         setResetWeekButtonIdle();
         if (lastFocusedEl) {
@@ -3747,6 +4458,8 @@
               setResetButtonIdle();
               setResetWeekButtonIdle();
               clearWaistDeleteArm();
+              clearWorkoutDeleteArm();
+              activeWorkoutDetail = null;
               closeModal('data-modal');
               renderAll();
               playSFX('shuffle');
@@ -3850,6 +4563,94 @@
             saveState();
             playSFX(state.completedSets[key] ? 'check' : 'shuffle');
             renderCircuitTab();
+            break;
+          }
+
+          case 'open-workout-history':
+            activeWorkoutDetail = null;
+            clearWorkoutDeleteArm();
+            renderWorkoutHistoryModal();
+            openModal('workout-history-modal');
+            playSFX('shuffle');
+            break;
+
+          case 'save-workout-history': {
+            const res = saveWorkoutSnapshot(state.workoutFocus);
+            if (res) {
+              playSFX('check');
+              const focusShort = FOCUS_SHORT_LABELS[res.entry.focus] || 'Workout';
+              showToast(res.updated
+                ? `↻ Updated ${focusShort} (${res.entry.setsCompleted}/${res.entry.setsTotal} sets) in history.`
+                : `✓ Saved ${focusShort} (${res.entry.setsCompleted}/${res.entry.setsTotal} sets) to history.`);
+            }
+            break;
+          }
+
+          case 'save-workout-from-live': {
+            const f = btn.getAttribute('data-focus') || state.workoutFocus;
+            const res = saveWorkoutSnapshot(f);
+            if (res) {
+              activeWorkoutDetail = { kind: 'saved', id: res.entry.id };
+              clearWorkoutDeleteArm();
+              renderWorkoutHistoryModal();
+              playSFX('check');
+              const focusShort = FOCUS_SHORT_LABELS[res.entry.focus] || 'Workout';
+              showToast(`✓ Saved ${focusShort} snapshot to history.`);
+            }
+            break;
+          }
+
+          case 'view-workout-detail': {
+            const id = btn.getAttribute('data-id');
+            if (id) {
+              activeWorkoutDetail = { kind: 'saved', id };
+              clearWorkoutDeleteArm();
+              renderWorkoutHistoryModal();
+              playSFX('shuffle');
+            }
+            break;
+          }
+
+          case 'view-live-detail': {
+            const f = btn.getAttribute('data-focus');
+            if (VALID_FOCUS.has(f)) {
+              activeWorkoutDetail = { kind: 'live', focus: f };
+              clearWorkoutDeleteArm();
+              renderWorkoutHistoryModal();
+              playSFX('shuffle');
+            }
+            break;
+          }
+
+          case 'workout-history-back':
+            activeWorkoutDetail = null;
+            clearWorkoutDeleteArm();
+            renderWorkoutHistoryModal();
+            playSFX('shuffle');
+            break;
+
+          case 'delete-workout-history': {
+            const id = btn.getAttribute('data-id');
+            if (!id) break;
+            if (armedWorkoutDeleteId !== id) {
+              armedWorkoutDeleteId = id;
+              if (workoutDeleteDisarmTimer) clearTimeout(workoutDeleteDisarmTimer);
+              workoutDeleteDisarmTimer = setTimeout(() => {
+                clearWorkoutDeleteArm();
+                renderWorkoutHistoryModal();
+              }, 3500);
+              renderWorkoutHistoryModal();
+            } else {
+              state.workoutHistory = state.workoutHistory.filter(w => w.id !== id);
+              clearWorkoutDeleteArm();
+              activeWorkoutDetail = null;
+              saveState();
+              renderWorkoutHistoryBar();
+              renderDataModalSummary();
+              renderWorkoutHistoryModal();
+              playSFX('shuffle');
+              showToast('🗑️ Saved workout removed from history.');
+            }
             break;
           }
 
@@ -4124,6 +4925,8 @@
               const parsed = JSON.parse(String(reader.result || ''));
               if (!isPlainObject(parsed)) throw new Error('Invalid JSON root');
               clearWaistDeleteArm();
+              clearWorkoutDeleteArm();
+              activeWorkoutDetail = null;
               state = sanitizeState(parsed);
               saveState();
               renderAll();
