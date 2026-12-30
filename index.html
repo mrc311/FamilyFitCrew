@@ -2,7 +2,7 @@
 <html lang="en" data-theme="midnight">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="IronStride" />
@@ -185,11 +185,40 @@
       line-height: 1.5;
       overflow-x: clip;
       min-height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    button, input, select {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--text-muted) 42%, transparent) transparent;
+    }
+
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--text-muted) 42%, transparent);
+      border-radius: 999px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    button, input, select, a, label {
       font-family: inherit;
+      touch-action: manipulation;
     }
 
     :focus-visible {
@@ -200,7 +229,22 @@
     .app-shell {
       max-width: 840px;
       margin: 0 auto;
-      padding: 14px 14px calc(96px + env(safe-area-inset-bottom)) 14px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .app-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: clip;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 14px 14px 20px 14px;
+      touch-action: pan-y;
     }
 
     /* ==========================================================================
@@ -326,16 +370,15 @@
     }
 
     .app-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      position: relative;
+      flex-shrink: 0;
       background: var(--bg-surface);
       border-top: 1px solid var(--border-color);
       display: flex;
       justify-content: space-around;
       padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
       z-index: 900;
+      box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.2);
     }
 
     .nav-tab {
@@ -366,10 +409,25 @@
     }
 
     @media (min-width: 768px) {
+      html, body {
+        height: auto;
+        overflow-y: auto;
+        overflow-x: clip;
+      }
       .app-shell {
-        padding-bottom: 36px;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        padding: 14px 14px 36px 14px;
+      }
+      .app-scroll {
+        display: contents;
+      }
+      .top-header {
+        order: 1;
       }
       .app-nav {
+        order: 2;
         position: sticky;
         top: 10px;
         bottom: auto;
@@ -378,6 +436,9 @@
         margin-bottom: 14px;
         padding: 6px;
         box-shadow: var(--shadow-card);
+      }
+      #app-main {
+        order: 3;
       }
       .nav-tab {
         flex-direction: row;
@@ -1486,6 +1547,25 @@
       padding: 8px 0;
       border-bottom: 1px solid var(--border-color);
       font-size: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .event-picker-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sound-select {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 6px 8px;
+      min-height: 36px;
+      font-size: 16px;
+      max-width: 158px;
     }
 
     .roadmap-phase {
@@ -1589,6 +1669,7 @@
   <canvas id="confetti-canvas"></canvas>
 
   <div class="app-shell">
+    <div class="app-scroll" id="app-scroll">
     <!-- ======================================================================
          HEADER
          ====================================================================== -->
@@ -1613,28 +1694,6 @@
         <span class="status-badge">🏓 Sun ~2-Hr Pickleball</span>
       </div>
     </header>
-
-    <!-- ======================================================================
-         NAVIGATION (MOBILE BOTTOM BAR / DESKTOP TOP BAR)
-         ====================================================================== -->
-    <nav class="app-nav" role="tablist" aria-label="Main Navigation">
-      <button class="nav-tab active" role="tab" id="nav-tab-week" aria-selected="true" aria-controls="tab-week" data-action="switch-tab" data-tab="tab-week">
-        <span class="nav-icon" aria-hidden="true">✅</span>
-        <span>Week</span>
-      </button>
-      <button class="nav-tab" role="tab" id="nav-tab-circuit" aria-selected="false" aria-controls="tab-circuit" data-action="switch-tab" data-tab="tab-circuit">
-        <span class="nav-icon" aria-hidden="true">🏋️</span>
-        <span>6+1 Circuit</span>
-      </button>
-      <button class="nav-tab" role="tab" id="nav-tab-meals" aria-selected="false" aria-controls="tab-meals" data-action="switch-tab" data-tab="tab-meals">
-        <span class="nav-icon" aria-hidden="true">🥗</span>
-        <span>Meals</span>
-      </button>
-      <button class="nav-tab" role="tab" id="nav-tab-roadmap" aria-selected="false" aria-controls="tab-roadmap" data-action="switch-tab" data-tab="tab-roadmap">
-        <span class="nav-icon" aria-hidden="true">📈</span>
-        <span>Roadmap</span>
-      </button>
-    </nav>
 
     <main id="app-main">
       <!-- ======================================================================
@@ -1852,6 +1911,29 @@
         <div id="roadmap-phases-container"></div>
       </section>
     </main>
+    </div>
+
+    <!-- ======================================================================
+         NAVIGATION (MOBILE BOTTOM BAR / DESKTOP TOP BAR)
+         ====================================================================== -->
+    <nav class="app-nav" role="tablist" aria-label="Main Navigation">
+      <button class="nav-tab active" role="tab" id="nav-tab-week" aria-selected="true" aria-controls="tab-week" data-action="switch-tab" data-tab="tab-week">
+        <span class="nav-icon" aria-hidden="true">✅</span>
+        <span>Week</span>
+      </button>
+      <button class="nav-tab" role="tab" id="nav-tab-circuit" aria-selected="false" aria-controls="tab-circuit" data-action="switch-tab" data-tab="tab-circuit">
+        <span class="nav-icon" aria-hidden="true">🏋️</span>
+        <span>6+1 Circuit</span>
+      </button>
+      <button class="nav-tab" role="tab" id="nav-tab-meals" aria-selected="false" aria-controls="tab-meals" data-action="switch-tab" data-tab="tab-meals">
+        <span class="nav-icon" aria-hidden="true">🥗</span>
+        <span>Meals</span>
+      </button>
+      <button class="nav-tab" role="tab" id="nav-tab-roadmap" aria-selected="false" aria-controls="tab-roadmap" data-action="switch-tab" data-tab="tab-roadmap">
+        <span class="nav-icon" aria-hidden="true">📈</span>
+        <span>Roadmap</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Live Status Toast (non-blocking announcements for timer, backup, copy, save warnings) -->
@@ -1912,23 +1994,11 @@
         <button class="theme-option" data-action="set-pack" data-pack="minimal" aria-pressed="false">✨ Minimal Click</button>
       </div>
 
-      <div style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;">Preview Sound Events:</div>
-      <div class="event-picker-row">
-        <span>Check-Off</span>
-        <button class="btn-secondary" data-action="test-event-sound" data-event="check">Test ▶</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Individual Event Sounds:</span>
+        <span id="sound-pack-mode-badge" style="font-size:0.68rem; font-weight:700; color:var(--accent);"></span>
       </div>
-      <div class="event-picker-row">
-        <span>Timer Beep</span>
-        <button class="btn-secondary" data-action="test-event-sound" data-event="beep">Test ▶</button>
-      </div>
-      <div class="event-picker-row">
-        <span>Meal Shuffle</span>
-        <button class="btn-secondary" data-action="test-event-sound" data-event="shuffle">Test ▶</button>
-      </div>
-      <div class="event-picker-row">
-        <span>100% Fanfare</span>
-        <button class="btn-secondary" data-action="test-event-sound" data-event="celebration">Test ▶</button>
-      </div>
+      <div id="sound-event-pickers"></div>
 
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
         <button class="btn-primary" data-action="reset-test-audio" style="justify-content:center;">
@@ -2074,6 +2144,24 @@
         zen:     { check: 'bowl',  beep: 'chime', shuffle: 'chime', celebration: 'bowl' },
         minimal: { check: 'click', beep: 'click', shuffle: 'click', celebration: 'chime' }
       };
+
+      const SOUND_LABELS = {
+        coin: 'Coin Ding',
+        blip: 'Crisp Blip',
+        bell: 'Gym Bell',
+        beep: 'Timer Beep',
+        bowl: 'Zen Bowl',
+        chime: 'Soft Chime',
+        click: 'Minimal Click',
+        fanfare: 'Victory Fanfare'
+      };
+
+      const SOUND_EVENTS = [
+        { key: 'check', label: 'Check-Off' },
+        { key: 'beep', label: 'Timer Beep' },
+        { key: 'shuffle', label: 'Meal Shuffle' },
+        { key: 'celebration', label: '100% Fanfare' }
+      ];
 
       const FOCUS_BANNERS = {
         mon: '<strong>Monday Focus (Crisp Form):</strong> Lock in 45° elbow tuck on presses, horizontal pulls, and controlled depth on squats.',
@@ -2544,6 +2632,7 @@
         soundEnabled: true,
         volume: 80,
         soundPack: 'zen',
+        soundEvents: { check: 'bowl', beep: 'chime', shuffle: 'chime', celebration: 'bowl' },
         selectedDay: 'mon',
         workoutFocus: 'mon',
         shoulderMode: 'good', // 'good' | 'tight' | 'protect'
@@ -2566,6 +2655,7 @@
       const VALID_FOCUS = new Set(['mon', 'wed', 'sat']);
       const VALID_SHOULDER = new Set(['good', 'tight', 'protect']);
       const VALID_PACKS = new Set(Object.keys(PACK_PRESETS));
+      const VALID_SOUNDS = new Set(Object.keys(SOUND_RECIPES));
       const VALID_WAIST_TAGS = new Set(['mon', 'sun', 'checkin']);
       const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
       const FOCUS_SHORT_LABELS = { mon: 'Mon', wed: 'Wed', sat: 'Sat' };
@@ -2768,6 +2858,13 @@
         const volNum = Number(parsed.volume);
         base.volume = Number.isFinite(volNum) ? Math.min(100, Math.max(10, Math.round(volNum))) : base.volume;
         base.soundPack = VALID_PACKS.has(parsed.soundPack) ? parsed.soundPack : base.soundPack;
+        const presetEvents = PACK_PRESETS[base.soundPack] || PACK_PRESETS.zen;
+        const rawEvents = isPlainObject(parsed.soundEvents) ? parsed.soundEvents : {};
+        base.soundEvents = {};
+        SOUND_EVENTS.forEach(ev => {
+          const chosen = rawEvents[ev.key];
+          base.soundEvents[ev.key] = VALID_SOUNDS.has(chosen) ? chosen : presetEvents[ev.key];
+        });
         base.selectedDay = VALID_DAYS.has(parsed.selectedDay) ? parsed.selectedDay : base.selectedDay;
         base.workoutFocus = VALID_FOCUS.has(parsed.workoutFocus) ? parsed.workoutFocus : base.workoutFocus;
         base.shoulderMode = VALID_SHOULDER.has(parsed.shoulderMode) ? parsed.shoulderMode : base.shoulderMode;
@@ -3144,7 +3241,8 @@
       function playSFX(eventKey) {
         if (!state.soundEnabled) return;
         const pack = PACK_PRESETS[state.soundPack] || PACK_PRESETS.zen;
-        const recipeKey = pack[eventKey] || 'chime';
+        const customKey = state.soundEvents && state.soundEvents[eventKey];
+        const recipeKey = (customKey && SOUND_RECIPES[customKey]) ? customKey : (pack[eventKey] || 'chime');
         const notes = SOUND_RECIPES[recipeKey] || SOUND_RECIPES.chime;
         const vol = Math.max(0.01, ((state.volume || 80) / 100) * 0.22);
 
@@ -3296,6 +3394,9 @@
           t.classList.toggle('active', active);
           t.setAttribute('aria-selected', String(active));
         });
+        const scroller = document.getElementById('app-scroll');
+        if (scroller && scroller.scrollTop > 0) scroller.scrollTop = 0;
+        if (window.scrollY > 0) window.scrollTo(0, 0);
       }
 
       function upsertWaistEntry(date, rawVal, tag) {
@@ -4127,17 +4228,57 @@
         if (badge) badge.textContent = `${done} / ${total}`;
       }
 
+      function getMatchedSoundPack() {
+        const events = state.soundEvents || {};
+        const names = Object.keys(PACK_PRESETS);
+        for (let i = 0; i < names.length; i++) {
+          const p = PACK_PRESETS[names[i]];
+          if (SOUND_EVENTS.every(ev => (events[ev.key] || p[ev.key]) === p[ev.key])) {
+            return names[i];
+          }
+        }
+        return null;
+      }
+
       function renderSoundStudio() {
         const slider = document.getElementById('volume-slider');
         const label = document.getElementById('volume-pct-label');
         if (slider) slider.value = state.volume;
         if (label) label.textContent = `${state.volume}%`;
 
+        const matchedPack = getMatchedSoundPack();
         document.querySelectorAll('#sound-pack-options .theme-option').forEach(btn => {
-          const selected = btn.getAttribute('data-pack') === state.soundPack;
+          const selected = btn.getAttribute('data-pack') === matchedPack;
           btn.classList.toggle('selected', selected);
           btn.setAttribute('aria-pressed', String(selected));
         });
+
+        const modeBadge = document.getElementById('sound-pack-mode-badge');
+        if (modeBadge) {
+          modeBadge.textContent = matchedPack ? '' : 'Custom mix';
+        }
+
+        const pickersEl = document.getElementById('sound-event-pickers');
+        if (pickersEl) {
+          const fallbackPack = PACK_PRESETS[state.soundPack] || PACK_PRESETS.zen;
+          const soundKeys = Object.keys(SOUND_RECIPES);
+          pickersEl.innerHTML = SOUND_EVENTS.map(ev => {
+            const current = (state.soundEvents && VALID_SOUNDS.has(state.soundEvents[ev.key]))
+              ? state.soundEvents[ev.key]
+              : fallbackPack[ev.key];
+            const opts = soundKeys.map(sk =>
+              `<option value="${escHtml(sk)}"${sk === current ? ' selected' : ''}>${escHtml(SOUND_LABELS[sk] || sk)}</option>`
+            ).join('');
+            return `
+              <div class="event-picker-row">
+                <label for="sound-select-${escHtml(ev.key)}">${escHtml(ev.label)}</label>
+                <div class="event-picker-controls">
+                  <select id="sound-select-${escHtml(ev.key)}" class="sound-select" data-sound-event="${escHtml(ev.key)}" aria-label="${escHtml(ev.label)} sound">${opts}</select>
+                  <button class="btn-secondary" data-action="test-event-sound" data-event="${escHtml(ev.key)}" aria-label="Preview ${escHtml(ev.label)} sound">▶</button>
+                </div>
+              </div>`;
+          }).join('');
+        }
         updateAudioStatusUI();
       }
 
@@ -4414,6 +4555,7 @@
             const pack = btn.getAttribute('data-pack');
             if (PACK_PRESETS[pack]) {
               state.soundPack = pack;
+              state.soundEvents = { ...PACK_PRESETS[pack] };
               saveState();
               renderSoundStudio();
               playSFX('check');
@@ -4985,6 +5127,22 @@
       });
 
       document.addEventListener('change', function (e) {
+        if (e.target.hasAttribute && e.target.hasAttribute('data-sound-event')) {
+          const evKey = e.target.getAttribute('data-sound-event');
+          const soundVal = e.target.value;
+          if (SOUND_EVENTS.some(ev => ev.key === evKey) && VALID_SOUNDS.has(soundVal)) {
+            if (!isPlainObject(state.soundEvents)) {
+              state.soundEvents = { ...(PACK_PRESETS[state.soundPack] || PACK_PRESETS.zen) };
+            }
+            state.soundEvents[evKey] = soundVal;
+            const matched = getMatchedSoundPack();
+            if (matched) state.soundPack = matched;
+            saveState();
+            renderSoundStudio();
+            playSFX(evKey);
+          }
+          return;
+        }
         if (e.target.id === 'import-json-input') {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
@@ -5039,6 +5197,18 @@
         renderDataModalSummary();
         updateTimerUI();
       }
+
+      // Prevent pinch-zoom in iOS Safari so IronStride feels like a static native app
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
+        document.addEventListener(evt, function (e) {
+          e.preventDefault();
+        }, { passive: false });
+      });
+      document.addEventListener('touchmove', function (e) {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
 
       window.addEventListener('DOMContentLoaded', renderAll);
     })();
