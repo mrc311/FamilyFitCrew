@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. 6 SWITCHABLE HIGH-CONTRAST THEMES
+       1. 7 SWITCHABLE HIGH-CONTRAST THEMES
        ========================================================================== */
     :root,
     [data-theme="midnight"] {
@@ -145,6 +145,27 @@
       --danger: #fb7185;
       --shadow-card: 0 10px 26px -6px rgba(0, 0, 0, 0.52);
       --gradient-hero: linear-gradient(135deg, #4c1d95 0%, #1e1533 100%);
+    }
+
+    [data-theme="cafe"] {
+      --bg-app: #1a120d;
+      --bg-surface: #261a13;
+      --bg-surface-2: #33231a;
+      --border-color: rgba(217, 179, 140, 0.24);
+      --text-primary: #fbf5ee;
+      --text-secondary: #e3ccb5;
+      --text-muted: #c9a88a;
+      --accent: #d9a066;
+      --accent-soft: rgba(217, 160, 102, 0.18);
+      --accent-text: #1c1008;
+      --success: #84cc76;
+      --success-soft: rgba(132, 204, 118, 0.16);
+      --success-text: #0d210a;
+      --warning: #f0b860;
+      --warning-soft: rgba(240, 184, 96, 0.16);
+      --danger: #f27c7c;
+      --shadow-card: 0 10px 26px -6px rgba(0, 0, 0, 0.52);
+      --gradient-hero: linear-gradient(135deg, #3c2618 0%, #1c130d 100%);
     }
 
     /* ==========================================================================
@@ -1107,6 +1128,29 @@
       margin-top: 0;
     }
 
+    .data-summary-stat.clickable {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .data-summary-stat.clickable:hover {
+      border-color: var(--accent);
+    }
+
+    .data-summary-stat.clickable:active {
+      transform: scale(0.98);
+    }
+
+    .data-stat-link-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     .circuit-history-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1400,6 +1444,11 @@
     .theme-option.selected {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    #theme-options .theme-option:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-content: center;
     }
 
     .theme-swatch {
@@ -1824,6 +1873,7 @@
         <button class="theme-option" data-action="set-theme" data-theme-val="daylight" aria-pressed="false"><span class="theme-swatch" style="background:#0369a1"></span> Clean Daylight</button>
         <button class="theme-option" data-action="set-theme" data-theme-val="court" aria-pressed="false"><span class="theme-swatch" style="background:#bef264"></span> Electric Court</button>
         <button class="theme-option" data-action="set-theme" data-theme-val="sunset" aria-pressed="false"><span class="theme-swatch" style="background:#fbbf24"></span> Sunset Horizon</button>
+        <button class="theme-option" data-action="set-theme" data-theme-val="cafe" aria-pressed="false"><span class="theme-swatch" style="background:#d9a066"></span> ☕ Cafe</button>
       </div>
     </div>
   </div>
@@ -1907,10 +1957,16 @@
 
       <div class="data-summary-grid" id="data-modal-summary">
         <div class="data-summary-stat">Waist Entries<strong id="data-stat-waist">0</strong></div>
-        <div class="data-summary-stat">Exercise Logs<strong id="data-stat-logs">0</strong></div>
+        <button type="button" class="data-summary-stat clickable" data-action="open-workout-history-from-data" aria-label="View list of logged and completed workouts">
+          <span class="data-stat-link-label">Exercise Logs ›</span>
+          <strong id="data-stat-logs">0</strong>
+        </button>
         <div class="data-summary-stat">Habits Checked<strong id="data-stat-habits">0</strong></div>
         <div class="data-summary-stat">Milestones Done<strong id="data-stat-milestones">0</strong></div>
-        <div class="data-summary-stat span-2">Workouts Saved<strong id="data-stat-workouts">0</strong></div>
+        <button type="button" class="data-summary-stat span-2 clickable" data-action="open-workout-history-from-data" aria-label="View saved workouts">
+          <span class="data-stat-link-label">Workouts Saved ›</span>
+          <strong id="data-stat-workouts">0</strong>
+        </button>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
@@ -2505,7 +2561,7 @@
         checkedMilestones: {}
       };
 
-      const VALID_THEMES = new Set(['midnight', 'solar', 'emerald', 'daylight', 'court', 'sunset']);
+      const VALID_THEMES = new Set(['midnight', 'solar', 'emerald', 'daylight', 'court', 'sunset', 'cafe']);
       const VALID_DAYS = new Set(DAYS_DATA.map(d => d.id));
       const VALID_FOCUS = new Set(['mon', 'wed', 'sat']);
       const VALID_SHOULDER = new Set(['good', 'tight', 'protect']);
@@ -4574,6 +4630,19 @@
             playSFX('shuffle');
             break;
 
+          case 'open-workout-history-from-data': {
+            const dataModal = document.getElementById('data-modal');
+            if (dataModal) dataModal.classList.remove('open');
+            setResetButtonIdle();
+            setResetWeekButtonIdle();
+            activeWorkoutDetail = null;
+            clearWorkoutDeleteArm();
+            renderWorkoutHistoryModal();
+            openModal('workout-history-modal');
+            playSFX('shuffle');
+            break;
+          }
+
           case 'save-workout-history': {
             const res = saveWorkoutSnapshot(state.workoutFocus);
             if (res) {
@@ -4977,7 +5046,25 @@
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        let hadController = !!navigator.serviceWorker.controller;
+        let reloadedForUpdate = false;
+
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hadController && !reloadedForUpdate) {
+            reloadedForUpdate = true;
+            window.location.reload();
+          }
+          hadController = true;
+        });
+
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+          .then((reg) => {
+            reg.update().catch(() => {});
+            document.addEventListener('visibilitychange', () => {
+              if (!document.hidden) reg.update().catch(() => {});
+            });
+          })
+          .catch(() => {});
       });
     }
   </script>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ironstride-pwa-v5';
+const CACHE_NAME = 'ironstride-pwa-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,15 @@ const FONT_HOSTS = new Set(['fonts.googleapis.com', 'fonts.gstatic.com']);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        APP_SHELL.map((asset) =>
+          fetch(new Request(asset, { cache: 'no-cache' })).then((res) => {
+            if (res && res.ok) return cache.put(asset, res);
+          })
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -59,9 +67,10 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin !== self.location.origin) return;
 
+  // Always revalidate navigation requests against network (bypass HTTP max-age cache)
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
