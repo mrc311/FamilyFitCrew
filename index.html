@@ -342,6 +342,207 @@
       margin-top: 12px;
     }
 
+    .profile-bar-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 8px 12px;
+      min-height: 40px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .profile-bar-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .profile-bar-btn:active {
+      transform: scale(0.99);
+    }
+
+    .profile-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .profile-bar-title {
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .profile-bar-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .profile-option {
+      background: var(--bg-surface-2);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 10px 10px;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .profile-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .profile-option-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .profile-option-desc {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .profile-fields-row {
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .field-stack input,
+    .field-stack select {
+      width: 100%;
+    }
+
+    .account-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .account-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .age-tip-banner {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .goal-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .goal-form-row select {
+      flex: 1 1 150px;
+      min-width: 0;
+    }
+
+    .goal-form-row input {
+      flex: 0 1 82px;
+      min-width: 0;
+    }
+
+    .goal-item {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-top: 8px;
+    }
+
+    .goal-item.done {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .goal-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.81rem;
+      font-weight: 700;
+    }
+
+    .pr-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pr-chip {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 0.73rem;
+      color: var(--text-primary);
+    }
+
+    .pr-chip strong {
+      color: var(--accent);
+    }
+
+    .teen-checkin-card {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
     .status-badge {
       font-size: 0.71rem;
       font-weight: 600;
@@ -1687,7 +1888,15 @@
         </div>
       </div>
 
-      <div class="badge-strip">
+      <button type="button" class="profile-bar-btn" data-action="open-modal" data-modal="profile-modal" id="header-profile-btn" aria-haspopup="dialog" aria-label="Open profile, age, and account settings">
+        <div class="profile-bar-left">
+          <span class="profile-bar-title" id="header-profile-title">💪 Adult Male</span>
+          <span class="profile-bar-sub" id="header-profile-sub">Muscle &amp; Trim Waist</span>
+        </div>
+        <span class="status-badge accent" id="header-account-pill">Profile &amp; Login ›</span>
+      </button>
+
+      <div class="badge-strip" id="header-badge-strip">
         <span class="status-badge accent">🏋️ Mon/Wed/Sat Gym</span>
         <span class="status-badge safe">🛡️ Below-Shoulder Safe</span>
         <span class="status-badge">💧 Zero Liquid Calories</span>
@@ -1862,8 +2071,83 @@
            TAB 4: 6-MONTH LONG-TERM ROADMAP & WAIST LOG
            ====================================================================== -->
       <section id="tab-roadmap" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab-roadmap">
+        <!-- Goals, Weekly Streak & Personal Records Card -->
+        <div class="card" id="goals-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🏆 Goals &amp; Personal Records</h2>
+              <p style="font-size:0.75rem; color:var(--text-secondary); margin:2px 0 0 0;" id="goals-focus-sub">Build muscle mass while keeping your waist trim.</p>
+            </div>
+            <span class="status-badge safe" id="goals-streak-badge">0 wk streak</span>
+          </div>
+
+          <div class="waist-summary-grid">
+            <div class="waist-stat">
+              <div class="waist-stat-label">This Week</div>
+              <div class="waist-stat-val" id="goals-week-val">0/3</div>
+              <div class="waist-stat-sub">Saved workouts</div>
+            </div>
+            <div class="waist-stat">
+              <div class="waist-stat-label">PRs Logged</div>
+              <div class="waist-stat-val" id="goals-pr-count">0</div>
+              <div class="waist-stat-sub">Tracked lifts</div>
+            </div>
+            <div class="waist-stat">
+              <div class="waist-stat-label">Total Sessions</div>
+              <div class="waist-stat-val" id="goals-total-sessions">0</div>
+              <div class="waist-stat-sub">All-time saved</div>
+            </div>
+          </div>
+
+          <div class="progress-wrap" role="progressbar" aria-label="Weekly workout goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goals-week-wrap">
+            <div class="progress-fill" id="goals-week-bar" style="width: 0%;"></div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <label for="weekly-goal-select" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Weekly Workout Target:</label>
+            <select id="weekly-goal-select" class="sound-select" style="max-width:120px;" aria-label="Weekly workout target">
+              <option value="1">1 / week</option>
+              <option value="2">2 / week</option>
+              <option value="3" selected>3 / week</option>
+              <option value="4">4 / week</option>
+              <option value="5">5 / week</option>
+              <option value="6">6 / week</option>
+            </select>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:0.74rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.03em;">Current Personal Bests</div>
+            <div id="goals-pr-list"></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:0.74rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.03em;">Custom Exercise Goals</div>
+            <div id="goals-custom-list"></div>
+            <div class="goal-form-row" role="group" aria-label="Add custom exercise goal">
+              <select id="goal-exercise-select" class="sound-select" aria-label="Select exercise for goal"></select>
+              <select id="goal-metric-select" class="sound-select" style="max-width:104px; flex:0 1 104px;" aria-label="Goal metric">
+                <option value="wt">Weight (lb)</option>
+                <option value="reps">Reps</option>
+              </select>
+              <input type="number" min="1" max="1000" step="1" inputmode="decimal" id="goal-target-input" class="mini-input" placeholder="Target" aria-label="Goal target value" />
+              <button type="button" class="btn-primary" data-action="add-custom-goal">＋ Goal</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teen Non-Scale Check-In (Shown for Teen profiles instead of waist tracking) -->
+        <div class="card teen-checkin-card" id="teen-performance-card" style="display:none;">
+          <div class="card-header">
+            <h2 class="card-title">⚡ Strength &amp; Confidence Focus</h2>
+            <span class="status-badge safe">Performance First</span>
+          </div>
+          <p style="margin:0;">
+            For teen profiles, IronStride focuses on <strong>form mastery, consistency, energy, sleep, and beating personal bests</strong>—no body-measurement pressure needed.
+          </p>
+        </div>
+
         <!-- Visual Waist Progress Summary & History Card -->
-        <div class="card">
+        <div class="card" id="roadmap-waist-card">
           <div class="card-header">
             <h2 class="card-title">📏 Waist Progress &amp; History</h2>
             <span class="status-badge" id="roadmap-waist-badge">Log on Mon/Sun</span>
@@ -2113,6 +2397,48 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       MODAL 6: PROFILE, AGE & ACCOUNT (GOOGLE LOGIN READY)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="profile-modal-title" style="margin:0; font-size:1rem;">👤 Profile, Age &amp; Account</h3>
+        <button class="close-btn" data-action="close-modal" data-modal="profile-modal" aria-label="Close profile and account">✕</button>
+      </div>
+
+      <div style="font-size:0.76rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px;">Choose Workout Profile</div>
+      <div class="profile-grid" id="profile-type-options"></div>
+
+      <div class="profile-fields-row">
+        <label class="field-stack">
+          Display Name (optional)
+          <input type="text" maxlength="32" class="mini-input" id="profile-name-input" placeholder="e.g. Michael" />
+        </label>
+        <label class="field-stack">
+          Age
+          <input type="number" min="10" max="99" step="1" inputmode="numeric" class="mini-input" id="profile-age-input" placeholder="e.g. 40" />
+        </label>
+      </div>
+
+      <div id="profile-age-tier-note" style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:10px;"></div>
+      <div id="profile-age-tip" class="age-tip-banner" style="display:none;"></div>
+
+      <hr class="modal-divider" />
+
+      <div class="account-box">
+        <div class="account-status-row">
+          <strong style="font-size:0.84rem;">🔐 Google Login &amp; Cloud Sync</strong>
+          <span class="status-badge" id="account-mode-badge">Local Only Mode</span>
+        </div>
+        <p id="account-status-text" style="font-size:0.75rem; color:var(--text-secondary); margin:0 0 8px 0;">
+          IronStride uses the same Supabase + Google Sign-In architecture as BreakoutMix so every family member gets their own private login and synced workout logs.
+        </p>
+        <div id="account-controls-area"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -2121,6 +2447,14 @@
          1. CONSTANTS & DATA
          ====================================================================== */
       const STORAGE_KEY = 'ironstride_v4_state';
+
+      // Optional Supabase + Google Identity Services config (matches BreakoutMix pattern).
+      // Leave blank to run in 100% Local Only Mode until your IronStride Supabase project is ready.
+      const SUPABASE_URL = '';
+      const SUPABASE_ANON_KEY = '';
+      const GOOGLE_CLIENT_ID = '';
+      const SUPABASE_TABLE = 'ironstride_state';
+      const hasCloudConfig = /^https?:\/\//.test(SUPABASE_URL) && Boolean(SUPABASE_ANON_KEY);
 
       const SOUND_RECIPES = {
         coin:    [{ f: 987.77, d: 0.08, t: 'square', w: 0 }, { f: 1318.5, d: 0.18, t: 'square', w: 0.07 }],
@@ -2625,6 +2959,649 @@
       ];
 
       /* ======================================================================
+         1B. PROFILE PROGRAMS (ADULT MALE, ADULT FEMALE, TEEN MALE, TEEN FEMALE)
+         Adult Male preserves the exact existing 6+1 circuit & timestamps above.
+         ====================================================================== */
+      const ADULT_FEMALE_SUPERSETS = [
+        {
+          group: 'Superset 1 • Glute Tone & Upper Push',
+          exercises: [
+            {
+              id: 'af-1a',
+              name: '1A. Dumbbell Hip Thrust / Glute Bridge',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Pause & squeeze glutes 2s at top • Ribs tucked',
+              cues: 'Drive through your heels with a neutral lower back to shape glutes and hips without bulk.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+glute+bridge+hip+thrust+proper+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'af-1b',
+              name: '1B. Incline Push-Up (Bench or Counter)',
+              setsReps: '3 sets × 10–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Hands elevated • Elbows angled 45° • Rigid plank line',
+              cues: 'Lower chest smoothly toward the edge and exhale to press up with strong core tension.',
+              url: 'https://www.youtube.com/results?search_query=incline+push+up+proper+form+beginners',
+              timeLabel: 'Form Search',
+              tightSwap: {
+                logId: 'af-1b-wall',
+                logTag: 'Wall/High',
+                name: '1B. Wall or High-Incline Push-Up (Joint-Safe Swap)',
+                setsReps: '3 sets × 12–15 reps',
+                safety: '🛡️ Higher angle reduces shoulder load • Keep shoulders down',
+                cues: 'Place hands higher on a wall or countertop and control every rep smoothly.',
+                url: 'https://www.youtube.com/results?search_query=wall+push+up+proper+form',
+                timeLabel: 'Form Search'
+              }
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Posture Row & Lower Sculpt',
+          exercises: [
+            {
+              id: 'af-2a',
+              name: '2A. Single-Arm Dumbbell Row (Supported)',
+              setsReps: '3 sets × 12 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Flat back supported on bench • Pull elbow toward hip',
+              cues: 'Keep neck neutral and squeeze your shoulder blade back for strong posture and sleek upper back.',
+              url: 'https://www.youtube.com/results?search_query=single+arm+dumbbell+row+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'af-2b',
+              name: '2B. Reverse Lunge (Bodyweight or Light DBs)',
+              setsReps: '3 sets × 10–12 reps / leg',
+              defaultSets: 3,
+              safety: '🛡️ Step back gently • Front knee tracks over mid-foot',
+              cues: 'Use light dumbbells or bodyweight and drive through the front heel for lean leg & glute tone.',
+              url: 'https://www.youtube.com/results?search_query=reverse+lunge+proper+form+glutes',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Hamstrings & Lean Arm/Shoulder Tone',
+          exercises: [
+            {
+              id: 'af-3a',
+              name: '3A. Light Dumbbell Romanian Deadlift (RDL)',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Hinge hips back • Soft knees • Flat spine',
+              cues: 'Glide light weights close to thighs until hamstring stretch, then stand tall squeezing glutes.',
+              url: 'https://www.youtube.com/results?search_query=light+dumbbell+romanian+deadlift+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'af-3b',
+              name: '3B. Light Lateral Raise + Hammer Curl Combo',
+              setsReps: '2 sets × 15 reps (light 5–12 lb DBs)',
+              defaultSets: 2,
+              safety: '🛡️ Light weight • Raise strictly below shoulder height',
+              cues: 'Move smoothly with zero swinging to build crisp definition without heavy size.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+lateral+raise+hammer+curl+light+weight',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Deep Core & Waist Tone',
+          exercises: [
+            {
+              id: 'af-core',
+              name: '+1. Dead Bug & Forearm Plank Hold',
+              setsReps: '3 sets × 30–45s plank or 10 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Ribs down • Low back gently pressed flat on mat',
+              cues: 'Exhale steadily to engage deep transverse core muscles that pull the waist in cleanly.',
+              url: 'https://www.youtube.com/results?search_query=dead+bug+forearm+plank+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        }
+      ];
+
+      const TEEN_MALE_YOUTH_SUPERSETS = [
+        {
+          group: 'Superset 1 • Bodyweight Push & Squat Mastery',
+          exercises: [
+            {
+              id: 'tmy-1a',
+              name: '1A. Push-Up (Full or Incline)',
+              setsReps: '3 sets × 8–15 controlled reps',
+              defaultSets: 3,
+              safety: '🛡️ Youth-safe bodyweight • Body straight like a plank',
+              cues: 'Lower slowly with elbows angled ~45°. Switch to hands on a bench anytime form dips.',
+              url: 'https://www.youtube.com/results?search_query=proper+push+up+form+teens+beginners',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tmy-1b',
+              name: '1B. Bodyweight Tempo Squat',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Zero heavy spinal load • Heels flat • Chest proud',
+              cues: 'Take 2 full seconds to sit down, pause briefly, then stand tall.',
+              url: 'https://www.youtube.com/results?search_query=bodyweight+squat+form+beginners',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Posture Pull & Athletic Legs',
+          exercises: [
+            {
+              id: 'tmy-2a',
+              name: '2A. Resistance Band Pull-Apart / Light Row',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Protects posture from school desks & screens',
+              cues: 'Keep shoulders down away from ears and squeeze shoulder blades together for 1 second.',
+              url: 'https://www.youtube.com/results?search_query=band+pull+apart+proper+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tmy-2b',
+              name: '2B. Reverse Lunge (Bodyweight)',
+              setsReps: '3 sets × 10 reps / leg',
+              defaultSets: 3,
+              safety: '🛡️ Balance & knee control • Soft landing',
+              cues: 'Keep torso upright and drive smoothly back up through the front foot.',
+              url: 'https://www.youtube.com/results?search_query=bodyweight+reverse+lunge+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Posterior Chain & Shoulders',
+          exercises: [
+            {
+              id: 'tmy-3a',
+              name: '3A. Glute Bridge',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Hip strength with zero back strain',
+              cues: 'Press through heels, squeeze glutes at top, and lower smoothly.',
+              url: 'https://www.youtube.com/results?search_query=glute+bridge+proper+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tmy-3b',
+              name: '3B. Band or Light DB Shoulder Raise',
+              setsReps: '2 sets × 12–15 reps',
+              defaultSets: 2,
+              safety: '🛡️ Very light resistance • Stop below shoulder height',
+              cues: 'Smooth, controlled motion—zero shrugging or swinging.',
+              url: 'https://www.youtube.com/results?search_query=band+lateral+raise+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Athletic Core',
+          exercises: [
+            {
+              id: 'tmy-core',
+              name: '+1. Forearm Plank + Dead Bug',
+              setsReps: '3 sets × 30s plank or 8 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ No lower-back sagging • Breathe calmly',
+              cues: 'Builds strong core stability for running, jumping, and sports.',
+              url: 'https://www.youtube.com/results?search_query=dead+bug+plank+core+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        }
+      ];
+
+      const TEEN_MALE_SUPERSETS = [
+        {
+          group: 'Superset 1 • Athletic Push & Squat',
+          exercises: [
+            {
+              id: 'tm-1a',
+              name: '1A. Dumbbell Bench Press (or Push-Up)',
+              setsReps: '3 sets × 10–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Controlled 2s lower • Elbows 45° • No ego lifting',
+              cues: 'Keep feet planted and press smoothly with full control on every rep.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+bench+press+proper+form+45+degree',
+              timeLabel: 'Form Search',
+              tightSwap: {
+                logId: 'tm-1a-floor',
+                logTag: 'Floor Press',
+                name: '1A. Dumbbell Floor Press (Joint-Safe Swap)',
+                setsReps: '3 sets × 10–12 reps',
+                safety: '🛡️ Floor stops elbows safely • 45° tuck',
+                cues: 'Great shoulder-friendly pressing option whenever joints feel tight.',
+                url: 'https://www.youtube.com/results?search_query=dumbbell+floor+press+form',
+                timeLabel: 'Form Search'
+              }
+            },
+            {
+              id: 'tm-1b',
+              name: '1B. Goblet Squat',
+              setsReps: '3 sets × 10–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Weight tight to chest • Upright spine',
+              cues: 'Sit smoothly between heels with knees tracking over toes—stop before rounding back.',
+              url: 'https://www.youtube.com/results?search_query=goblet+squat+proper+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Back Strength & Sport Legs',
+          exercises: [
+            {
+              id: 'tm-2a',
+              name: '2A. Waist-Height Inverted Row (or Cable Row)',
+              setsReps: '3 sets × 10–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Strong posture pull • Body straight like a plank',
+              cues: 'Pull chest cleanly to the bar and squeeze shoulder blades at the top.',
+              url: 'https://www.youtube.com/results?search_query=inverted+row+proper+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tm-2b',
+              name: '2B. Walking or Reverse Dumbbell Lunge',
+              setsReps: '3 sets × 10 reps / leg',
+              defaultSets: 3,
+              safety: '🛡️ Controlled balance • Knee tracks straight',
+              cues: 'Builds explosive single-leg power and stability for athletics.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+reverse+lunge+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Posterior Chain & Arms',
+          exercises: [
+            {
+              id: 'tm-3a',
+              name: '3A. Light–Moderate Dumbbell RDL',
+              setsReps: '3 sets × 10–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Flat back • Soft knees • Never max out',
+              cues: 'Hinge hips backward with weights close to thighs until hamstring stretch.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+romanian+deadlift+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tm-3b',
+              name: '3B. Dumbbell Curl + Lateral Raise',
+              setsReps: '2 sets × 12–15 reps',
+              defaultSets: 2,
+              safety: '🛡️ Strict tempo • Stop lateral raise below shoulder line',
+              cues: 'Zero swinging—add reps cleanly before grabbing heavier dumbbells.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+curl+lateral+raise+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Sport Core Stability',
+          exercises: [
+            {
+              id: 'tm-core',
+              name: '+1. Dead Bug & Side Plank',
+              setsReps: '3 sets × 10 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Low back pressed flat • Controlled breathing',
+              cues: 'Builds rock-solid rotational core strength and protects the spine.',
+              url: 'https://www.youtube.com/results?search_query=dead+bug+side+plank+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        }
+      ];
+
+      const TEEN_FEMALE_YOUTH_SUPERSETS = [
+        {
+          group: 'Superset 1 • Push & Squat Foundation',
+          exercises: [
+            {
+              id: 'tfy-1a',
+              name: '1A. Incline Push-Up (Bench or Wall)',
+              setsReps: '3 sets × 8–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Bodyweight confidence • Shoulders down',
+              cues: 'Keep hips level and lower chest smoothly with controlled tempo.',
+              url: 'https://www.youtube.com/results?search_query=incline+push+up+form+beginners',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tfy-1b',
+              name: '1B. Bodyweight Squat to Bench Tap',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Feet grounded • Knees track straight',
+              cues: 'Lightly tap a chair or bench, then stand tall squeezing glutes.',
+              url: 'https://www.youtube.com/results?search_query=box+squat+bodyweight+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Posture & Glute Strength',
+          exercises: [
+            {
+              id: 'tfy-2a',
+              name: '2A. Resistance Band Row',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Builds tall posture • Smooth squeeze',
+              cues: 'Pull elbows back past ribs and pause 1 second before releasing.',
+              url: 'https://www.youtube.com/results?search_query=resistance+band+row+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tfy-2b',
+              name: '2B. Glute Bridge',
+              setsReps: '3 sets × 15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Gentle on knees & lower back',
+              cues: 'Drive through heels and pause cleanly at the top.',
+              url: 'https://www.youtube.com/results?search_query=glute+bridge+proper+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Balance & Mobility',
+          exercises: [
+            {
+              id: 'tfy-3a',
+              name: '3A. Step-Back Lunge (Bodyweight)',
+              setsReps: '3 sets × 10 reps / leg',
+              defaultSets: 3,
+              safety: '🛡️ Hold wall lightly if needed for balance',
+              cues: 'Builds agile leg strength and joint stability for sports & PE.',
+              url: 'https://www.youtube.com/results?search_query=bodyweight+reverse+lunge+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tfy-3b',
+              name: '3B. Bird Dog (Balance & Core)',
+              setsReps: '2 sets × 10 reps / side',
+              defaultSets: 2,
+              safety: '🛡️ Slow reach • Flat back',
+              cues: 'Extend opposite arm and leg slowly without wobbling hips.',
+              url: 'https://www.youtube.com/results?search_query=bird+dog+exercise+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Core Control',
+          exercises: [
+            {
+              id: 'tfy-core',
+              name: '+1. Forearm Plank Hold',
+              setsReps: '3 sets × 20–35s',
+              defaultSets: 3,
+              safety: '🛡️ Straight line from head to heels',
+              cues: 'Keep breathing smooth and stop if hips dip.',
+              url: 'https://www.youtube.com/results?search_query=forearm+plank+proper+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        }
+      ];
+
+      const TEEN_FEMALE_SUPERSETS = [
+        {
+          group: 'Superset 1 • Glute Tone & Upper Control',
+          exercises: [
+            {
+              id: 'tf-1a',
+              name: '1A. Glute Bridge / Hip Thrust (BW or Light DB)',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Pause 2s at top • Zero low-back arch',
+              cues: 'Strong glutes and core support running, jumping, and posture.',
+              url: 'https://www.youtube.com/results?search_query=glute+bridge+light+dumbbell+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tf-1b',
+              name: '1B. Push-Up (Full or Incline)',
+              setsReps: '3 sets × 8–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Rigid core • 45° elbow angle',
+              cues: 'Keep control on the way down—elevate hands on a bench whenever needed.',
+              url: 'https://www.youtube.com/results?search_query=incline+push+up+proper+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Posture & Lower Balance',
+          exercises: [
+            {
+              id: 'tf-2a',
+              name: '2A. Single-Arm Dumbbell Row (Light)',
+              setsReps: '3 sets × 12 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Bench-supported flat back • Pull to hip',
+              cues: 'Builds sleek upper-back tone and confident upright posture.',
+              url: 'https://www.youtube.com/results?search_query=single+arm+dumbbell+row+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tf-2b',
+              name: '2B. Reverse Lunge (BW or Light DBs)',
+              setsReps: '3 sets × 10–12 reps / leg',
+              defaultSets: 3,
+              safety: '🛡️ Front knee tracks straight • Soft landing',
+              cues: 'Shapes legs and boosts balance without heavy joint stress.',
+              url: 'https://www.youtube.com/results?search_query=reverse+lunge+proper+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Hamstring Balance & Arms',
+          exercises: [
+            {
+              id: 'tf-3a',
+              name: '3A. Single-Leg RDL (BW or Light DBs)',
+              setsReps: '3 sets × 10 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Hips level • Slow balance focus',
+              cues: 'Hinge softly on the standing leg to build hamstring tone & ankle stability.',
+              url: 'https://www.youtube.com/results?search_query=single+leg+rdl+proper+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'tf-3b',
+              name: '3B. Light Lateral Raise + Triceps Kickback',
+              setsReps: '2 sets × 12–15 reps (light DBs)',
+              defaultSets: 2,
+              safety: '🛡️ Light weight • Raise strictly below shoulders',
+              cues: 'Smooth, controlled tone for arms and shoulders without bulk.',
+              url: 'https://www.youtube.com/results?search_query=lateral+raise+triceps+kickback+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Core & Stability',
+          exercises: [
+            {
+              id: 'tf-core',
+              name: '+1. Dead Bug & Side Plank',
+              setsReps: '3 sets × 10 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Lower back flat • Smooth exhale',
+              cues: 'Builds balanced core strength for sports and everyday posture.',
+              url: 'https://www.youtube.com/results?search_query=dead+bug+side+plank+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        }
+      ];
+
+      const PROFILE_CONFIGS = {
+        adult_male: {
+          id: 'adult_male',
+          icon: '💪',
+          label: 'Adult Male',
+          shortGoal: 'Muscle & Trim Waist',
+          goalDesc: 'Build muscle mass & size while keeping your waist trim.',
+          showWaist: true,
+          focusBanners: FOCUS_BANNERS,
+          badges: [
+            { cls: 'accent', text: '🏋️ Mon/Wed/Sat Gym' },
+            { cls: 'safe', text: '🛡️ Below-Shoulder Safe' },
+            { cls: '', text: '💧 Zero Liquid Calories' },
+            { cls: '', text: '🏓 Sun ~2-Hr Pickleball' }
+          ],
+          roadmapPhases: ROADMAP_PHASES
+        },
+        adult_female: {
+          id: 'adult_female',
+          icon: '✨',
+          label: 'Adult Female',
+          shortGoal: 'Slim & Toned',
+          goalDesc: 'Stay slim and build sleek, defined muscle tone without large mass.',
+          showWaist: true,
+          focusBanners: {
+            mon: '<strong>Monday Focus (Crisp Form &amp; Tone):</strong> Smooth 12–15 rep sets, 2s glute squeezes, and crisp 45–60s rest to sculpt lean definition.',
+            wed: '<strong>Wednesday Focus (Tempo &amp; Sculpt):</strong> Slow 2–3s lowering tempo on lunges, RDLs, and rows for firm muscle tone without bulk.',
+            sat: '<strong>Saturday Focus (Athletic Flow):</strong> Keep rest brisk (45s) and aim for +1 clean rep per set with great posture.'
+          },
+          badges: [
+            { cls: 'accent', text: '✨ Lean Tone 3x/Wk' },
+            { cls: 'safe', text: '🍑 Glutes & Core Focus' },
+            { cls: '', text: '🚶 Zone 2 Walks' },
+            { cls: '', text: '💧 Zero Liquid Calories' }
+          ],
+          roadmapPhases: [
+            {
+              id: 'af-p1',
+              title: 'Months 1–2: Build Lean Tone & Daily Protein',
+              summary: 'Lock in consistent 3x/week sculpting circuits paired with 1–2 palms of lean protein per meal.',
+              milestones: [
+                { id: 'af-m1', text: 'Complete 3x/week Lean Tone circuit for 4 straight weeks' },
+                { id: 'af-m2', text: 'Hit 12–15 clean controlled reps on Hip Thrust & Row' },
+                { id: 'af-m3', text: 'Zero liquid calories for 14 consecutive days' }
+              ]
+            },
+            {
+              id: 'af-p2',
+              title: 'Months 3–4: Daily Steps & Posture Strength',
+              summary: 'Combine resistance tone with brisk walks to stay lean and energized without spiking cortisol.',
+              milestones: [
+                { id: 'af-m4', text: 'Walk 8,000–10,000 steps consistently on non-lifting days' },
+                { id: 'af-m5', text: 'Take 10–15m post-dinner walks 5+ nights per week' },
+                { id: 'af-m6', text: 'Increase core plank hold cleanly by +15 seconds' }
+              ]
+            },
+            {
+              id: 'af-p3',
+              title: 'Months 5–6: Sustain Slim Waist & Recovery',
+              summary: 'Protect 7–8h sleep, veggies-first meals, and smooth progressive reps to keep results effortless.',
+              milestones: [
+                { id: 'af-m7', text: 'Track steady waist & fit progress over 8+ check-ins' },
+                { id: 'af-m8', text: 'Run a refreshing 1-week Deload every 6–8 weeks' },
+                { id: 'af-m9', text: 'Keep meal prep rotation simple and sustainable' }
+              ]
+            }
+          ]
+        },
+        teen_male: {
+          id: 'teen_male',
+          icon: '🔥',
+          label: 'Teen Male',
+          shortGoal: 'Athletic Strength',
+          goalDesc: 'Build safe athletic strength, lean muscle & confidence with strict form.',
+          showWaist: false,
+          focusBanners: {
+            mon: '<strong>Monday Focus (Form First):</strong> Own every rep with slow, clean form—perfect movement beats heavy weight every time.',
+            wed: '<strong>Wednesday Focus (Tempo Control):</strong> Lower every rep for 2–3 seconds to build real tendon &amp; muscle strength safely.',
+            sat: '<strong>Saturday Focus (Beat Last Week):</strong> Try +1 clean rep per set with great posture and zero shrugging or swinging.'
+          },
+          badges: [
+            { cls: 'accent', text: '🔥 Athletic Build 3x/Wk' },
+            { cls: 'safe', text: '🛡️ Youth-Safe Progression' },
+            { cls: '', text: '😴 8–9h Sleep Growth' },
+            { cls: '', text: '💧 Hydrate Well' }
+          ],
+          roadmapPhases: [
+            {
+              id: 'tm-p1',
+              title: 'Level 1: Master Movement & Consistency',
+              summary: 'Earn the right to add resistance by owning push-ups, squats, rows, and core control.',
+              milestones: [
+                { id: 'tm-m1', text: 'Complete 12 saved workouts with clean form' },
+                { id: 'tm-m2', text: 'Hit 3 clean sets of push-ups & rows with solid posture' },
+                { id: 'tm-m3', text: 'Drink water instead of soda/sports drinks daily' }
+              ]
+            },
+            {
+              id: 'tm-p2',
+              title: 'Level 2: Athletic Strength & PR Streaks',
+              summary: 'Build steady strength through controlled rep PRs, sleep, and active sports/play.',
+              milestones: [
+                { id: 'tm-m4', text: 'Set 5 new personal bests (reps or weight)' },
+                { id: 'tm-m5', text: 'Hit your weekly workout target 4 weeks in a row' },
+                { id: 'tm-m6', text: 'Average 8+ hours of sleep on school nights' }
+              ]
+            }
+          ]
+        },
+        teen_female: {
+          id: 'teen_female',
+          icon: '🌟',
+          label: 'Teen Female',
+          shortGoal: 'Tone & Confidence',
+          goalDesc: 'Build lean athletic tone, core strength, balance & confidence safely.',
+          showWaist: false,
+          focusBanners: {
+            mon: '<strong>Monday Focus (Smooth Form):</strong> Focus on crisp balance, tall posture, and steady breathing through every set.',
+            wed: '<strong>Wednesday Focus (Core &amp; Control):</strong> Take 2 seconds lowering on squats, lunges, and bridges to feel muscles working.',
+            sat: '<strong>Saturday Focus (Athletic Energy):</strong> Move confidently through the circuit and aim for +1 clean rep or +5s on planks!'
+          },
+          badges: [
+            { cls: 'accent', text: '🌟 Tone & Agility 3x/Wk' },
+            { cls: 'safe', text: '⚖️ Balance & Core' },
+            { cls: '', text: '😴 8–9h Sleep Recovery' },
+            { cls: '', text: '💧 Water First' }
+          ],
+          roadmapPhases: [
+            {
+              id: 'tf-p1',
+              title: 'Level 1: Confidence, Posture & Core',
+              summary: 'Build strong movement habits that feel empowering for sports, energy, and daily life.',
+              milestones: [
+                { id: 'tf-m1', text: 'Complete 12 saved workouts consistently' },
+                { id: 'tf-m2', text: 'Hold a solid plank with flat back for 30+ seconds' },
+                { id: 'tf-m3', text: 'Stay hydrated with water during school & workouts' }
+              ]
+            },
+            {
+              id: 'tf-p2',
+              title: 'Level 2: Athletic Strength & Streaks',
+              summary: 'Celebrate steady personal bests in reps, balance, and consistency.',
+              milestones: [
+                { id: 'tf-m4', text: 'Hit 5 new personal bests in your workout log' },
+                { id: 'tf-m5', text: 'Complete your weekly workout target 4 weeks in a row' },
+                { id: 'tf-m6', text: 'Balance strength days with fun active movement & sleep' }
+              ]
+            }
+          ]
+        }
+      };
+
+      const VALID_PROFILES = new Set(Object.keys(PROFILE_CONFIGS));
+
+      /* ======================================================================
          2. STATE MANAGEMENT (SAFE TRY/CATCH DEFAULT MERGING)
          ====================================================================== */
       const DEFAULT_STATE = {
@@ -2633,6 +3610,9 @@
         volume: 80,
         soundPack: 'zen',
         soundEvents: { check: 'bowl', beep: 'chime', shuffle: 'chime', celebration: 'bowl' },
+        profileType: 'adult_male',
+        displayName: '',
+        userAge: '',
         selectedDay: 'mon',
         workoutFocus: 'mon',
         shoulderMode: 'good', // 'good' | 'tight' | 'protect'
@@ -2644,6 +3624,7 @@
         completedSets: {},
         exerciseLogs: {},
         workoutHistory: [],
+        goals: { weeklyWorkouts: 3, customTargets: [] },
         mealIndices: { breakfast: 0, lunch: 0, dinner: 0, hydration: 0 },
         lockedMeals: {},
         checkedGroceries: {},
@@ -2797,6 +3778,92 @@
         return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
       }
 
+      function getProfileConfig(profileType) {
+        return PROFILE_CONFIGS[VALID_PROFILES.has(profileType) ? profileType : 'adult_male'];
+      }
+
+      function getNumericAge(rawAge) {
+        const n = Number(rawAge);
+        if (!Number.isFinite(n) || n < 10 || n > 99) return null;
+        return Math.round(n);
+      }
+
+      function getAgeTierInfo(profileType, rawAge) {
+        const age = getNumericAge(rawAge);
+        const isTeenProfile = profileType === 'teen_male' || profileType === 'teen_female';
+        if (age === null) {
+          return isTeenProfile
+            ? { tier: 'teen_older', label: 'Teen (14–17 Standard)', note: 'Enter your age (10–17) to fine-tune bodyweight vs. dumbbell exercises.' }
+            : { tier: 'adult', label: 'Adult Standard', note: 'Enter your age to tailor warm-up, rep-range, and joint-safety guidance.' };
+        }
+        if (age <= 13) {
+          return { tier: 'youth', label: `Youth Foundation (Age ${age})`, note: 'Uses bodyweight & light-band exercises safe for developing joints—no heavy spinal loading.' };
+        }
+        if (age <= 17) {
+          return { tier: 'teen_older', label: `Athletic Teen (Age ${age})`, note: 'Controlled dumbbells & bodyweight progression focused on form, posture, and steady rep gains.' };
+        }
+        if (age >= 50) {
+          return { tier: 'masters', label: `Masters Joint-Friendly (Age ${age})`, note: 'Includes an extra warm-up reminder and emphasizes smooth 10–15 rep joint-friendly control.' };
+        }
+        return { tier: 'adult', label: `Prime Adult (Age ${age})`, note: 'Full standard program calibrated for your selected profile goal.' };
+      }
+
+      function getActiveWorkoutSupersets(profileType, rawAge) {
+        const pt = VALID_PROFILES.has(profileType != null ? profileType : state.profileType)
+          ? (profileType != null ? profileType : state.profileType)
+          : 'adult_male';
+        const age = getNumericAge(rawAge !== undefined ? rawAge : state.userAge);
+        if (pt === 'adult_female') return ADULT_FEMALE_SUPERSETS;
+        if (pt === 'teen_male') return (age !== null && age <= 13) ? TEEN_MALE_YOUTH_SUPERSETS : TEEN_MALE_SUPERSETS;
+        if (pt === 'teen_female') return (age !== null && age <= 13) ? TEEN_FEMALE_YOUTH_SUPERSETS : TEEN_FEMALE_SUPERSETS;
+        return WORKOUT_SUPERSETS;
+      }
+
+      function getAgeSuggestion(profileType, rawAge) {
+        const age = getNumericAge(rawAge);
+        if (age === null) return null;
+        if (age < 18 && profileType === 'adult_male') return { target: 'teen_male', msg: `Age ${age} matches Teen Male best for youth-safe progression.` };
+        if (age < 18 && profileType === 'adult_female') return { target: 'teen_female', msg: `Age ${age} matches Teen Female best for youth-safe progression.` };
+        if (age >= 18 && profileType === 'teen_male') return { target: 'adult_male', msg: `Age ${age} matches Adult Male best for the full 6+1 muscle & trim-waist program.` };
+        if (age >= 18 && profileType === 'teen_female') return { target: 'adult_female', msg: `Age ${age} matches Adult Female best for the full lean-tone program.` };
+        return null;
+      }
+
+      function getWeekStartISO(isoDate) {
+        const dStr = isValidISODate(isoDate) ? isoDate : getTodayLocalISO();
+        const [y, m, d] = dStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const offset = (dt.getDay() + 6) % 7; // Mon = 0, Sun = 6
+        dt.setDate(dt.getDate() - offset);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      }
+
+      function parseNumericFirst(str) {
+        const m = String(str || '').match(/\d+(\.\d+)?/);
+        if (!m) return null;
+        const n = Number(m[0]);
+        return Number.isFinite(n) && n > 0 ? n : null;
+      }
+
+      function sanitizeGoals(obj) {
+        const weeklyRaw = isPlainObject(obj) ? Number(obj.weeklyWorkouts) : 3;
+        const weeklyWorkouts = Number.isFinite(weeklyRaw) ? Math.min(6, Math.max(1, Math.round(weeklyRaw))) : 3;
+        const customTargets = [];
+        if (isPlainObject(obj) && Array.isArray(obj.customTargets)) {
+          obj.customTargets.forEach(item => {
+            if (!isPlainObject(item)) return;
+            const id = typeof item.id === 'string' && isSafeKey(item.id) ? item.id.trim() : '';
+            const exId = typeof item.exerciseId === 'string' ? item.exerciseId.trim() : '';
+            const exName = typeof item.exerciseName === 'string' ? item.exerciseName.trim() : '';
+            const metric = item.metric === 'reps' ? 'reps' : 'wt';
+            const targetVal = Number(item.targetVal);
+            if (!id || !exId || !exName || !Number.isFinite(targetVal) || targetVal <= 0 || targetVal > 2000) return;
+            customTargets.push({ id, exerciseId: exId, exerciseName: exName, metric, targetVal });
+          });
+        }
+        return { weeklyWorkouts, customTargets };
+      }
+
       function sanitizeWorkoutHistory(arr) {
         if (!Array.isArray(arr)) return [];
         const byId = new Map();
@@ -2805,6 +3872,7 @@
           const date = typeof item.date === 'string' ? item.date.trim() : '';
           if (!isValidISODate(date)) return;
           const focus = VALID_FOCUS.has(item.focus) ? item.focus : 'mon';
+          const profileType = VALID_PROFILES.has(item.profileType) ? item.profileType : 'adult_male';
           const rawId = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `wh_${date}_${focus}`;
           if (!isSafeKey(rawId)) return;
           const shoulderMode = VALID_SHOULDER.has(item.shoulderMode) ? item.shoulderMode : 'good';
@@ -2835,6 +3903,7 @@
             id: rawId,
             date,
             focus,
+            profileType,
             shoulderMode,
             deloadMode,
             setsCompleted,
@@ -2865,6 +3934,11 @@
           const chosen = rawEvents[ev.key];
           base.soundEvents[ev.key] = VALID_SOUNDS.has(chosen) ? chosen : presetEvents[ev.key];
         });
+        base.profileType = VALID_PROFILES.has(parsed.profileType) ? parsed.profileType : base.profileType;
+        base.displayName = typeof parsed.displayName === 'string' ? parsed.displayName.trim().slice(0, 32) : '';
+        const parsedAge = getNumericAge(parsed.userAge);
+        base.userAge = parsedAge !== null ? String(parsedAge) : '';
+        base.goals = sanitizeGoals(parsed.goals);
         base.selectedDay = VALID_DAYS.has(parsed.selectedDay) ? parsed.selectedDay : base.selectedDay;
         base.workoutFocus = VALID_FOCUS.has(parsed.workoutFocus) ? parsed.workoutFocus : base.workoutFocus;
         base.shoulderMode = VALID_SHOULDER.has(parsed.shoulderMode) ? parsed.shoulderMode : base.shoulderMode;
@@ -3631,17 +4705,245 @@
         if (whEl) whEl.textContent = String(state.workoutHistory.length);
       }
 
+      function computePersonalBests(historyList) {
+        const list = Array.isArray(historyList) ? historyList : state.workoutHistory;
+        const bests = {};
+        list.forEach(w => {
+          (w.exercises || []).forEach(ex => {
+            const wt = parseNumericFirst(ex.wt);
+            const reps = parseNumericFirst(ex.reps);
+            if (!wt && !reps) return;
+            if (!bests[ex.id]) {
+              bests[ex.id] = { id: ex.id, name: ex.name, bestWt: null, bestWtDate: '', bestReps: null, bestRepsDate: '' };
+            }
+            const rec = bests[ex.id];
+            if (wt !== null && (rec.bestWt === null || wt > rec.bestWt)) {
+              rec.bestWt = wt;
+              rec.bestWtDate = w.date;
+            }
+            if (reps !== null && (rec.bestReps === null || reps > rec.bestReps)) {
+              rec.bestReps = reps;
+              rec.bestRepsDate = w.date;
+            }
+          });
+        });
+        return bests;
+      }
+
+      function computeWeeklyProgress(historyList, weeklyTarget) {
+        const list = Array.isArray(historyList) ? historyList : state.workoutHistory;
+        const target = Math.max(1, Math.min(6, Math.round(Number(weeklyTarget) || 3)));
+        const byWeek = {};
+        list.forEach(w => {
+          const wk = getWeekStartISO(w.date);
+          byWeek[wk] = (byWeek[wk] || 0) + 1;
+        });
+        const thisWeekKey = getWeekStartISO(getTodayLocalISO());
+        const thisWeekCount = byWeek[thisWeekKey] || 0;
+        let streak = 0;
+        const [y, m, d] = thisWeekKey.split('-').map(Number);
+        const cursor = new Date(y, m - 1, d);
+        if (thisWeekCount >= target) {
+          streak = 1;
+          cursor.setDate(cursor.getDate() - 7);
+        } else {
+          cursor.setDate(cursor.getDate() - 7);
+        }
+        while (true) {
+          const wkKey = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
+          if ((byWeek[wkKey] || 0) >= target) {
+            streak++;
+            cursor.setDate(cursor.getDate() - 7);
+          } else {
+            break;
+          }
+        }
+        return { thisWeekCount, target, streak, totalSessions: list.length };
+      }
+
+      function renderProfileUI() {
+        const cfg = getProfileConfig(state.profileType);
+        const ageNum = getNumericAge(state.userAge);
+        const tier = getAgeTierInfo(state.profileType, state.userAge);
+
+        const titleEl = document.getElementById('header-profile-title');
+        const subEl = document.getElementById('header-profile-sub');
+        const badgeStrip = document.getElementById('header-badge-strip');
+        if (titleEl) {
+          const namePart = state.displayName ? `${state.displayName} • ` : '';
+          const agePart = ageNum !== null ? ` (Age ${ageNum})` : '';
+          titleEl.textContent = `${cfg.icon} ${namePart}${cfg.label}${agePart}`;
+        }
+        if (subEl) subEl.textContent = cfg.shortGoal;
+        if (badgeStrip && Array.isArray(cfg.badges)) {
+          badgeStrip.innerHTML = cfg.badges.map(b => `<span class="status-badge ${escHtml(b.cls)}">${escHtml(b.text)}</span>`).join('');
+        }
+
+        // Toggle waist card vs teen performance-first card
+        const inlineWaist = document.getElementById('inline-waist-card');
+        if (inlineWaist && !cfg.showWaist) {
+          inlineWaist.style.display = 'none';
+        }
+        const roadWaist = document.getElementById('roadmap-waist-card');
+        const teenCard = document.getElementById('teen-performance-card');
+        if (roadWaist) roadWaist.style.display = cfg.showWaist ? 'block' : 'none';
+        if (teenCard) teenCard.style.display = cfg.showWaist ? 'none' : 'block';
+
+        // Render profile picker modal contents
+        const optsEl = document.getElementById('profile-type-options');
+        if (optsEl) {
+          optsEl.innerHTML = Object.keys(PROFILE_CONFIGS).map(pid => {
+            const p = PROFILE_CONFIGS[pid];
+            const selected = pid === state.profileType;
+            return `
+              <button type="button" class="profile-option ${selected ? 'selected' : ''}" data-action="set-profile-type" data-profile="${escHtml(pid)}" aria-pressed="${selected}">
+                <span class="profile-option-title">${escHtml(p.icon)} ${escHtml(p.label)}</span>
+                <span class="profile-option-desc">${escHtml(p.shortGoal)}</span>
+              </button>`;
+          }).join('');
+        }
+
+        const nameIn = document.getElementById('profile-name-input');
+        const ageIn = document.getElementById('profile-age-input');
+        if (nameIn && document.activeElement !== nameIn) nameIn.value = state.displayName || '';
+        if (ageIn && document.activeElement !== ageIn) ageIn.value = state.userAge || '';
+
+        const tierNote = document.getElementById('profile-age-tier-note');
+        if (tierNote) {
+          tierNote.innerHTML = `<strong>${escHtml(tier.label)}:</strong> ${escHtml(tier.note)}`;
+        }
+
+        const tipEl = document.getElementById('profile-age-tip');
+        if (tipEl) {
+          const suggestion = getAgeSuggestion(state.profileType, state.userAge);
+          if (suggestion) {
+            const targetCfg = getProfileConfig(suggestion.target);
+            tipEl.style.display = 'flex';
+            tipEl.innerHTML = `<span>💡 ${escHtml(suggestion.msg)}</span><button type="button" class="btn-secondary" data-action="set-profile-type" data-profile="${escHtml(suggestion.target)}" style="min-height:30px; padding:4px 9px; font-size:0.72rem;">Switch to ${escHtml(targetCfg.label)}</button>`;
+          } else {
+            tipEl.style.display = 'none';
+            tipEl.innerHTML = '';
+          }
+        }
+
+        const acctBadge = document.getElementById('account-mode-badge');
+        const acctArea = document.getElementById('account-controls-area');
+        if (acctBadge && acctArea) {
+          if (!hasCloudConfig) {
+            acctBadge.textContent = 'Local Only Mode';
+            acctBadge.className = 'status-badge';
+            acctArea.innerHTML = '<div style="font-size:0.72rem; color:var(--text-muted);">Ready for Supabase + Google OAuth keys (<code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>, <code>GOOGLE_CLIENT_ID</code>). Everything saves locally on this device right now.</div>';
+          } else {
+            acctBadge.textContent = 'Cloud Configured';
+            acctBadge.className = 'status-badge safe';
+            acctArea.innerHTML = '<div style="font-size:0.72rem; color:var(--text-secondary);">Supabase config detected. Sign-in sync active.</div>';
+          }
+        }
+      }
+
+      function renderGoalsCard() {
+        const cfg = getProfileConfig(state.profileType);
+        const subEl = document.getElementById('goals-focus-sub');
+        if (subEl) subEl.textContent = cfg.goalDesc;
+
+        const prog = computeWeeklyProgress(state.workoutHistory, state.goals.weeklyWorkouts);
+        const bests = computePersonalBests(state.workoutHistory);
+        const bestKeys = Object.keys(bests);
+        const pct = Math.min(100, Math.round((prog.thisWeekCount / prog.target) * 100));
+
+        const wkVal = document.getElementById('goals-week-val');
+        const prCnt = document.getElementById('goals-pr-count');
+        const totEl = document.getElementById('goals-total-sessions');
+        const streakEl = document.getElementById('goals-streak-badge');
+        const barEl = document.getElementById('goals-week-bar');
+        const wrapEl = document.getElementById('goals-week-wrap');
+        const selEl = document.getElementById('weekly-goal-select');
+
+        if (wkVal) wkVal.textContent = `${prog.thisWeekCount}/${prog.target}`;
+        if (prCnt) prCnt.textContent = String(bestKeys.length);
+        if (totEl) totEl.textContent = String(prog.totalSessions);
+        if (streakEl) {
+          streakEl.textContent = `🔥 ${prog.streak} wk streak`;
+          streakEl.className = prog.streak > 0 ? 'status-badge safe' : 'status-badge';
+        }
+        if (barEl) barEl.style.width = `${pct}%`;
+        if (wrapEl) wrapEl.setAttribute('aria-valuenow', String(pct));
+        if (selEl) selEl.value = String(prog.target);
+
+        const prListEl = document.getElementById('goals-pr-list');
+        if (prListEl) {
+          if (!bestKeys.length) {
+            prListEl.innerHTML = '<p style="font-size:0.75rem; color:var(--text-muted); margin:4px 0 0 0;">Save a workout with weight or reps to start tracking automatic Personal Records!</p>';
+          } else {
+            prListEl.innerHTML = `<div class="pr-chip-list">${bestKeys.slice(0, 8).map(k => {
+              const b = bests[k];
+              const cleanName = b.name.replace(/^[1-3+][AB1]?\.\s*/, '');
+              const parts = [];
+              if (b.bestWt !== null) parts.push(`${b.bestWt} lb`);
+              if (b.bestReps !== null) parts.push(`${b.bestReps} reps`);
+              return `<span class="pr-chip"><strong>${escHtml(cleanName)}:</strong> ${escHtml(parts.join(' • '))}</span>`;
+            }).join('')}</div>`;
+          }
+        }
+
+        // Populate exercise select for custom goals from active profile
+        const exSel = document.getElementById('goal-exercise-select');
+        if (exSel) {
+          const prev = exSel.value;
+          const activeSets = getActiveWorkoutSupersets();
+          const opts = [];
+          activeSets.forEach(g => {
+            g.exercises.forEach(ex => {
+              const clean = ex.name.replace(/^[1-3+][AB1]?\.\s*/, '');
+              opts.push(`<option value="${escHtml(ex.id)}" data-name="${escHtml(clean)}">${escHtml(clean)}</option>`);
+            });
+          });
+          exSel.innerHTML = opts.join('');
+          if (prev && Array.from(exSel.options || []).some(o => o.value === prev)) exSel.value = prev;
+        }
+
+        const customEl = document.getElementById('goals-custom-list');
+        if (customEl) {
+          const targets = state.goals.customTargets || [];
+          if (!targets.length) {
+            customEl.innerHTML = '<p style="font-size:0.75rem; color:var(--text-muted); margin:4px 0 0 0;">Set a weight or rep target below and IronStride will celebrate when you crush it!</p>';
+          } else {
+            customEl.innerHTML = targets.map(g => {
+              const b = bests[g.exerciseId];
+              const current = b ? (g.metric === 'wt' ? (b.bestWt || 0) : (b.bestReps || 0)) : 0;
+              const achieved = current >= g.targetVal;
+              const gPct = Math.min(100, Math.round((current / g.targetVal) * 100));
+              const unit = g.metric === 'wt' ? ' lb' : ' reps';
+              return `
+                <div class="goal-item ${achieved ? 'done' : ''}">
+                  <div class="goal-item-top">
+                    <span>${achieved ? '🏆 ' : ''}${escHtml(g.exerciseName)} → ${g.targetVal}${unit}</span>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <span style="font-size:0.72rem; color:${achieved ? 'var(--success)' : 'var(--text-secondary)'};">${current}/${g.targetVal}${unit}</span>
+                      <button type="button" class="waist-del-btn" data-action="delete-custom-goal" data-goal-id="${escHtml(g.id)}" aria-label="Remove goal for ${escHtml(g.exerciseName)}">✕</button>
+                    </div>
+                  </div>
+                  <div class="progress-wrap" style="height:7px; margin:6px 0 0 0;">
+                    <div class="progress-fill" style="width:${gPct}%;"></div>
+                  </div>
+                </div>`;
+            }).join('');
+          }
+        }
+      }
+
       function buildWorkoutSnapshot(focus, shoulderMode, deloadMode, dateStr) {
         const f = VALID_FOCUS.has(focus) ? focus : 'mon';
         const sMode = VALID_SHOULDER.has(shoulderMode) ? shoulderMode : 'good';
         const useSwap = sMode === 'tight' || sMode === 'protect';
         const isDeload = deloadMode === true;
+        const supersets = getActiveWorkoutSupersets();
         const exercises = [];
         let setsCompleted = 0;
         let setsTotal = 0;
         let hasAnyLog = false;
 
-        WORKOUT_SUPERSETS.forEach(group => {
+        supersets.forEach(group => {
           group.exercises.forEach(raw => {
             const isSwapped = !!(useSwap && raw.tightSwap);
             const ex = isSwapped ? { ...raw, ...raw.tightSwap } : raw;
@@ -3670,10 +4972,12 @@
         });
 
         const date = isValidISODate(dateStr) ? dateStr : getTodayLocalISO();
+        const profilePart = state.profileType === 'adult_male' ? '' : `_${state.profileType}`;
         return {
-          id: `wh_${date}_${f}`,
+          id: `wh_${date}_${f}${profilePart}`,
           date,
           focus: f,
+          profileType: state.profileType,
           shoulderMode: sMode,
           deloadMode: isDeload,
           setsCompleted,
@@ -3891,13 +5195,16 @@
             const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Mon';
             const deloadBadge = s.deloadMode ? '<span class="wh-badge warn">Deload</span>' : '';
             const swapBadge = s.exercises.some(e => e.swapped) ? '<span class="wh-badge warn">Swap</span>' : '';
+            const profBadge = (s.profileType && s.profileType !== state.profileType)
+              ? `<span class="wh-badge">${escHtml(getProfileConfig(s.profileType).label)}</span>`
+              : '';
             return `
               <button class="wh-card" data-action="view-workout-detail" data-id="${escHtml(s.id)}">
                 <div class="wh-card-main">
                   <div class="wh-card-top">
                     <span>${escHtml(formatWaistDate(s.date))}</span>
                     <span class="wh-badge accent">${escHtml(focusShort)}</span>
-                    ${deloadBadge}${swapBadge}
+                    ${profBadge}${deloadBadge}${swapBadge}
                   </div>
                   <div class="wh-card-sub">${escHtml(buildHistoryCardSubtitle(s))}</div>
                 </div>
@@ -3918,10 +5225,16 @@
           showToast('⚠️ Check off at least one set or enter weight/reps first.', 'warn');
           return null;
         }
+        // Snapshot prior bests & weekly count so we can detect PRs and hit goals!
+        const priorList = state.workoutHistory.filter(w => w.id !== snap.id);
+        const priorBests = computePersonalBests(priorList);
+        const priorWeek = computeWeeklyProgress(priorList, state.goals.weeklyWorkouts);
+
         const entry = {
           id: snap.id,
           date: snap.date,
           focus: snap.focus,
+          profileType: snap.profileType,
           shoulderMode: snap.shoulderMode,
           deloadMode: snap.deloadMode,
           setsCompleted: snap.setsCompleted,
@@ -3941,10 +5254,42 @@
           if (cmp !== 0) return cmp;
           return b.id.localeCompare(a.id);
         });
+
+        const celebrations = [];
+        entry.exercises.forEach(ex => {
+          const prev = priorBests[ex.id];
+          const wt = parseNumericFirst(ex.wt);
+          const reps = parseNumericFirst(ex.reps);
+          const cleanName = ex.name.replace(/^[1-3+][AB1]?\.\s*/, '');
+          if (prev) {
+            if (wt !== null && prev.bestWt !== null && wt > prev.bestWt) {
+              celebrations.push(`New weight PR on ${cleanName}: ${wt} lb (prev ${prev.bestWt} lb)`);
+            } else if (reps !== null && prev.bestReps !== null && reps > prev.bestReps && (wt === null || prev.bestWt === null || wt >= prev.bestWt)) {
+              celebrations.push(`New rep PR on ${cleanName}: ${reps} reps (prev ${prev.bestReps})`);
+            }
+          }
+        });
+
+        const newWeek = computeWeeklyProgress(state.workoutHistory, state.goals.weeklyWorkouts);
+        if (newWeek.thisWeekCount >= newWeek.target && priorWeek.thisWeekCount < priorWeek.target) {
+          celebrations.push(`Weekly goal hit: ${newWeek.thisWeekCount}/${newWeek.target} workouts!`);
+        }
+
+        const newBests = computePersonalBests(state.workoutHistory);
+        (state.goals.customTargets || []).forEach(g => {
+          const prevVal = priorBests[g.exerciseId] ? (g.metric === 'wt' ? (priorBests[g.exerciseId].bestWt || 0) : (priorBests[g.exerciseId].bestReps || 0)) : 0;
+          const curVal = newBests[g.exerciseId] ? (g.metric === 'wt' ? (newBests[g.exerciseId].bestWt || 0) : (newBests[g.exerciseId].bestReps || 0)) : 0;
+          if (curVal >= g.targetVal && prevVal < g.targetVal) {
+            const unit = g.metric === 'wt' ? ' lb' : ' reps';
+            celebrations.push(`Custom goal achieved: ${g.exerciseName} → ${g.targetVal}${unit}!`);
+          }
+        });
+
         saveState();
         renderWorkoutHistoryBar();
         renderDataModalSummary();
-        return { entry, updated };
+        renderGoalsCard();
+        return { entry, updated, celebrations };
       }
 
       function renderWeekTab() {
@@ -3987,10 +5332,11 @@
         if (txt) txt.textContent = `${done} of ${total} completed`;
         if (pctEl) pctEl.textContent = `${pct}%`;
 
-        // Show inline Morning Waist Logger on Mon & Sun
+        // Show inline Morning Waist Logger on Mon & Sun (adult profiles only)
         const waistCard = document.getElementById('inline-waist-card');
         if (waistCard) {
-          waistCard.style.display = (day.id === 'mon' || day.id === 'sun') ? 'block' : 'none';
+          const cfg = getProfileConfig(state.profileType);
+          waistCard.style.display = (cfg.showWaist && (day.id === 'mon' || day.id === 'sun')) ? 'block' : 'none';
         }
         updateWaistDisplays();
 
@@ -4064,15 +5410,24 @@
           p.classList.toggle('active', active);
           p.setAttribute('aria-pressed', String(active));
         });
+        const cfg = getProfileConfig(state.profileType);
+        const focusBanners = cfg.focusBanners || FOCUS_BANNERS;
         const focusBanner = document.getElementById('workout-focus-banner');
-        if (focusBanner) focusBanner.innerHTML = FOCUS_BANNERS[state.workoutFocus] || FOCUS_BANNERS.mon;
+        if (focusBanner) {
+          const tier = getAgeTierInfo(state.profileType, state.userAge);
+          const tierSuffix = (tier.tier === 'masters')
+            ? ' <em>(Age 50+ Tip: take 3–5 extra min to warm up smoothly.)</em>'
+            : ((tier.tier === 'youth') ? ' <em>(Youth-Safe Bodyweight &amp; Band Tier active.)</em>' : '');
+          focusBanner.innerHTML = (focusBanners[state.workoutFocus] || focusBanners.mon) + tierSuffix;
+        }
 
         const container = document.getElementById('workout-circuit-container');
         if (!container) return;
 
         const useSwap = state.shoulderMode === 'tight' || state.shoulderMode === 'protect';
         const focusShort = FOCUS_SHORT_LABELS[state.workoutFocus] || 'Mon';
-        container.innerHTML = WORKOUT_SUPERSETS.map(group => {
+        const activeSupersets = getActiveWorkoutSupersets();
+        container.innerHTML = activeSupersets.map(group => {
           const cardsHtml = group.exercises.map(raw => {
             const isSwapped = !!(useSwap && raw.tightSwap);
             const ex = isSwapped ? { ...raw, ...raw.tightSwap } : raw;
@@ -4197,14 +5552,18 @@
       }
 
       function renderRoadmapTab() {
+        renderProfileUI();
+        renderGoalsCard();
         updateWaistDisplays();
         renderWaistHistory();
         const container = document.getElementById('roadmap-phases-container');
         if (!container) return;
         let total = 0;
         let done = 0;
+        const cfg = getProfileConfig(state.profileType);
+        const phases = cfg.roadmapPhases || ROADMAP_PHASES;
 
-        container.innerHTML = ROADMAP_PHASES.map(phase => {
+        container.innerHTML = phases.map(phase => {
           const rows = phase.milestones.map(m => {
             total++;
             const isDone = !!state.checkedMilestones[m.id];
@@ -4700,7 +6059,9 @@
             if (nowChecked && day && day.habits.every(h => state.checkedHabits[h.id])) {
               playSFX('celebration');
               launchConfetti();
+              const title = document.getElementById('celebration-modal-title');
               const msg = document.getElementById('celebration-msg');
+              if (title) title.textContent = '100% Day Complete!';
               if (msg) msg.textContent = `${day.heading} is 100% locked in!`;
               openModal('celebration-modal');
             }
@@ -4788,11 +6149,76 @@
           case 'save-workout-history': {
             const res = saveWorkoutSnapshot(state.workoutFocus);
             if (res) {
-              playSFX('check');
               const focusShort = FOCUS_SHORT_LABELS[res.entry.focus] || 'Workout';
-              showToast(res.updated
-                ? `↻ Updated ${focusShort} (${res.entry.setsCompleted}/${res.entry.setsTotal} sets) in history.`
-                : `✓ Saved ${focusShort} (${res.entry.setsCompleted}/${res.entry.setsTotal} sets) to history.`);
+              if (res.celebrations && res.celebrations.length > 0) {
+                playSFX('celebration');
+                launchConfetti();
+                const title = document.getElementById('celebration-modal-title');
+                const msg = document.getElementById('celebration-msg');
+                if (title) title.textContent = 'New Milestone Unlocked! 🎉';
+                if (msg) msg.textContent = res.celebrations.join(' • ');
+                openModal('celebration-modal');
+              } else {
+                playSFX('check');
+                showToast(res.updated
+                  ? `↻ Updated ${focusShort} (${res.entry.setsCompleted}/${res.entry.setsTotal} sets) in history.`
+                  : `✓ Saved ${focusShort} (${res.entry.setsCompleted}/${res.entry.setsTotal} sets) to history.`);
+              }
+            }
+            break;
+          }
+
+          case 'set-profile-type': {
+            const p = btn.getAttribute('data-profile');
+            if (VALID_PROFILES.has(p)) {
+              state.profileType = p;
+              saveState();
+              renderAll();
+              playSFX('check');
+              const cfg = getProfileConfig(p);
+              showToast(`${cfg.icon} Switched to ${cfg.label} (${cfg.shortGoal}).`);
+            }
+            break;
+          }
+
+          case 'add-custom-goal': {
+            const exSel = document.getElementById('goal-exercise-select');
+            const metricSel = document.getElementById('goal-metric-select');
+            const targetIn = document.getElementById('goal-target-input');
+            const exId = exSel ? exSel.value : '';
+            const selectedOpt = exSel && exSel.options ? exSel.options[exSel.selectedIndex] : null;
+            const exName = (selectedOpt && selectedOpt.getAttribute('data-name')) || (selectedOpt ? selectedOpt.textContent : '');
+            const metric = metricSel && metricSel.value === 'reps' ? 'reps' : 'wt';
+            const targetVal = Number(targetIn ? targetIn.value : '');
+            if (!exId || !Number.isFinite(targetVal) || targetVal <= 0 || targetVal > 2000) {
+              showToast('⚠️ Enter a valid positive target number.', 'warn');
+              if (targetIn) targetIn.focus();
+              break;
+            }
+            if (!isPlainObject(state.goals)) state.goals = { weeklyWorkouts: 3, customTargets: [] };
+            if (!Array.isArray(state.goals.customTargets)) state.goals.customTargets = [];
+            state.goals.customTargets.push({
+              id: `g_${Date.now()}`,
+              exerciseId: exId,
+              exerciseName: exName || exId,
+              metric,
+              targetVal: Math.round(targetVal * 10) / 10
+            });
+            if (targetIn) targetIn.value = '';
+            saveState();
+            renderGoalsCard();
+            playSFX('check');
+            showToast(`🎯 Goal added: ${exName} → ${targetVal}${metric === 'wt' ? ' lb' : ' reps'}`);
+            break;
+          }
+
+          case 'delete-custom-goal': {
+            const gid = btn.getAttribute('data-goal-id');
+            if (gid && state.goals && Array.isArray(state.goals.customTargets)) {
+              state.goals.customTargets = state.goals.customTargets.filter(g => g.id !== gid);
+              saveState();
+              renderGoalsCard();
+              playSFX('shuffle');
             }
             break;
           }
@@ -4806,7 +6232,13 @@
               renderWorkoutHistoryModal();
               playSFX('check');
               const focusShort = FOCUS_SHORT_LABELS[res.entry.focus] || 'Workout';
-              showToast(`✓ Saved ${focusShort} snapshot to history.`);
+              if (res.celebrations && res.celebrations.length > 0) {
+                playSFX('celebration');
+                launchConfetti();
+                showToast(`🎉 ${res.celebrations[0]}`);
+              } else {
+                showToast(`✓ Saved ${focusShort} snapshot to history.`);
+              }
             }
             break;
           }
@@ -5100,6 +6532,19 @@
       });
 
       document.addEventListener('input', function (e) {
+        if (e.target.id === 'profile-name-input') {
+          state.displayName = String(e.target.value || '').trim().slice(0, 32);
+          saveState();
+          renderProfileUI();
+        }
+        if (e.target.id === 'profile-age-input') {
+          const raw = String(e.target.value || '').trim();
+          const n = getNumericAge(raw);
+          state.userAge = raw === '' ? '' : (n !== null ? String(n) : raw);
+          saveState();
+          renderProfileUI();
+          renderCircuitTab();
+        }
         if (e.target.id === 'volume-slider') {
           const val = Number(e.target.value);
           state.volume = Number.isFinite(val) ? Math.min(100, Math.max(10, Math.round(val))) : 80;
@@ -5127,6 +6572,15 @@
       });
 
       document.addEventListener('change', function (e) {
+        if (e.target.id === 'weekly-goal-select') {
+          const n = Math.min(6, Math.max(1, Math.round(Number(e.target.value) || 3)));
+          if (!isPlainObject(state.goals)) state.goals = { weeklyWorkouts: 3, customTargets: [] };
+          state.goals.weeklyWorkouts = n;
+          saveState();
+          renderGoalsCard();
+          playSFX('check');
+          return;
+        }
         if (e.target.hasAttribute && e.target.hasAttribute('data-sound-event')) {
           const evKey = e.target.getAttribute('data-sound-event');
           const soundVal = e.target.value;
@@ -5189,6 +6643,7 @@
 
       function renderAll() {
         applyTheme(state.theme);
+        renderProfileUI();
         renderWeekTab();
         renderCircuitTab();
         renderMealsTab();
