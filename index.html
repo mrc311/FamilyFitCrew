@@ -859,6 +859,228 @@
       background: rgba(0, 0, 0, 0.2);
     }
 
+    .today-date-card {
+      padding: 12px 13px;
+    }
+
+    .date-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .date-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .date-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .date-picker-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      min-height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .date-picker-native {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .past-date-pill {
+      display: none;
+      margin-bottom: 8px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: var(--warning-soft);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+      color: var(--warning);
+      font-size: 0.72rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .past-date-pill.show {
+      display: flex;
+    }
+
+    .week-dots-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .week-dot-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 5px 2px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .week-dot-btn.is-today {
+      border-color: var(--accent);
+    }
+
+    .week-dot-btn.selected {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    .wd-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .wd-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .wd-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: transparent;
+      margin-top: 1px;
+    }
+
+    .week-dot-btn.has-workout .wd-dot {
+      background: var(--success);
+    }
+
+    .week-dot-btn.selected.has-workout .wd-dot {
+      background: var(--accent-text);
+    }
+
+    .timer-compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .timer-compact-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .timer-card.compact {
+      padding: 9px 12px;
+    }
+
+    .timer-card.compact .timer-display {
+      font-size: 1.32rem;
+    }
+
+    .timer-presets-drawer {
+      display: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .timer-presets-drawer.open {
+      display: flex;
+    }
+
+    .compact-opts-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .compact-opts-drawer {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .compact-opts-drawer.open {
+      display: block;
+    }
+
+    .last-log-hint {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .roadmap-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .roadmap-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .habits-section-card {
+      margin-top: 16px;
+    }
+
     .progress-wrap {
       background: var(--bg-surface-2);
       border-radius: 999px;
@@ -1897,7 +2119,7 @@
       </button>
 
       <div class="badge-strip" id="header-badge-strip">
-        <span class="status-badge accent">🏋️ Mon/Wed/Sat Gym</span>
+        <span class="status-badge accent">🏋️ 3x/Wk A/B/C Gym</span>
         <span class="status-badge safe">🛡️ Below-Shoulder Safe</span>
         <span class="status-badge">💧 Zero Liquid Calories</span>
         <span class="status-badge">🏓 Sun ~2-Hr Pickleball</span>
@@ -1906,30 +2128,118 @@
 
     <main id="app-main">
       <!-- ======================================================================
-           TAB 1: MON–SUN INTERACTIVE ROUTINE TRACKER
+           TAB 1: TODAY — DAILY WORKOUT LOGGER & HABITS
            ====================================================================== -->
-      <section id="tab-week" class="tab-panel active" role="tabpanel" aria-labelledby="nav-tab-week">
-        <div class="day-strip" id="day-strip"></div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title" id="selected-day-heading">Monday</h2>
-              <p style="font-size:0.78rem; color:var(--text-secondary); margin:2px 0 0 0;" id="selected-day-sub"></p>
+      <section id="tab-circuit" class="tab-panel active" role="tabpanel" aria-labelledby="nav-tab-circuit">
+        <!-- Date Navigation, 7-Day Workout Strip, A/B/C Switcher & Save/History -->
+        <div class="card today-date-card" id="today-date-card">
+          <div class="date-nav-row">
+            <div class="date-nav-group">
+              <button type="button" class="date-step-btn" data-action="step-log-date" data-delta="-1" aria-label="Previous day">‹</button>
+              <label class="date-picker-label" aria-label="Choose workout date">
+                <span id="active-date-display">Today</span>
+                <span aria-hidden="true" style="font-size:0.72rem; opacity:0.75;">▾</span>
+                <input type="date" id="active-log-date" class="date-picker-native" />
+              </label>
+              <button type="button" class="date-step-btn" data-action="step-log-date" data-delta="1" aria-label="Next day">›</button>
             </div>
-            <button class="btn-secondary" data-action="reset-day">↺ Reset Day</button>
+            <button type="button" class="btn-secondary" data-action="jump-today" id="jump-today-btn" style="display:none; min-height:34px; padding:5px 10px; font-size:0.74rem;">Today</button>
           </div>
 
-          <div class="progress-wrap" id="day-progress-wrap" role="progressbar" aria-label="Daily habit completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="progress-fill" id="day-progress-bar" style="width: 0%;"></div>
+          <div class="past-date-pill" id="past-date-pill">
+            <span id="past-date-pill-text">Logging for a past date</span>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--text-secondary);">
-            <span id="day-progress-text">0 of 4 completed</span>
-            <span id="day-progress-pct" style="font-weight:800; color:var(--accent);">0%</span>
+
+          <div class="week-dots-strip" id="day-strip" aria-label="Week calendar strip"></div>
+
+          <div class="focus-pills" id="workout-focus-pills" role="group" aria-label="Choose workout A, B, or C" style="margin-bottom:8px;">
+            <button class="focus-pill" data-action="set-focus" data-focus="mon" aria-pressed="true">Workout A • Form</button>
+            <button class="focus-pill" data-action="set-focus" data-focus="wed" aria-pressed="false">Workout B • Tempo</button>
+            <button class="focus-pill" data-action="set-focus" data-focus="sat" aria-pressed="false">Workout C • Progress</button>
+          </div>
+
+          <div style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:9px;" id="workout-focus-banner"></div>
+
+          <div class="circuit-history-bar" id="circuit-history-bar" style="padding:9px 0 0 0; border-top:1px solid var(--border-color);">
+            <div class="circuit-progress-meta">
+              <span class="circuit-progress-label" id="circuit-progress-label">Workout A Progress</span>
+              <span class="circuit-progress-val" id="circuit-progress-val">0 / 20 sets completed</span>
+            </div>
+            <div class="circuit-history-actions">
+              <button class="btn-secondary" data-action="open-workout-history" id="open-workout-history-btn" aria-haspopup="dialog">🕘 History</button>
+              <button class="btn-primary" data-action="save-workout-history" id="save-workout-history-btn">✓ Save Workout</button>
+            </div>
           </div>
         </div>
 
-        <!-- Inline Morning Waist Logger (Shown prominently on Mon & Sun) -->
+        <!-- Compact 1-Line Audio Rest Timer (Presets expand on tap) -->
+        <div class="card timer-card compact" id="timer-card">
+          <div class="timer-compact-row">
+            <div class="timer-compact-left">
+              <span style="font-size:0.72rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Rest</span>
+              <div class="timer-display" id="timer-display">01:00</div>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button class="btn-primary" data-action="toggle-timer" id="timer-start-btn" aria-pressed="false" style="min-height:34px; padding:6px 11px;">▶ Start</button>
+              <button class="btn-secondary" data-action="reset-timer" aria-label="Reset timer" style="min-height:34px; padding:6px 9px;">↺</button>
+              <button class="btn-secondary" data-action="toggle-timer-presets" id="timer-presets-toggle" aria-expanded="false" aria-label="Show rest timer presets" style="min-height:34px; padding:6px 9px;">Presets ▾</button>
+            </div>
+          </div>
+          <div class="timer-presets-drawer" id="timer-presets-drawer">
+            <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="45" aria-pressed="false">45s</button>
+            <button class="btn-secondary timer-preset-btn active-state" data-action="set-timer" data-sec="60" aria-pressed="true">60s</button>
+            <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="90" aria-pressed="false">90s</button>
+            <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="120" aria-pressed="false">120s</button>
+          </div>
+          <div class="timer-bar-track" style="margin-top:7px;">
+            <div class="timer-bar-fill" id="timer-bar-fill"></div>
+          </div>
+          <div class="timer-done-msg" id="timer-done-msg">✓ Rest complete — ready for your next set!</div>
+        </div>
+
+        <!-- Compact Shoulder & Deload Controls -->
+        <div class="compact-opts-row">
+          <button type="button" class="icon-pill-btn" data-action="toggle-shoulder-drawer" id="shoulder-drawer-btn" aria-expanded="false">🛡️ Shoulder: Good ▾</button>
+          <button type="button" class="icon-pill-btn" data-action="toggle-deload" id="deload-toggle-btn" aria-pressed="false">🔋 Deload: OFF</button>
+        </div>
+
+        <div class="compact-opts-drawer" id="shoulder-drawer">
+          <div style="font-size:0.78rem; font-weight:700; margin-bottom:7px;">🛡️ Left Shoulder Check-In:</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" role="group" aria-label="Left Shoulder Check-In Mode">
+            <button class="btn-secondary" data-action="set-shoulder" data-val="good" id="shoulder-good-btn" aria-pressed="true">Feeling Good</button>
+            <button class="btn-secondary" data-action="set-shoulder" data-val="tight" id="shoulder-tight-btn" aria-pressed="false">Mild Tightness</button>
+            <button class="btn-secondary" data-action="set-shoulder" data-val="protect" id="shoulder-protect-btn" aria-pressed="false">Protect Mode</button>
+          </div>
+        </div>
+
+        <div class="alert-banner" id="shoulder-alert-banner" style="display:none;"></div>
+        <div class="alert-banner" id="deload-alert-banner" style="display:none;">
+          <strong>🔋 Deload Week Active:</strong> Target sets are reduced by ~30% and weights should stay light/controlled so your left shoulder and joints recover fully.
+        </div>
+
+        <!-- Exercise Cards (Front & Center!) -->
+        <div id="workout-circuit-container"></div>
+
+        <!-- Daily Habits Checklist (Tucked neatly below the workout!) -->
+        <div class="card habits-section-card" id="today-habits-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="selected-day-heading">Daily Habits</h2>
+              <p style="font-size:0.75rem; color:var(--text-secondary); margin:2px 0 0 0;" id="selected-day-sub"></p>
+            </div>
+            <button class="btn-secondary" data-action="reset-day" style="min-height:32px; padding:5px 9px; font-size:0.74rem;">↺ Reset</button>
+          </div>
+          <div class="progress-wrap" id="day-progress-wrap" role="progressbar" aria-label="Daily habit completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;">
+            <div class="progress-fill" id="day-progress-bar" style="width: 0%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary); margin-bottom:10px;">
+            <span id="day-progress-text">0 of 4 completed</span>
+            <span id="day-progress-pct" style="font-weight:800; color:var(--accent);">0%</span>
+          </div>
+          <div id="day-habits-list"></div>
+        </div>
+
+        <!-- Inline Morning Waist Logger (Adults on Mon & Sun) -->
         <div class="card" id="inline-waist-card" style="display:none;">
           <div class="card-header">
             <h2 class="card-title">📏 Morning Waist Measurement (Inches)</h2>
@@ -1952,85 +2262,9 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:9px; border-top:1px solid var(--border-color);">
             <span style="font-size:0.74rem; color:var(--text-muted);" id="waist-history-count-hint">Tap Log (or press Enter) to save today’s dated entry.</span>
-            <button class="btn-secondary" data-action="switch-tab" data-tab="tab-roadmap">📈 History &amp; Trend →</button>
+            <button class="btn-secondary" data-action="switch-tab" data-tab="tab-roadmap">📈 Progress &amp; Trend →</button>
           </div>
         </div>
-
-        <div id="day-habits-list"></div>
-      </section>
-
-      <!-- ======================================================================
-           TAB 2: 6+1 FAT-BURNING SUPERSET CIRCUIT + AUDIO REST TIMER
-           ====================================================================== -->
-      <section id="tab-circuit" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab-circuit">
-        <!-- Audio-Cued Rest Timer -->
-        <div class="card timer-card" id="timer-card">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-            <div>
-              <div style="font-size:0.71rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">
-                Superset Rest Timer
-              </div>
-              <div class="timer-display" id="timer-display">01:00</div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="45" aria-pressed="false">45s</button>
-              <button class="btn-secondary timer-preset-btn active-state" data-action="set-timer" data-sec="60" aria-pressed="true">60s</button>
-              <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="90" aria-pressed="false">90s</button>
-              <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="120" aria-pressed="false">120s</button>
-              <button class="btn-primary" data-action="toggle-timer" id="timer-start-btn" aria-pressed="false">▶ Start</button>
-              <button class="btn-secondary" data-action="reset-timer" aria-label="Reset timer">↺</button>
-            </div>
-          </div>
-          <div class="timer-bar-track">
-            <div class="timer-bar-fill" id="timer-bar-fill"></div>
-          </div>
-          <div class="timer-done-msg" id="timer-done-msg">✓ Rest complete — ready for your next set!</div>
-        </div>
-
-        <!-- Left Shoulder Check-In & Deload Mode -->
-        <div class="card" style="padding:13px 14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span style="font-size:0.83rem; font-weight:700;">🛡️ Left Shoulder Check-In:</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;" role="group" aria-label="Left Shoulder Check-In Mode">
-              <button class="btn-secondary" data-action="set-shoulder" data-val="good" id="shoulder-good-btn" aria-pressed="true">Feeling Good</button>
-              <button class="btn-secondary" data-action="set-shoulder" data-val="tight" id="shoulder-tight-btn" aria-pressed="false">Mild Tightness</button>
-              <button class="btn-secondary" data-action="set-shoulder" data-val="protect" id="shoulder-protect-btn" aria-pressed="false">Protect Mode</button>
-            </div>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-top:8px; border-top:1px solid var(--border-color);">
-            <span style="font-size:0.82rem; font-weight:700;">🔋 Deload Mode (-30% Volume):</span>
-            <button class="icon-pill-btn" data-action="toggle-deload" id="deload-toggle-btn" aria-pressed="false">OFF</button>
-          </div>
-        </div>
-
-        <div class="alert-banner" id="shoulder-alert-banner" style="display:none;"></div>
-        <div class="alert-banner" id="deload-alert-banner" style="display:none;">
-          <strong>🔋 Deload Week Active:</strong> Target sets are reduced by ~30% and weights should stay light/controlled so your left shoulder and joints recover fully.
-        </div>
-
-        <!-- Session Focus Selector -->
-        <div class="focus-pills" id="workout-focus-pills" role="group" aria-label="Workout session focus">
-          <button class="focus-pill" data-action="set-focus" data-focus="mon" aria-pressed="true">Mon: Crisp Form</button>
-          <button class="focus-pill" data-action="set-focus" data-focus="wed" aria-pressed="false">Wed: Slow 2–3s Lowering Tempo</button>
-          <button class="focus-pill" data-action="set-focus" data-focus="sat" aria-pressed="false">Sat: Progressive Overload</button>
-        </div>
-
-        <div class="card" style="padding:11px 14px;">
-          <div style="font-size:0.81rem; color:var(--text-secondary);" id="workout-focus-banner"></div>
-        </div>
-
-        <div class="card circuit-history-bar" id="circuit-history-bar">
-          <div class="circuit-progress-meta">
-            <span class="circuit-progress-label" id="circuit-progress-label">Session Progress</span>
-            <span class="circuit-progress-val" id="circuit-progress-val">0 / 20 sets completed</span>
-          </div>
-          <div class="circuit-history-actions">
-            <button class="btn-secondary" data-action="open-workout-history" id="open-workout-history-btn" aria-haspopup="dialog">🕘 History</button>
-            <button class="btn-primary" data-action="save-workout-history" id="save-workout-history-btn">✓ Save Workout</button>
-          </div>
-        </div>
-
-        <div id="workout-circuit-container"></div>
       </section>
 
       <!-- ======================================================================
@@ -2180,19 +2414,28 @@
           <div id="waist-history-list"></div>
         </div>
 
-        <div class="card">
+        <!-- Inline Recent Workout History Card -->
+        <div class="card" id="progress-history-card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">🗓️ 6-Month Sustainability Roadmap</h2>
-              <p style="font-size:0.77rem; color:var(--text-secondary); margin:2px 0 0 0;">
-                Check off milestones as you lock in each phase for long-term visceral fat loss.
-              </p>
+              <h2 class="card-title">🕘 Recent Workouts</h2>
+              <p style="font-size:0.74rem; color:var(--text-secondary); margin:2px 0 0 0;">Tap any workout to see the full completed summary.</p>
             </div>
-            <span class="status-badge accent" id="roadmap-progress-badge">0 / 12</span>
+            <button type="button" class="btn-secondary" data-action="open-workout-history" style="min-height:32px; padding:5px 10px; font-size:0.74rem;">View All</button>
           </div>
+          <div id="progress-history-list"></div>
         </div>
 
-        <div id="roadmap-phases-container"></div>
+        <details class="card roadmap-details">
+          <summary>
+            <div>
+              <h2 class="card-title" style="margin:0;">🗓️ Long-Term Roadmap Milestones</h2>
+              <p style="font-size:0.74rem; color:var(--text-secondary); margin:2px 0 0 0;">Tap to expand &amp; check off phase milestones</p>
+            </div>
+            <span class="status-badge accent" id="roadmap-progress-badge">0 / 12</span>
+          </summary>
+          <div id="roadmap-phases-container" style="margin-top:12px;"></div>
+        </details>
       </section>
     </main>
     </div>
@@ -2201,13 +2444,9 @@
          NAVIGATION (MOBILE BOTTOM BAR / DESKTOP TOP BAR)
          ====================================================================== -->
     <nav class="app-nav" role="tablist" aria-label="Main Navigation">
-      <button class="nav-tab active" role="tab" id="nav-tab-week" aria-selected="true" aria-controls="tab-week" data-action="switch-tab" data-tab="tab-week">
-        <span class="nav-icon" aria-hidden="true">✅</span>
-        <span>Week</span>
-      </button>
-      <button class="nav-tab" role="tab" id="nav-tab-circuit" aria-selected="false" aria-controls="tab-circuit" data-action="switch-tab" data-tab="tab-circuit">
+      <button class="nav-tab active" role="tab" id="nav-tab-circuit" aria-selected="true" aria-controls="tab-circuit" data-action="switch-tab" data-tab="tab-circuit">
         <span class="nav-icon" aria-hidden="true">🏋️</span>
-        <span>6+1 Circuit</span>
+        <span>Today</span>
       </button>
       <button class="nav-tab" role="tab" id="nav-tab-meals" aria-selected="false" aria-controls="tab-meals" data-action="switch-tab" data-tab="tab-meals">
         <span class="nav-icon" aria-hidden="true">🥗</span>
@@ -2215,7 +2454,7 @@
       </button>
       <button class="nav-tab" role="tab" id="nav-tab-roadmap" aria-selected="false" aria-controls="tab-roadmap" data-action="switch-tab" data-tab="tab-roadmap">
         <span class="nav-icon" aria-hidden="true">📈</span>
-        <span>Roadmap</span>
+        <span>Progress</span>
       </button>
     </nav>
   </div>
@@ -2564,9 +2803,9 @@
       ];
 
       const FOCUS_BANNERS = {
-        mon: '<strong>Monday Focus (Crisp Form):</strong> Lock in 45° elbow tuck on presses, horizontal pulls, and controlled depth on squats.',
-        wed: '<strong>Wednesday Focus (Slow 2–3s Lowering Tempo):</strong> Lower every rep for a full 2–3 seconds to protect your left shoulder and maximize muscle retention.',
-        sat: '<strong>Saturday Focus (Progressive Overload):</strong> Add +1 rep per set or +2.5–5 lbs where form stays strict and completely pain-free.'
+        mon: '<strong>Workout A (Crisp Form):</strong> Lock in 45° elbow tuck on presses, horizontal pulls, and controlled depth on squats.',
+        wed: '<strong>Workout B (Slow 2–3s Lowering Tempo):</strong> Lower every rep for a full 2–3 seconds to protect your left shoulder and maximize muscle retention.',
+        sat: '<strong>Workout C (Progressive Overload):</strong> Add +1 rep per set or +2.5–5 lbs where form stays strict and completely pain-free.'
       };
 
       const DAYS_DATA = [
@@ -3523,7 +3762,7 @@
           showWaist: true,
           focusBanners: FOCUS_BANNERS,
           badges: [
-            { cls: 'accent', text: '🏋️ Mon/Wed/Sat Gym' },
+            { cls: 'accent', text: '🏋️ 3x/Wk A/B/C Gym' },
             { cls: 'safe', text: '🛡️ Below-Shoulder Safe' },
             { cls: '', text: '💧 Zero Liquid Calories' },
             { cls: '', text: '🏓 Sun ~2-Hr Pickleball' }
@@ -3538,9 +3777,9 @@
           goalDesc: 'Stay slim and build sleek, defined muscle tone without large mass.',
           showWaist: true,
           focusBanners: {
-            mon: '<strong>Monday Focus (Crisp Form &amp; Tone):</strong> Smooth 12–15 rep sets, 2s glute squeezes, and crisp 45–60s rest to sculpt lean definition.',
-            wed: '<strong>Wednesday Focus (Tempo &amp; Sculpt):</strong> Slow 2–3s lowering tempo on lunges, RDLs, and rows for firm muscle tone without bulk.',
-            sat: '<strong>Saturday Focus (Athletic Flow):</strong> Keep rest brisk (45s) and aim for +1 clean rep per set with great posture.'
+            mon: '<strong>Workout A (Crisp Form &amp; Tone):</strong> Smooth 12–15 rep sets, 2s glute squeezes, and crisp 45–60s rest to sculpt lean definition.',
+            wed: '<strong>Workout B (Tempo &amp; Sculpt):</strong> Slow 2–3s lowering tempo on lunges, RDLs, and rows for firm muscle tone without bulk.',
+            sat: '<strong>Workout C (Athletic Flow):</strong> Keep rest brisk (45s) and aim for +1 clean rep per set with great posture.'
           },
           badges: [
             { cls: 'accent', text: '✨ Lean Tone 3x/Wk' },
@@ -3589,9 +3828,9 @@
           goalDesc: 'Build safe athletic strength, lean muscle & confidence with strict form.',
           showWaist: false,
           focusBanners: {
-            mon: '<strong>Monday Focus (Form First):</strong> Own every rep with slow, clean form—perfect movement beats heavy weight every time.',
-            wed: '<strong>Wednesday Focus (Tempo Control):</strong> Lower every rep for 2–3 seconds to build real tendon &amp; muscle strength safely.',
-            sat: '<strong>Saturday Focus (Beat Last Week):</strong> Try +1 clean rep per set with great posture and zero shrugging or swinging.'
+            mon: '<strong>Workout A (Form First):</strong> Own every rep with slow, clean form—perfect movement beats heavy weight every time.',
+            wed: '<strong>Workout B (Tempo Control):</strong> Lower every rep for 2–3 seconds to build real tendon &amp; muscle strength safely.',
+            sat: '<strong>Workout C (Beat Last Time):</strong> Try +1 clean rep per set with great posture and zero shrugging or swinging.'
           },
           badges: [
             { cls: 'accent', text: '🔥 Athletic Build 3x/Wk' },
@@ -3630,9 +3869,9 @@
           goalDesc: 'Build lean athletic tone, core strength, balance & confidence safely.',
           showWaist: false,
           focusBanners: {
-            mon: '<strong>Monday Focus (Smooth Form):</strong> Focus on crisp balance, tall posture, and steady breathing through every set.',
-            wed: '<strong>Wednesday Focus (Core &amp; Control):</strong> Take 2 seconds lowering on squats, lunges, and bridges to feel muscles working.',
-            sat: '<strong>Saturday Focus (Athletic Energy):</strong> Move confidently through the circuit and aim for +1 clean rep or +5s on planks!'
+            mon: '<strong>Workout A (Smooth Form):</strong> Focus on crisp balance, tall posture, and steady breathing through every set.',
+            wed: '<strong>Workout B (Core &amp; Control):</strong> Take 2 seconds lowering on squats, lunges, and bridges to feel muscles working.',
+            sat: '<strong>Workout C (Athletic Energy):</strong> Move confidently through the circuit and aim for +1 clean rep or +5s on planks!'
           },
           badges: [
             { cls: 'accent', text: '🌟 Tone & Agility 3x/Wk' },
@@ -3685,6 +3924,7 @@
         deloadMode: false,
         tracySwap: false,
         checkedHabits: {},
+        checkedHabitsByDate: {},
         waist: { mon: '', sun: '' },
         waistHistory: [],
         completedSets: {},
@@ -3705,12 +3945,14 @@
       const VALID_SOUNDS = new Set(Object.keys(SOUND_RECIPES));
       const VALID_WAIST_TAGS = new Set(['mon', 'sun', 'checkin']);
       const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-      const FOCUS_SHORT_LABELS = { mon: 'Mon', wed: 'Wed', sat: 'Sat' };
+      const FOCUS_SHORT_LABELS = { mon: 'Workout A', wed: 'Workout B', sat: 'Workout C' };
       const FOCUS_FULL_LABELS = {
-        mon: 'Mon — Crisp Form',
-        wed: 'Wed — Slow Tempo',
-        sat: 'Sat — Progressive Overload'
+        mon: 'Workout A — Crisp Form',
+        wed: 'Workout B — Slow Tempo',
+        sat: 'Workout C — Progressive'
       };
+      const DAY_ID_BY_DOW = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      const WEEKDAY_SHORT_INITIAL = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
       const SHOULDER_LABELS = {
         good: 'Feeling Good',
         tight: 'Mild Tightness',
@@ -4030,6 +4272,14 @@
         });
 
         base.checkedHabits = sanitizeBoolMap(parsed.checkedHabits);
+        base.checkedHabitsByDate = {};
+        if (isPlainObject(parsed.checkedHabitsByDate)) {
+          Object.keys(parsed.checkedHabitsByDate).forEach(dateKey => {
+            if (isValidISODate(dateKey)) {
+              base.checkedHabitsByDate[dateKey] = sanitizeBoolMap(parsed.checkedHabitsByDate[dateKey]);
+            }
+          });
+        }
         base.completedSets = sanitizeBoolMap(parsed.completedSets);
         base.exerciseLogs = sanitizeExerciseLogs(parsed.exerciseLogs, base.workoutFocus);
         base.workoutHistory = sanitizeWorkoutHistory(parsed.workoutHistory);
@@ -4051,9 +4301,74 @@
       }
 
       let state = loadState();
+      let activeLogDate = getTodayLocalISO();
       let toastTimer = null;
       let lastStorageWarnAt = 0;
       const openRecipeSlots = new Set();
+
+      function shiftISODate(isoDate, deltaDays) {
+        const base = isValidISODate(isoDate) ? isoDate : getTodayLocalISO();
+        const [y, m, d] = base.split('-').map(Number);
+        const dt = new Date(y, m - 1, d + deltaDays);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      }
+
+      function getDayIdForDate(isoDate) {
+        const base = isValidISODate(isoDate) ? isoDate : getTodayLocalISO();
+        const [y, m, d] = base.split('-').map(Number);
+        return DAY_ID_BY_DOW[new Date(y, m - 1, d).getDay()] || 'mon';
+      }
+
+      function formatFriendlyDateLabel(isoDate) {
+        const today = getTodayLocalISO();
+        const base = isValidISODate(isoDate) ? isoDate : today;
+        const [y, m, d] = base.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const shortStr = dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+        if (base === today) return `Today • ${shortStr}`;
+        return shortStr;
+      }
+
+      function getHabitsMapForDate(isoDate) {
+        const d = isValidISODate(isoDate) ? isoDate : getTodayLocalISO();
+        if (state.checkedHabitsByDate && isPlainObject(state.checkedHabitsByDate[d])) {
+          return state.checkedHabitsByDate[d];
+        }
+        if (d === getTodayLocalISO()) return state.checkedHabits || {};
+        return {};
+      }
+
+      function setHabitForDate(isoDate, habitId, checked) {
+        const d = isValidISODate(isoDate) ? isoDate : getTodayLocalISO();
+        if (!isPlainObject(state.checkedHabitsByDate)) state.checkedHabitsByDate = {};
+        if (!isPlainObject(state.checkedHabitsByDate[d])) {
+          state.checkedHabitsByDate[d] = (d === getTodayLocalISO()) ? { ...(state.checkedHabits || {}) } : {};
+        }
+        state.checkedHabitsByDate[d][habitId] = !!checked;
+        if (d === getTodayLocalISO()) {
+          if (!isPlainObject(state.checkedHabits)) state.checkedHabits = {};
+          state.checkedHabits[habitId] = !!checked;
+        }
+      }
+
+      function getLastExerciseLogFromHistory(exId) {
+        for (let i = 0; i < state.workoutHistory.length; i++) {
+          const w = state.workoutHistory[i];
+          const hit = (w.exercises || []).find(e => e.id === exId && ((e.wt && e.wt.trim()) || (e.reps && e.reps.trim())));
+          if (hit) {
+            return { date: w.date, text: formatExerciseLogSummary(hit) };
+          }
+        }
+        return null;
+      }
+
+      function getSuggestedNextWorkout() {
+        const order = ['mon', 'wed', 'sat'];
+        const match = state.workoutHistory.find(w => (w.profileType || 'adult_male') === state.profileType);
+        if (!match) return 'mon';
+        const idx = order.indexOf(match.focus);
+        return order[(idx + 1) % order.length];
+      }
 
       function showToast(message, tone) {
         const el = document.getElementById('app-live-toast');
@@ -4802,11 +5117,12 @@
       }
 
       function switchTab(tabId) {
+        const target = tabId === 'tab-week' ? 'tab-circuit' : tabId;
         document.querySelectorAll('.tab-panel').forEach(p => {
-          p.classList.toggle('active', p.id === tabId);
+          p.classList.toggle('active', p.id === target);
         });
         document.querySelectorAll('.nav-tab').forEach(t => {
-          const active = t.getAttribute('data-tab') === tabId;
+          const active = t.getAttribute('data-tab') === target;
           t.classList.toggle('active', active);
           t.setAttribute('aria-selected', String(active));
         });
@@ -5334,11 +5650,11 @@
         const histBtn = document.getElementById('open-workout-history-btn');
         const saveBtn = document.getElementById('save-workout-history-btn');
 
-        const snap = buildWorkoutSnapshot(state.workoutFocus, state.shoulderMode, state.deloadMode);
-        const focusShort = FOCUS_SHORT_LABELS[snap.focus] || 'Mon';
+        const snap = buildWorkoutSnapshot(state.workoutFocus, state.shoulderMode, state.deloadMode, activeLogDate);
+        const focusShort = FOCUS_SHORT_LABELS[snap.focus] || 'Workout A';
         const isComplete = snap.setsTotal > 0 && snap.setsCompleted >= snap.setsTotal;
 
-        if (lblEl) lblEl.textContent = `${focusShort} Session Progress`;
+        if (lblEl) lblEl.textContent = `${focusShort} Progress`;
         if (valEl) {
           valEl.textContent = isComplete
             ? `✓ All ${snap.setsCompleted} / ${snap.setsTotal} sets done!`
@@ -5350,9 +5666,13 @@
           histBtn.textContent = count > 0 ? `🕘 History (${count})` : '🕘 History';
         }
         if (saveBtn) {
-          const todayKey = `wh_${getTodayLocalISO()}_${snap.focus}`;
-          const savedToday = state.workoutHistory.some(w => w.id === todayKey);
-          saveBtn.textContent = savedToday ? '↻ Update Saved' : '✓ Save Workout';
+          const savedForDate = state.workoutHistory.some(w => w.id === snap.id);
+          const isToday = activeLogDate === getTodayLocalISO();
+          if (savedForDate) {
+            saveBtn.textContent = isToday ? '↻ Update Saved' : `↻ Update ${formatWaistShortDate(activeLogDate)}`;
+          } else {
+            saveBtn.textContent = isToday ? '✓ Save Workout' : `✓ Save to ${formatWaistShortDate(activeLogDate)}`;
+          }
         }
       }
 
@@ -5549,8 +5869,9 @@
         body.innerHTML = html;
       }
 
-      function saveWorkoutSnapshot(focus) {
-        const snap = buildWorkoutSnapshot(focus, state.shoulderMode, state.deloadMode, getTodayLocalISO());
+      function saveWorkoutSnapshot(focus, dateOverride) {
+        const targetDate = isValidISODate(dateOverride) ? dateOverride : activeLogDate;
+        const snap = buildWorkoutSnapshot(focus, state.shoulderMode, state.deloadMode, targetDate);
         if (snap.setsCompleted === 0 && !snap.hasAnyLog) {
           showToast('⚠️ Check off at least one set or enter weight/reps first.', 'warn');
           return null;
@@ -5585,6 +5906,14 @@
           return b.id.localeCompare(a.id);
         });
 
+        // Auto-check the workout/gym habit on that date if one exists
+        const dayId = getDayIdForDate(targetDate);
+        const dayObj = DAYS_DATA.find(d => d.id === dayId);
+        if (dayObj) {
+          const gymHabit = dayObj.habits.find(h => h.jumpTab === 'tab-circuit' || /gym|pickleball/i.test(h.id));
+          if (gymHabit) setHabitForDate(targetDate, gymHabit.id, true);
+        }
+
         const celebrations = [];
         entry.exercises.forEach(ex => {
           const prev = priorBests[ex.id];
@@ -5616,41 +5945,107 @@
         });
 
         saveState();
+        renderWeekTab();
         renderWorkoutHistoryBar();
         renderDataModalSummary();
         renderGoalsCard();
+        renderProgressHistoryList();
         return { entry, updated, celebrations };
       }
 
+      function renderProgressHistoryList() {
+        const listEl = document.getElementById('progress-history-list');
+        if (!listEl) return;
+        const recent = state.workoutHistory.slice(0, 6);
+        if (!recent.length) {
+          listEl.innerHTML = '<p class="wh-empty" style="padding:10px 6px 4px 6px;">No saved workouts yet. Check off sets on <strong>Today</strong> and tap <strong>✓ Save Workout</strong>!</p>';
+          return;
+        }
+        listEl.innerHTML = recent.map(s => {
+          const full = s.setsCompleted >= s.setsTotal && s.setsTotal > 0;
+          const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Workout A';
+          const profBadge = (s.profileType && s.profileType !== state.profileType)
+            ? `<span class="wh-badge">${escHtml(getProfileConfig(s.profileType).label)}</span>`
+            : '';
+          return `
+            <button type="button" class="wh-card" data-action="open-workout-detail-modal" data-id="${escHtml(s.id)}">
+              <div class="wh-card-main">
+                <div class="wh-card-top">
+                  <span>${escHtml(formatWaistDate(s.date))}</span>
+                  <span class="wh-badge accent">${escHtml(focusShort)}</span>
+                  ${profBadge}
+                </div>
+                <div class="wh-card-sub">${escHtml(buildHistoryCardSubtitle(s))}</div>
+              </div>
+              <div class="wh-card-right">
+                <span class="wh-badge ${full ? 'safe' : ''}">${full ? '✓ ' : ''}${s.setsCompleted}/${s.setsTotal}</span>
+                <span class="wh-chevron" aria-hidden="true">›</span>
+              </div>
+            </button>`;
+        }).join('');
+      }
+
       function renderWeekTab() {
-        const strip = document.getElementById('day-strip');
-        if (strip) {
-          strip.innerHTML = DAYS_DATA.map(day => {
-            const total = day.habits.length;
-            const done = day.habits.filter(h => state.checkedHabits[h.id]).length;
-            const isSel = state.selectedDay === day.id;
-            const sel = isSel ? 'selected' : '';
-            const comp = done === total ? 'completed' : '';
-            const tagHtml = day.tag === 'Pickleball'
-              ? `<span class="day-tag-full">${escHtml(day.tag)}</span><span class="day-tag-short" aria-hidden="true">Court</span>`
-              : escHtml(day.tag);
-            return `
-              <button class="day-pill ${sel} ${comp}" data-action="select-day" data-day="${escHtml(day.id)}" aria-pressed="${isSel}" aria-label="${escHtml(day.short)}, ${escHtml(day.tag)}, ${done} of ${total} done">
-                <span class="day-name">${escHtml(day.short)}</span>
-                <span class="day-tag">${tagHtml}</span>
-                <span class="day-count">${done}/${total}</span>
-              </button>`;
-          }).join('');
+        const todayISO = getTodayLocalISO();
+        const isToday = activeLogDate === todayISO;
+        const dateDisp = document.getElementById('active-date-display');
+        const dateIn = document.getElementById('active-log-date');
+        const jumpBtn = document.getElementById('jump-today-btn');
+        const pastPill = document.getElementById('past-date-pill');
+        const pastText = document.getElementById('past-date-pill-text');
+
+        if (dateDisp) dateDisp.textContent = formatFriendlyDateLabel(activeLogDate);
+        if (dateIn && document.activeElement !== dateIn) dateIn.value = activeLogDate;
+        if (jumpBtn) jumpBtn.style.display = isToday ? 'none' : 'inline-flex';
+        if (pastPill && pastText) {
+          if (!isToday) {
+            pastPill.classList.add('show');
+            pastText.textContent = `Viewing ${formatWaistDate(activeLogDate)} — Save Workout logs to this date.`;
+          } else {
+            pastPill.classList.remove('show');
+          }
         }
 
-        const day = DAYS_DATA.find(d => d.id === state.selectedDay) || DAYS_DATA[0];
+        // Render 7-day strip for the Mon–Sun week containing activeLogDate
+        const strip = document.getElementById('day-strip');
+        if (strip) {
+          const wkStart = getWeekStartISO(activeLogDate);
+          const workoutDates = new Set(state.workoutHistory.map(w => w.date));
+          const buttons = [];
+          for (let i = 0; i < 7; i++) {
+            const iso = shiftISODate(wkStart, i);
+            const dayNum = Number(iso.split('-')[2]);
+            const isSel = iso === activeLogDate;
+            const isT = iso === todayISO;
+            const hasW = workoutDates.has(iso);
+            const cls = [
+              'week-dot-btn',
+              isSel ? 'selected' : '',
+              isT ? 'is-today' : '',
+              hasW ? 'has-workout' : ''
+            ].filter(Boolean).join(' ');
+            buttons.push(`
+              <button type="button" class="${cls}" data-action="select-log-date" data-date="${escHtml(iso)}" aria-pressed="${isSel}" aria-label="${escHtml(formatWaistDate(iso))}${hasW ? ', workout logged' : ''}">
+                <span class="wd-lbl">${WEEKDAY_SHORT_INITIAL[i]}</span>
+                <span class="wd-num">${dayNum}</span>
+                <span class="wd-dot" aria-hidden="true"></span>
+              </button>`);
+          }
+          strip.innerHTML = buttons.join('');
+        }
+
+        const dayId = getDayIdForDate(activeLogDate);
+        state.selectedDay = dayId;
+        const day = DAYS_DATA.find(d => d.id === dayId) || DAYS_DATA[0];
+        const habitMap = getHabitsMapForDate(activeLogDate);
+
         const headingEl = document.getElementById('selected-day-heading');
         const subEl = document.getElementById('selected-day-sub');
-        if (headingEl) headingEl.textContent = day.heading;
+        if (headingEl) headingEl.textContent = `Daily Habits • ${day.short}`;
         if (subEl) subEl.textContent = day.sub;
 
         const total = day.habits.length;
-        const done = day.habits.filter(h => state.checkedHabits[h.id]).length;
+        const done = day.habits.filter(h => habitMap[h.id]).length;
         const pct = total ? Math.round((done / total) * 100) : 0;
 
         const wrap = document.getElementById('day-progress-wrap');
@@ -5673,16 +6068,16 @@
         const list = document.getElementById('day-habits-list');
         if (list) {
           list.innerHTML = day.habits.map(h => {
-            const checked = !!state.checkedHabits[h.id];
-            const jumpBtn = h.jumpTab
-              ? `<div style="margin-top:8px;"><button class="btn-secondary" data-action="switch-tab" data-tab="${escHtml(h.jumpTab)}">${h.jumpTab === 'tab-circuit' ? '🏋️ Open 6+1 Circuit' : '🥗 Open Meal Cycler'}</button></div>`
+            const checked = !!habitMap[h.id];
+            const jumpBtn = (h.jumpTab === 'tab-meals')
+              ? `<div style="margin-top:6px;"><button class="btn-secondary" data-action="switch-tab" data-tab="tab-meals" style="min-height:30px; padding:4px 9px; font-size:0.72rem;">🥗 Open Meals</button></div>`
               : '';
             return `
-              <div class="habit-item ${checked ? 'checked' : ''}">
-                <button class="habit-checkbox" role="checkbox" aria-checked="${checked}" data-action="toggle-habit" data-habit-id="${escHtml(h.id)}" aria-label="${escHtml(h.title)}">${checked ? '✓' : ''}</button>
+              <div class="habit-item ${checked ? 'checked' : ''}" style="padding:10px 11px; margin-bottom:8px;">
+                <button class="habit-checkbox compact" role="checkbox" aria-checked="${checked}" data-action="toggle-habit" data-habit-id="${escHtml(h.id)}" aria-label="${escHtml(h.title)}">${checked ? '✓' : ''}</button>
                 <div style="flex:1; min-width:0;">
-                  <h3 class="habit-title">${escHtml(h.title)}</h3>
-                  <p class="habit-sub">${escHtml(h.sub)}</p>
+                  <h3 class="habit-title" style="font-size:0.86rem;">${escHtml(h.title)}</h3>
+                  <p class="habit-sub" style="font-size:0.73rem;">${escHtml(h.sub)}</p>
                   ${jumpBtn}
                 </div>
               </div>`;
@@ -5726,8 +6121,15 @@
           }
         }
 
+        const shoulderChip = document.getElementById('shoulder-drawer-btn');
+        if (shoulderChip) {
+          const sTxt = state.shoulderMode === 'tight' ? 'Tight' : (state.shoulderMode === 'protect' ? 'Protect' : 'Good');
+          shoulderChip.textContent = `🛡️ Shoulder: ${sTxt} ▾`;
+          shoulderChip.classList.toggle('active', state.shoulderMode !== 'good');
+        }
+
         if (deloadBtn) {
-          deloadBtn.textContent = state.deloadMode ? 'ON (-30%)' : 'OFF';
+          deloadBtn.textContent = state.deloadMode ? '🔋 Deload: ON (-30%)' : '🔋 Deload: OFF';
           deloadBtn.classList.toggle('active', state.deloadMode);
           deloadBtn.setAttribute('aria-pressed', String(state.deloadMode));
         }
@@ -5769,10 +6171,12 @@
               const done = !!state.completedSets[key];
               setBtns += `<button class="set-btn ${done ? 'done' : ''}" data-action="toggle-set" data-set-key="${escHtml(key)}" aria-pressed="${done}" aria-label="${escHtml(ex.name)} Set ${s}">${done ? '✓ ' : ''}Set ${s}</button>`;
             }
-            // Scope exercise logs by both workout focus (mon/wed/sat) and swapped variant id
+            // Scope exercise logs by both workout focus (A/B/C) and swapped variant id
             const logKey = getExerciseLogKey(state.workoutFocus, ex);
             const log = state.exerciseLogs[logKey] || { wt: '', reps: '' };
+            const lastLog = getLastExerciseLogFromHistory(ex.logId || ex.id);
             const scopeLabel = isSwapped ? `${focusShort} • ${ex.logTag || 'Swap'}` : `${focusShort} Log`;
+            const lastHtml = lastLog ? `<span class="last-log-hint">Last (${escHtml(formatWaistShortDate(lastLog.date))}): ${escHtml(lastLog.text)}</span>` : '';
             return `
               <div class="exercise-card">
                 <div class="ex-top">
@@ -5793,6 +6197,7 @@
                       <input type="text" inputmode="decimal" class="mini-input" data-ex-log-key="${escHtml(logKey)}" data-log-field="wt" placeholder="Wt" aria-label="${escHtml(focusShort)} ${escHtml(ex.name)} weight in pounds" value="${escHtml(log.wt || '')}" style="width:84px;" />
                       <input type="text" inputmode="numeric" class="mini-input" data-ex-log-key="${escHtml(logKey)}" data-log-field="reps" placeholder="Reps" aria-label="${escHtml(focusShort)} ${escHtml(ex.name)} reps" value="${escHtml(log.reps || '')}" style="width:72px;" />
                     </div>
+                    ${lastHtml}
                     <span class="log-scope-tag ${isSwapped ? 'swap' : ''}">${escHtml(scopeLabel)}</span>
                   </div>
                 </div>
@@ -5884,6 +6289,7 @@
       function renderRoadmapTab() {
         renderProfileUI();
         renderGoalsCard();
+        renderProgressHistoryList();
         updateWaistDisplays();
         renderWaistHistory();
         const container = document.getElementById('roadmap-phases-container');
@@ -6434,6 +6840,66 @@
             break;
           }
 
+          case 'step-log-date': {
+            const delta = Number(btn.getAttribute('data-delta')) || 0;
+            activeLogDate = shiftISODate(activeLogDate, delta);
+            playSFX('shuffle');
+            renderWeekTab();
+            renderWorkoutHistoryBar();
+            break;
+          }
+
+          case 'select-log-date': {
+            const d = btn.getAttribute('data-date');
+            if (isValidISODate(d)) {
+              activeLogDate = d;
+              playSFX('shuffle');
+              renderWeekTab();
+              renderWorkoutHistoryBar();
+            }
+            break;
+          }
+
+          case 'jump-today':
+            activeLogDate = getTodayLocalISO();
+            playSFX('shuffle');
+            renderWeekTab();
+            renderWorkoutHistoryBar();
+            break;
+
+          case 'toggle-timer-presets': {
+            const drawer = document.getElementById('timer-presets-drawer');
+            if (drawer) {
+              const open = drawer.classList.toggle('open');
+              btn.setAttribute('aria-expanded', String(open));
+              btn.textContent = open ? 'Presets ▴' : 'Presets ▾';
+            }
+            playSFX('shuffle');
+            break;
+          }
+
+          case 'toggle-shoulder-drawer': {
+            const drawer = document.getElementById('shoulder-drawer');
+            if (drawer) {
+              const open = drawer.classList.toggle('open');
+              btn.setAttribute('aria-expanded', String(open));
+            }
+            playSFX('shuffle');
+            break;
+          }
+
+          case 'open-workout-detail-modal': {
+            const id = btn.getAttribute('data-id');
+            if (id) {
+              activeWorkoutDetail = { kind: 'saved', id };
+              clearWorkoutDeleteArm();
+              renderWorkoutHistoryModal();
+              openModal('workout-history-modal');
+              playSFX('shuffle');
+            }
+            break;
+          }
+
           case 'select-day': {
             const dayId = btn.getAttribute('data-day');
             if (VALID_DAYS.has(dayId)) {
@@ -6446,9 +6912,10 @@
           }
 
           case 'reset-day': {
-            const day = DAYS_DATA.find(d => d.id === state.selectedDay);
+            const dayId = getDayIdForDate(activeLogDate);
+            const day = DAYS_DATA.find(d => d.id === dayId);
             if (day) {
-              day.habits.forEach(h => { delete state.checkedHabits[h.id]; });
+              day.habits.forEach(h => { setHabitForDate(activeLogDate, h.id, false); });
               saveState();
               playSFX('shuffle');
               renderWeekTab();
@@ -6458,20 +6925,23 @@
 
           case 'toggle-habit': {
             const hid = btn.getAttribute('data-habit-id');
-            const nowChecked = !state.checkedHabits[hid];
-            state.checkedHabits[hid] = nowChecked;
+            const habitMap = getHabitsMapForDate(activeLogDate);
+            const nowChecked = !habitMap[hid];
+            setHabitForDate(activeLogDate, hid, nowChecked);
             saveState();
             playSFX(nowChecked ? 'check' : 'shuffle');
             renderWeekTab();
 
-            const day = DAYS_DATA.find(d => d.id === state.selectedDay);
-            if (nowChecked && day && day.habits.every(h => state.checkedHabits[h.id])) {
+            const dayId = getDayIdForDate(activeLogDate);
+            const day = DAYS_DATA.find(d => d.id === dayId);
+            const updatedMap = getHabitsMapForDate(activeLogDate);
+            if (nowChecked && day && day.habits.every(h => updatedMap[h.id])) {
               playSFX('celebration');
               launchConfetti();
               const title = document.getElementById('celebration-modal-title');
               const msg = document.getElementById('celebration-msg');
               if (title) title.textContent = '100% Day Complete!';
-              if (msg) msg.textContent = `${day.heading} is 100% locked in!`;
+              if (msg) msg.textContent = `${formatFriendlyDateLabel(activeLogDate)} habits are 100% locked in!`;
               openModal('celebration-modal');
             }
             break;
@@ -6981,6 +7451,15 @@
       });
 
       document.addEventListener('change', function (e) {
+        if (e.target.id === 'active-log-date') {
+          const val = String(e.target.value || '').trim();
+          if (isValidISODate(val)) {
+            activeLogDate = val;
+            renderWeekTab();
+            renderWorkoutHistoryBar();
+          }
+          return;
+        }
         if (e.target.id === 'weekly-goal-select') {
           const n = Math.min(6, Math.max(1, Math.round(Number(e.target.value) || 3)));
           if (!isPlainObject(state.goals)) state.goals = { weeklyWorkouts: 3, customTargets: [] };
