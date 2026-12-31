@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="IronStride" />
+  <meta name="apple-mobile-web-app-title" content="FamilyFitCrew" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Shoulder-safe 3x/week gym circuit, hand-portion meal planner, rest timer, and visceral fat plan." />
+  <meta name="description" content="Adaptive fitness tracker for adults and teens—tailored workouts, goals, personal records, rest timer, and hand-portion meal planner." />
   <meta name="theme-color" content="#090e1a" id="meta-theme-color" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
-  <title>IronStride — Shoulder-Safe 3x/Week Gym &amp; Visceral Fat Plan</title>
+  <title>FamilyFitCrew — Adaptive Family Workout, Goal &amp; Meal Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1877,8 +1877,8 @@
     <header class="top-header">
       <div class="header-row">
         <div>
-          <h1 class="brand-title">⚡ IronStride</h1>
-          <p class="brand-sub">Shoulder-Safe 3x/Week Gym &amp; Visceral Fat Plan</p>
+          <h1 class="brand-title">⚡ FamilyFitCrew</h1>
+          <p class="brand-sub">Adaptive Workouts, Goals &amp; Progress for Every Age</p>
         </div>
         <div class="header-actions">
           <button class="icon-pill-btn" data-action="toggle-mute" id="btn-mute-toggle" aria-label="Toggle Sound" aria-pressed="true">🔊 On</button>
@@ -2142,7 +2142,7 @@
             <span class="status-badge safe">Performance First</span>
           </div>
           <p style="margin:0;">
-            For teen profiles, IronStride focuses on <strong>form mastery, consistency, energy, sleep, and beating personal bests</strong>—no body-measurement pressure needed.
+            For teen profiles, FamilyFitCrew focuses on <strong>form mastery, consistency, energy, sleep, and beating personal bests</strong>—no body-measurement pressure needed.
           </p>
         </div>
 
@@ -2229,7 +2229,7 @@
   <div class="modal-backdrop" id="theme-modal" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="theme-modal-title" style="margin:0; font-size:1rem;">🎨 Choose IronStride Theme</h3>
+        <h3 id="theme-modal-title" style="margin:0; font-size:1rem;">🎨 Choose FamilyFitCrew Theme</h3>
         <button class="close-btn" data-action="close-modal" data-modal="theme-modal" aria-label="Close theme switcher">✕</button>
       </div>
       <div class="theme-grid" id="theme-options">
@@ -2306,7 +2306,7 @@
       </div>
 
       <p style="font-size:0.77rem; color:var(--text-secondary); margin:0 0 12px 0;">
-        All IronStride progress is stored locally on this device. Export a JSON backup before clearing browser storage or switching phones.
+        All FamilyFitCrew progress is stored locally on this device. Export a JSON backup before clearing browser storage or switching phones.
       </p>
 
       <div class="data-summary-grid" id="data-modal-summary">
@@ -2432,7 +2432,7 @@
           <span class="status-badge" id="account-mode-badge">Local Only Mode</span>
         </div>
         <p id="account-status-text" style="font-size:0.75rem; color:var(--text-secondary); margin:0 0 8px 0;">
-          IronStride uses the same Supabase + Google Sign-In architecture as BreakoutMix so every family member gets their own private login and synced workout logs.
+          FamilyFitCrew uses the same Supabase + Google Sign-In architecture as BreakoutMix so every family member gets their own private login and synced workout logs.
         </p>
         <div id="account-controls-area"></div>
       </div>
@@ -2449,11 +2449,11 @@
       const STORAGE_KEY = 'ironstride_v4_state';
 
       // Optional Supabase + Google Identity Services config (matches BreakoutMix pattern).
-      // Leave blank to run in 100% Local Only Mode until your IronStride Supabase project is ready.
+      // Leave blank to run in 100% Local Only Mode until your FamilyFitCrew Supabase project is ready.
       const SUPABASE_URL = '';
       const SUPABASE_ANON_KEY = '';
       const GOOGLE_CLIENT_ID = '';
-      const SUPABASE_TABLE = 'ironstride_state';
+      const SUPABASE_TABLE = 'familyfitcrew_state';
       const hasCloudConfig = /^https?:\/\//.test(SUPABASE_URL) && Boolean(SUPABASE_ANON_KEY);
 
       const SOUND_RECIPES = {
@@ -4906,7 +4906,7 @@
         if (customEl) {
           const targets = state.goals.customTargets || [];
           if (!targets.length) {
-            customEl.innerHTML = '<p style="font-size:0.75rem; color:var(--text-muted); margin:4px 0 0 0;">Set a weight or rep target below and IronStride will celebrate when you crush it!</p>';
+            customEl.innerHTML = '<p style="font-size:0.75rem; color:var(--text-muted); margin:4px 0 0 0;">Set a weight or rep target below and FamilyFitCrew will celebrate when you crush it!</p>';
           } else {
             customEl.innerHTML = targets.map(g => {
               const b = bests[g.exerciseId];
@@ -5956,7 +5956,7 @@
               const a = document.createElement('a');
               const stamp = getTodayLocalISO();
               a.href = url;
-              a.download = `ironstride-backup-${stamp}.json`;
+              a.download = `familyfitcrew-backup-${stamp}.json`;
               document.body.appendChild(a);
               a.click();
               document.body.removeChild(a);
@@ -6020,7 +6020,7 @@
               closeModal('data-modal');
               renderAll();
               playSFX('shuffle');
-              showToast('🗑️ All IronStride data reset.');
+              showToast('🗑️ All FamilyFitCrew data reset.');
             }
             break;
           }
@@ -6373,7 +6373,7 @@
 
           case 'copy-grocery': {
             const cats = getCategorizedGroceries();
-            const lines = ['IronStride Grocery List:'];
+            const lines = ['FamilyFitCrew Grocery List:'];
             let totalCount = 0;
             let remainingCount = 0;
             Object.keys(cats).forEach(cat => {
@@ -6614,7 +6614,7 @@
               playSFX('check');
               showToast('📥 Backup imported successfully.');
             } catch (err) {
-              showToast('⚠️ Invalid IronStride backup JSON.', 'error');
+              showToast('⚠️ Invalid FamilyFitCrew backup JSON.', 'error');
             }
           };
           reader.onerror = () => {
@@ -6653,7 +6653,7 @@
         updateTimerUI();
       }
 
-      // Prevent pinch-zoom in iOS Safari so IronStride feels like a static native app
+      // Prevent pinch-zoom in iOS Safari so FamilyFitCrew feels like a static native app
       ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
         document.addEventListener(evt, function (e) {
           e.preventDefault();

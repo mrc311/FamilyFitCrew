@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ironstride-pwa-v8';
+const CACHE_NAME = 'familyfitcrew-pwa-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -31,7 +31,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key.startsWith('ironstride-pwa-') && key !== CACHE_NAME)
+          .filter((key) => (key.startsWith('familyfitcrew-pwa-') || key.startsWith('ironstride-pwa-')) && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
     )

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "IronStride",
-  "short_name": "IronStride",
-  "description": "Shoulder-safe 3x/week gym circuit, hand-portion meal planner, rest timer, and visceral fat plan.",
+  "name": "FamilyFitCrew",
+  "short_name": "FamilyFitCrew",
+  "description": "Adaptive fitness tracker for adults and teens—tailored workouts, goals, personal records, rest timer, and hand-portion meal planner.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
