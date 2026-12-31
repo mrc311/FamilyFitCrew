@@ -1081,6 +1081,157 @@
       margin-top: 16px;
     }
 
+    .mode-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mode-switch-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      border-radius: 12px;
+      padding: 9px 10px;
+      min-height: 40px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mode-switch-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .timer-loop-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 4px 8px;
+      min-height: 32px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .timer-loop-label input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+    }
+
+    .timer-round-pill {
+      display: none;
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .timer-round-pill.show {
+      display: inline-flex;
+    }
+
+    .cardio-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cardio-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 10px;
+    }
+
+    .cardio-unit-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-surface-2);
+      min-height: 38px;
+    }
+
+    .cardio-unit-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0 10px;
+      cursor: pointer;
+    }
+
+    .cardio-unit-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .cardio-pace-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .intensity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .intensity-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .intensity-btn small {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .intensity-btn.active-state {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .progress-wrap {
       background: var(--bg-surface-2);
       border-radius: 999px;
@@ -2128,10 +2279,10 @@
 
     <main id="app-main">
       <!-- ======================================================================
-           TAB 1: TODAY — DAILY WORKOUT LOGGER & HABITS
+           TAB 1: TODAY — STRENGTH WORKOUT OR CARDIO LOGGER
            ====================================================================== -->
       <section id="tab-circuit" class="tab-panel active" role="tabpanel" aria-labelledby="nav-tab-circuit">
-        <!-- Date Navigation, 7-Day Workout Strip, A/B/C Switcher & Save/History -->
+        <!-- Date Navigation, 7-Day Workout Strip, Strength/Cardio Mode Switcher -->
         <div class="card today-date-card" id="today-date-card">
           <div class="date-nav-row">
             <div class="date-nav-group">
@@ -2152,17 +2303,23 @@
 
           <div class="week-dots-strip" id="day-strip" aria-label="Week calendar strip"></div>
 
-          <div class="focus-pills" id="workout-focus-pills" role="group" aria-label="Choose workout A, B, or C" style="margin-bottom:8px;">
-            <button class="focus-pill" data-action="set-focus" data-focus="mon" aria-pressed="true">Workout A • Form</button>
-            <button class="focus-pill" data-action="set-focus" data-focus="wed" aria-pressed="false">Workout B • Tempo</button>
-            <button class="focus-pill" data-action="set-focus" data-focus="sat" aria-pressed="false">Workout C • Progress</button>
+          <div class="mode-switch-row" role="group" aria-label="Choose Strength or Cardio">
+            <button type="button" class="mode-switch-btn active" data-action="set-today-mode" data-mode="strength" id="mode-strength-btn" aria-pressed="true">🏋️ Strength</button>
+            <button type="button" class="mode-switch-btn" data-action="set-today-mode" data-mode="cardio" id="mode-cardio-btn" aria-pressed="false">🚶 Cardio Only</button>
           </div>
 
-          <div style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:9px;" id="workout-focus-banner"></div>
+          <div id="strength-header-controls">
+            <div class="focus-pills" id="workout-focus-pills" role="group" aria-label="Training focus style" style="margin-bottom:6px;">
+              <button class="focus-pill" data-action="set-focus" data-focus="mon" aria-pressed="true">🎯 Crisp Form</button>
+              <button class="focus-pill" data-action="set-focus" data-focus="wed" aria-pressed="false">🐢 Slow Tempo</button>
+              <button class="focus-pill" data-action="set-focus" data-focus="sat" aria-pressed="false">📈 Add Weight</button>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:8px;" id="workout-focus-banner"></div>
+          </div>
 
           <div class="circuit-history-bar" id="circuit-history-bar" style="padding:9px 0 0 0; border-top:1px solid var(--border-color);">
             <div class="circuit-progress-meta">
-              <span class="circuit-progress-label" id="circuit-progress-label">Workout A Progress</span>
+              <span class="circuit-progress-label" id="circuit-progress-label">Strength Progress</span>
               <span class="circuit-progress-val" id="circuit-progress-val">0 / 20 sets completed</span>
             </div>
             <div class="circuit-history-actions">
@@ -2172,97 +2329,118 @@
           </div>
         </div>
 
-        <!-- Compact 1-Line Audio Rest Timer (Presets expand on tap) -->
-        <div class="card timer-card compact" id="timer-card">
-          <div class="timer-compact-row">
-            <div class="timer-compact-left">
-              <span style="font-size:0.72rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Rest</span>
-              <div class="timer-display" id="timer-display">01:00</div>
-            </div>
-            <div style="display:flex; gap:5px; align-items:center;">
-              <button class="btn-primary" data-action="toggle-timer" id="timer-start-btn" aria-pressed="false" style="min-height:34px; padding:6px 11px;">▶ Start</button>
-              <button class="btn-secondary" data-action="reset-timer" aria-label="Reset timer" style="min-height:34px; padding:6px 9px;">↺</button>
-              <button class="btn-secondary" data-action="toggle-timer-presets" id="timer-presets-toggle" aria-expanded="false" aria-label="Show rest timer presets" style="min-height:34px; padding:6px 9px;">Presets ▾</button>
-            </div>
-          </div>
-          <div class="timer-presets-drawer" id="timer-presets-drawer">
-            <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="45" aria-pressed="false">45s</button>
-            <button class="btn-secondary timer-preset-btn active-state" data-action="set-timer" data-sec="60" aria-pressed="true">60s</button>
-            <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="90" aria-pressed="false">90s</button>
-            <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="120" aria-pressed="false">120s</button>
-          </div>
-          <div class="timer-bar-track" style="margin-top:7px;">
-            <div class="timer-bar-fill" id="timer-bar-fill"></div>
-          </div>
-          <div class="timer-done-msg" id="timer-done-msg">✓ Rest complete — ready for your next set!</div>
-        </div>
-
-        <!-- Compact Shoulder & Deload Controls -->
-        <div class="compact-opts-row">
-          <button type="button" class="icon-pill-btn" data-action="toggle-shoulder-drawer" id="shoulder-drawer-btn" aria-expanded="false">🛡️ Shoulder: Good ▾</button>
+        <!-- Compact Intensity & Deload Controls -->
+        <div class="compact-opts-row" id="today-opts-row">
+          <button type="button" class="icon-pill-btn" data-action="toggle-intensity-drawer" id="intensity-drawer-btn" aria-expanded="false">🟡 Intensity: Moderate ▾</button>
           <button type="button" class="icon-pill-btn" data-action="toggle-deload" id="deload-toggle-btn" aria-pressed="false">🔋 Deload: OFF</button>
         </div>
 
-        <div class="compact-opts-drawer" id="shoulder-drawer">
-          <div style="font-size:0.78rem; font-weight:700; margin-bottom:7px;">🛡️ Left Shoulder Check-In:</div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;" role="group" aria-label="Left Shoulder Check-In Mode">
-            <button class="btn-secondary" data-action="set-shoulder" data-val="good" id="shoulder-good-btn" aria-pressed="true">Feeling Good</button>
-            <button class="btn-secondary" data-action="set-shoulder" data-val="tight" id="shoulder-tight-btn" aria-pressed="false">Mild Tightness</button>
-            <button class="btn-secondary" data-action="set-shoulder" data-val="protect" id="shoulder-protect-btn" aria-pressed="false">Protect Mode</button>
+        <div class="compact-opts-drawer" id="intensity-drawer">
+          <div style="font-size:0.78rem; font-weight:700; margin-bottom:7px;">How does your body feel today?</div>
+          <div class="intensity-grid" role="group" aria-label="Workout intensity level">
+            <button type="button" class="intensity-btn" data-action="set-intensity" data-val="light" id="intensity-light-btn" aria-pressed="false">
+              <span>🟢 Light</span>
+              <small>Easy / Joint-Safe</small>
+            </button>
+            <button type="button" class="intensity-btn active-state" data-action="set-intensity" data-val="moderate" id="intensity-moderate-btn" aria-pressed="true">
+              <span>🟡 Moderate</span>
+              <small>Balanced Pace</small>
+            </button>
+            <button type="button" class="intensity-btn" data-action="set-intensity" data-val="high" id="intensity-high-btn" aria-pressed="false">
+              <span>🔥 High</span>
+              <small>Push It Today</small>
+            </button>
           </div>
         </div>
 
-        <div class="alert-banner" id="shoulder-alert-banner" style="display:none;"></div>
+        <div class="alert-banner" id="intensity-alert-banner" style="display:none;"></div>
         <div class="alert-banner" id="deload-alert-banner" style="display:none;">
-          <strong>🔋 Deload Week Active:</strong> Target sets are reduced by ~30% and weights should stay light/controlled so your left shoulder and joints recover fully.
+          <strong>🔋 Deload Week Active:</strong> Target sets are reduced by ~30% so your body and joints recover fully.
         </div>
 
-        <!-- Exercise Cards (Front & Center!) -->
-        <div id="workout-circuit-container"></div>
-
-        <!-- Daily Habits Checklist (Tucked neatly below the workout!) -->
-        <div class="card habits-section-card" id="today-habits-card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title" id="selected-day-heading">Daily Habits</h2>
-              <p style="font-size:0.75rem; color:var(--text-secondary); margin:2px 0 0 0;" id="selected-day-sub"></p>
+        <!-- STRENGTH SECTION -->
+        <div id="strength-section">
+          <!-- Compact 1-Line Interval / Rest Timer (Loop checkbox + expandable presets) -->
+          <div class="card timer-card compact" id="timer-card">
+            <div class="timer-compact-row">
+              <div class="timer-compact-left">
+                <div class="timer-display" id="timer-display">01:00</div>
+                <span class="timer-round-pill" id="timer-round-pill">Rd 1</span>
+              </div>
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:nowrap;">
+                <label class="timer-loop-label" aria-label="Loop timer as interval timer">
+                  <input type="checkbox" id="timer-loop-checkbox" />
+                  <span>🔁 Loop</span>
+                </label>
+                <button class="btn-primary" data-action="toggle-timer" id="timer-start-btn" aria-pressed="false" style="min-height:34px; padding:6px 10px;">▶</button>
+                <button class="btn-secondary" data-action="reset-timer" aria-label="Reset timer" style="min-height:34px; padding:6px 8px;">↺</button>
+                <button class="btn-secondary" data-action="toggle-timer-presets" id="timer-presets-toggle" aria-expanded="false" aria-label="Show rest timer presets" style="min-height:34px; padding:6px 8px;">▾</button>
+              </div>
             </div>
-            <button class="btn-secondary" data-action="reset-day" style="min-height:32px; padding:5px 9px; font-size:0.74rem;">↺ Reset</button>
+            <div class="timer-presets-drawer" id="timer-presets-drawer">
+              <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="30" aria-pressed="false">30s</button>
+              <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="45" aria-pressed="false">45s</button>
+              <button class="btn-secondary timer-preset-btn active-state" data-action="set-timer" data-sec="60" aria-pressed="true">60s</button>
+              <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="90" aria-pressed="false">90s</button>
+              <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="120" aria-pressed="false">120s</button>
+            </div>
+            <div class="timer-bar-track" style="margin-top:7px;">
+              <div class="timer-bar-fill" id="timer-bar-fill"></div>
+            </div>
+            <div class="timer-done-msg" id="timer-done-msg">✓ Rest complete — ready for your next set!</div>
           </div>
-          <div class="progress-wrap" id="day-progress-wrap" role="progressbar" aria-label="Daily habit completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;">
-            <div class="progress-fill" id="day-progress-bar" style="width: 0%;"></div>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary); margin-bottom:10px;">
-            <span id="day-progress-text">0 of 4 completed</span>
-            <span id="day-progress-pct" style="font-weight:800; color:var(--accent);">0%</span>
-          </div>
-          <div id="day-habits-list"></div>
+
+          <div id="workout-circuit-container"></div>
         </div>
 
-        <!-- Inline Morning Waist Logger (Adults on Mon & Sun) -->
-        <div class="card" id="inline-waist-card" style="display:none;">
-          <div class="card-header">
-            <h2 class="card-title">📏 Morning Waist Measurement (Inches)</h2>
-            <span class="status-badge" id="waist-delta-badge">Log Mon &amp; Sun</span>
-          </div>
-          <p style="font-size:0.77rem; color:var(--text-secondary); margin:0 0 10px 0;">
-            Measure relaxed at the belly button (pre-food, post-bathroom). Skip the scale.
-          </p>
-          <div class="waist-quick-row">
-            <div class="waist-quick-field">
-              <label for="waist-mon-input">Mon:</label>
-              <input type="number" min="1" max="150" step="0.1" inputmode="decimal" class="mini-input" id="waist-mon-input" data-waist-key="mon" placeholder="38.0" style="width:94px;" />
-              <button class="btn-secondary" data-action="log-waist-quick" data-waist-key="mon" aria-label="Save Monday waist measurement to history">Log</button>
+        <!-- CARDIO ONLY SECTION -->
+        <div id="cardio-section" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🚶 Log Cardio Session</h2>
+                <p style="font-size:0.75rem; color:var(--text-secondary); margin:2px 0 0 0;">Walk, run, bike, or pickleball—log your distance &amp; time for the selected date.</p>
+              </div>
             </div>
-            <div class="waist-quick-field">
-              <label for="waist-sun-input">Sun:</label>
-              <input type="number" min="1" max="150" step="0.1" inputmode="decimal" class="mini-input" id="waist-sun-input" data-waist-key="sun" placeholder="37.6" style="width:94px;" />
-              <button class="btn-secondary" data-action="log-waist-quick" data-waist-key="sun" aria-label="Save Sunday waist measurement to history">Log</button>
+
+            <div style="font-size:0.74rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; margin-bottom:6px;">Activity</div>
+            <div class="cardio-chips" id="cardio-activity-chips" role="group" aria-label="Cardio activity type">
+              <button type="button" class="focus-pill active" data-action="set-cardio-activity" data-activity="Walk">🚶 Walk</button>
+              <button type="button" class="focus-pill" data-action="set-cardio-activity" data-activity="Brisk Walk">⚡ Brisk Walk</button>
+              <button type="button" class="focus-pill" data-action="set-cardio-activity" data-activity="Pickleball">🏓 Pickleball</button>
+              <button type="button" class="focus-pill" data-action="set-cardio-activity" data-activity="Run / Jog">🏃 Run / Jog</button>
+              <button type="button" class="focus-pill" data-action="set-cardio-activity" data-activity="Bike">🚴 Bike</button>
+              <button type="button" class="focus-pill" data-action="set-cardio-activity" data-activity="Other Cardio">❤️ Other</button>
             </div>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:9px; border-top:1px solid var(--border-color);">
-            <span style="font-size:0.74rem; color:var(--text-muted);" id="waist-history-count-hint">Tap Log (or press Enter) to save today’s dated entry.</span>
-            <button class="btn-secondary" data-action="switch-tab" data-tab="tab-roadmap">📈 Progress &amp; Trend →</button>
+
+            <div class="cardio-fields-grid">
+              <label class="field-stack">
+                Distance
+                <input type="number" min="0" max="200" step="0.01" inputmode="decimal" id="cardio-distance-input" class="mini-input" placeholder="e.g. 2.5" />
+              </label>
+              <div class="cardio-unit-toggle" role="group" aria-label="Distance unit">
+                <button type="button" class="cardio-unit-btn active" data-action="set-cardio-unit" data-unit="mi" id="cardio-unit-mi">mi</button>
+                <button type="button" class="cardio-unit-btn" data-action="set-cardio-unit" data-unit="km" id="cardio-unit-km">km</button>
+              </div>
+              <label class="field-stack">
+                Duration (min)
+                <input type="number" min="0" max="600" step="1" inputmode="numeric" id="cardio-duration-input" class="mini-input" placeholder="e.g. 40" />
+              </label>
+            </div>
+
+            <div class="cardio-pace-bar">
+              <span style="color:var(--text-secondary); font-weight:700;">Estimated Pace</span>
+              <strong id="cardio-pace-display" style="color:var(--accent);">—</strong>
+            </div>
+
+            <label class="field-stack" style="margin-bottom:12px;">
+              Notes (optional)
+              <input type="text" maxlength="120" id="cardio-notes-input" class="mini-input" placeholder="e.g. Evening neighborhood walk" />
+            </label>
+
+            <button type="button" class="btn-primary" data-action="save-cardio-session" id="save-cardio-btn" style="width:100%; justify-content:center; min-height:42px;">
+              ✓ Save Cardio Session
+            </button>
           </div>
         </div>
       </section>
@@ -3921,6 +4099,9 @@
         selectedDay: 'mon',
         workoutFocus: 'mon',
         shoulderMode: 'good', // 'good' | 'tight' | 'protect'
+        intensityLevel: 'moderate', // 'light' | 'moderate' | 'high'
+        todayMode: 'strength', // 'strength' | 'cardio'
+        cardioDraft: { activity: 'Walk', distance: '', unit: 'mi', durationMin: '', notes: '' },
         deloadMode: false,
         tracySwap: false,
         checkedHabits: {},
@@ -3945,12 +4126,16 @@
       const VALID_SOUNDS = new Set(Object.keys(SOUND_RECIPES));
       const VALID_WAIST_TAGS = new Set(['mon', 'sun', 'checkin']);
       const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-      const FOCUS_SHORT_LABELS = { mon: 'Workout A', wed: 'Workout B', sat: 'Workout C' };
+      const FOCUS_SHORT_LABELS = { mon: 'Form', wed: 'Tempo', sat: 'Add Weight' };
       const FOCUS_FULL_LABELS = {
-        mon: 'Workout A — Crisp Form',
-        wed: 'Workout B — Slow Tempo',
-        sat: 'Workout C — Progressive'
+        mon: 'Strength — Crisp Form',
+        wed: 'Strength — Slow Tempo',
+        sat: 'Strength — Add Weight'
       };
+      const VALID_INTENSITY = new Set(['light', 'moderate', 'high']);
+      const INTENSITY_LABELS = { light: 'Light', moderate: 'Moderate', high: 'High' };
+      const VALID_TODAY_MODE = new Set(['strength', 'cardio']);
+      const CARDIO_ACTIVITIES = ['Walk', 'Brisk Walk', 'Pickleball', 'Run / Jog', 'Bike', 'Other Cardio'];
       const DAY_ID_BY_DOW = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
       const WEEKDAY_SHORT_INITIAL = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
       const SHOULDER_LABELS = {
@@ -4179,8 +4364,44 @@
           if (!isPlainObject(item)) return;
           const date = typeof item.date === 'string' ? item.date.trim() : '';
           if (!isValidISODate(date)) return;
-          const focus = VALID_FOCUS.has(item.focus) ? item.focus : 'mon';
           const profileType = VALID_PROFILES.has(item.profileType) ? item.profileType : 'adult_male';
+          const intensityLevel = VALID_INTENSITY.has(item.intensityLevel)
+            ? item.intensityLevel
+            : (item.shoulderMode === 'tight' || item.shoulderMode === 'protect' ? 'light' : 'moderate');
+
+          // Cardio session record
+          if (item.kind === 'cardio') {
+            const rawId = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `wh_${date}_cardio`;
+            if (!isSafeKey(rawId)) return;
+            const activity = CARDIO_ACTIVITIES.includes(item.activity) ? item.activity : 'Walk';
+            const distNum = Number(item.distance);
+            const distance = Number.isFinite(distNum) && distNum > 0 && distNum <= 500 ? Number(distNum.toFixed(2)) : 0;
+            const unit = item.unit === 'km' ? 'km' : 'mi';
+            const durNum = Number(item.durationMin);
+            const durationMin = Number.isFinite(durNum) && durNum > 0 && durNum <= 1440 ? Math.round(durNum) : 0;
+            if (distance <= 0 && durationMin <= 0) return;
+            const notes = typeof item.notes === 'string' ? item.notes.trim().slice(0, 120) : '';
+            byId.set(rawId, {
+              id: rawId,
+              kind: 'cardio',
+              date,
+              focus: 'cardio',
+              profileType,
+              intensityLevel,
+              activity,
+              distance,
+              unit,
+              durationMin,
+              notes,
+              setsCompleted: 1,
+              setsTotal: 1,
+              exercises: []
+            });
+            return;
+          }
+
+          // Strength session record
+          const focus = VALID_FOCUS.has(item.focus) ? item.focus : 'mon';
           const rawId = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `wh_${date}_${focus}`;
           if (!isSafeKey(rawId)) return;
           const shoulderMode = VALID_SHOULDER.has(item.shoulderMode) ? item.shoulderMode : 'good';
@@ -4209,10 +4430,12 @@
           const setsTotal = exercises.reduce((acc, e) => acc + e.setsTotal, 0);
           byId.set(rawId, {
             id: rawId,
+            kind: 'strength',
             date,
             focus,
             profileType,
             shoulderMode,
+            intensityLevel,
             deloadMode,
             setsCompleted,
             setsTotal,
@@ -4250,6 +4473,19 @@
         base.selectedDay = VALID_DAYS.has(parsed.selectedDay) ? parsed.selectedDay : base.selectedDay;
         base.workoutFocus = VALID_FOCUS.has(parsed.workoutFocus) ? parsed.workoutFocus : base.workoutFocus;
         base.shoulderMode = VALID_SHOULDER.has(parsed.shoulderMode) ? parsed.shoulderMode : base.shoulderMode;
+        base.intensityLevel = VALID_INTENSITY.has(parsed.intensityLevel)
+          ? parsed.intensityLevel
+          : (base.shoulderMode === 'tight' || base.shoulderMode === 'protect' ? 'light' : 'moderate');
+        base.todayMode = VALID_TODAY_MODE.has(parsed.todayMode) ? parsed.todayMode : 'strength';
+        if (isPlainObject(parsed.cardioDraft)) {
+          base.cardioDraft = {
+            activity: CARDIO_ACTIVITIES.includes(parsed.cardioDraft.activity) ? parsed.cardioDraft.activity : 'Walk',
+            distance: parsed.cardioDraft.distance != null ? String(parsed.cardioDraft.distance) : '',
+            unit: parsed.cardioDraft.unit === 'km' ? 'km' : 'mi',
+            durationMin: parsed.cardioDraft.durationMin != null ? String(parsed.cardioDraft.durationMin) : '',
+            notes: typeof parsed.cardioDraft.notes === 'string' ? parsed.cardioDraft.notes.slice(0, 120) : ''
+          };
+        }
         base.deloadMode = typeof parsed.deloadMode === 'boolean' ? parsed.deloadMode : base.deloadMode;
         base.tracySwap = typeof parsed.tracySwap === 'boolean' ? parsed.tracySwap : base.tracySwap;
 
@@ -5047,7 +5283,9 @@
         }
       });
 
-      function launchConfetti() {
+      let confettiBurstTimer = null;
+
+      function launchConfetti(mode) {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           return;
         }
@@ -5057,21 +5295,41 @@
           cancelAnimationFrame(confettiRafId);
           confettiRafId = null;
         }
+        if (confettiBurstTimer) {
+          clearTimeout(confettiBurstTimer);
+          confettiBurstTimer = null;
+        }
         const { w, h, ctx } = sizeConfettiCanvas(canvas);
         if (!ctx) return;
 
-        const colors = ['#38bdf8', '#22c55e', '#f59e0b', '#f43f5e', '#bef264', '#a855f7'];
-        const pieces = Array.from({ length: 80 }, () => ({
-          x: Math.random() * w,
-          y: -20 - Math.random() * 100,
-          w: 7 + Math.random() * 5,
-          h: 9 + Math.random() * 7,
-          vy: 3 + Math.random() * 4,
-          vx: -2 + Math.random() * 4,
-          rot: Math.random() * 360,
-          vrot: -6 + Math.random() * 12,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        }));
+        const isMini = mode === 'mini';
+        const isGrand = mode === 'grand';
+        const count = isMini ? 42 : (isGrand ? 130 : 80);
+        const maxFrames = isMini ? 75 : (isGrand ? 160 : 120);
+        const colors = ['#38bdf8', '#22c55e', '#f59e0b', '#f43f5e', '#bef264', '#a855f7', '#fbbf24'];
+
+        function makePiece(fromBottom) {
+          return {
+            x: Math.random() * w,
+            y: fromBottom ? h + 10 : (-20 - Math.random() * 100),
+            w: (isMini ? 6 : 7) + Math.random() * 5,
+            h: (isMini ? 8 : 9) + Math.random() * 7,
+            vy: fromBottom ? -(7 + Math.random() * 5) : (3 + Math.random() * 4),
+            vx: -2.5 + Math.random() * 5,
+            ay: fromBottom ? 0.14 : 0,
+            rot: Math.random() * 360,
+            vrot: -7 + Math.random() * 14,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          };
+        }
+
+        const pieces = Array.from({ length: count }, () => makePiece(false));
+        if (isGrand) {
+          confettiBurstTimer = setTimeout(() => {
+            for (let i = 0; i < 65; i++) pieces.push(makePiece(true));
+            confettiBurstTimer = null;
+          }, 320);
+        }
 
         let frame = 0;
         function tick() {
@@ -5080,6 +5338,7 @@
           ctx.clearRect(0, 0, cw, ch);
           pieces.forEach(p => {
             p.x += p.vx;
+            p.vy += p.ay || 0;
             p.y += p.vy;
             p.rot += p.vrot;
             ctx.save();
@@ -5090,7 +5349,7 @@
             ctx.restore();
           });
           frame++;
-          if (frame < 120) {
+          if (frame < maxFrames) {
             confettiRafId = requestAnimationFrame(tick);
           } else {
             ctx.clearRect(0, 0, cw, ch);
@@ -5689,12 +5948,65 @@
       }
 
       function buildHistoryCardSubtitle(session) {
-        const doneCount = session.exercises.filter(e => e.setsDone > 0 || e.wt || e.reps).length;
-        const firstDone = session.exercises.find(e => e.setsDone > 0 || e.wt || e.reps);
+        if (session.kind === 'cardio') {
+          const parts = [];
+          if (session.distance > 0) parts.push(`${session.distance} ${session.unit || 'mi'}`);
+          if (session.durationMin > 0) parts.push(`${session.durationMin} min`);
+          if (session.distance > 0 && session.durationMin > 0) {
+            parts.push(`${formatCardioPace(session.distance, session.durationMin, session.unit || 'mi')}`);
+          }
+          if (session.notes) parts.push(session.notes);
+          return parts.join(' • ') || 'Cardio session';
+        }
+        const doneCount = (session.exercises || []).filter(e => e.setsDone > 0 || e.wt || e.reps).length;
+        const firstDone = (session.exercises || []).find(e => e.setsDone > 0 || e.wt || e.reps);
         if (!firstDone) return 'No sets recorded';
         const cleanName = firstDone.name.replace(/^[1-3+][AB1]?\.\s*/, '');
         const extra = doneCount > 1 ? ` + ${doneCount - 1} more` : '';
         return `${doneCount}/${session.exercises.length} exercises • ${cleanName}${extra}`;
+      }
+
+      function formatCardioPace(distance, durationMin, unit) {
+        const d = Number(distance);
+        const m = Number(durationMin);
+        if (!Number.isFinite(d) || d <= 0 || !Number.isFinite(m) || m <= 0) return '—';
+        const secPerUnit = Math.round((m * 60) / d);
+        const pm = Math.floor(secPerUnit / 60);
+        const ps = String(secPerUnit % 60).padStart(2, '0');
+        return `${pm}:${ps} / ${unit === 'km' ? 'km' : 'mi'}`;
+      }
+
+      function renderCardioSection() {
+        const draft = state.cardioDraft || { activity: 'Walk', distance: '', unit: 'mi', durationMin: '', notes: '' };
+        document.querySelectorAll('#cardio-activity-chips .focus-pill').forEach(btn => {
+          const active = btn.getAttribute('data-activity') === draft.activity;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        const distIn = document.getElementById('cardio-distance-input');
+        const durIn = document.getElementById('cardio-duration-input');
+        const noteIn = document.getElementById('cardio-notes-input');
+        if (distIn && document.activeElement !== distIn) distIn.value = draft.distance || '';
+        if (durIn && document.activeElement !== durIn) durIn.value = draft.durationMin || '';
+        if (noteIn && document.activeElement !== noteIn) noteIn.value = draft.notes || '';
+
+        const miBtn = document.getElementById('cardio-unit-mi');
+        const kmBtn = document.getElementById('cardio-unit-km');
+        if (miBtn) miBtn.classList.toggle('active', draft.unit !== 'km');
+        if (kmBtn) kmBtn.classList.toggle('active', draft.unit === 'km');
+
+        const paceEl = document.getElementById('cardio-pace-display');
+        if (paceEl) {
+          paceEl.textContent = formatCardioPace(draft.distance, draft.durationMin, draft.unit);
+        }
+
+        const saveBtn = document.getElementById('save-cardio-btn');
+        if (saveBtn) {
+          const isToday = activeLogDate === getTodayLocalISO();
+          saveBtn.textContent = isToday
+            ? `✓ Save ${draft.activity}`
+            : `✓ Save ${draft.activity} to ${formatWaistShortDate(activeLogDate)}`;
+        }
       }
 
       function renderWorkoutHistoryModal() {
@@ -5717,12 +6029,47 @@
 
           if (!session) {
             activeWorkoutDetail = null;
+          } else if (session.kind === 'cardio') {
+            if (backBtn) backBtn.style.display = 'inline-flex';
+            if (titleEl) titleEl.textContent = `🚶 ${session.activity || 'Cardio'}`;
+            if (subEl) {
+              subEl.style.display = 'block';
+              subEl.textContent = formatWaistDate(session.date);
+            }
+            const intLabel = INTENSITY_LABELS[session.intensityLevel] || 'Moderate';
+            const paceStr = formatCardioPace(session.distance, session.durationMin, session.unit);
+            const isDelArmed = armedWorkoutDeleteId === session.id;
+            body.innerHTML = `
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                <span class="wh-badge safe">Cardio</span>
+                <span class="wh-badge accent">Intensity: ${escHtml(intLabel)}</span>
+              </div>
+              <div class="wh-detail-stats">
+                <div class="waist-stat">
+                  <div class="waist-stat-label">Distance</div>
+                  <div class="waist-stat-val">${session.distance > 0 ? `${session.distance} ${escHtml(session.unit)}` : '—'}</div>
+                </div>
+                <div class="waist-stat">
+                  <div class="waist-stat-label">Time</div>
+                  <div class="waist-stat-val">${session.durationMin > 0 ? `${session.durationMin}m` : '—'}</div>
+                </div>
+                <div class="waist-stat">
+                  <div class="waist-stat-label">Pace</div>
+                  <div class="waist-stat-val" style="font-size:0.96rem;">${escHtml(paceStr)}</div>
+                </div>
+              </div>
+              ${session.notes ? `<div style="background:var(--bg-surface-2); border:1px solid var(--border-color); border-radius:11px; padding:10px 12px; font-size:0.8rem; color:var(--text-secondary); margin-top:8px;"><strong>Notes:</strong> ${escHtml(session.notes)}</div>` : ''}
+              <div class="wh-detail-footer">
+                <button class="btn-secondary wh-del-btn ${isDelArmed ? 'armed' : ''}" data-action="delete-workout-history" data-id="${escHtml(session.id)}">${isDelArmed ? '⚠️ Tap Again to Delete' : '🗑️ Delete'}</button>
+                <button class="btn-secondary" data-action="close-modal" data-modal="workout-history-modal">Done</button>
+              </div>`;
+            return;
           } else {
             if (backBtn) backBtn.style.display = 'inline-flex';
             if (titleEl) titleEl.textContent = FOCUS_FULL_LABELS[session.focus] || 'Workout Summary';
             if (subEl) {
               subEl.style.display = 'block';
-              subEl.textContent = isLive ? 'Current Week • Unsaved Live Progress' : formatWaistDate(session.date);
+              subEl.textContent = isLive ? 'Unsaved Live Progress' : formatWaistDate(session.date);
             }
 
             const exCompleted = session.exercises.filter(e => e.setsDone > 0).length;
@@ -5731,9 +6078,8 @@
             const tags = [];
             if (isLive) tags.push('<span class="wh-badge accent">Live</span>');
             if (session.deloadMode) tags.push('<span class="wh-badge warn">🔋 Deload (-30%)</span>');
-            if (session.shoulderMode === 'tight') tags.push('<span class="wh-badge warn">Mild Tightness</span>');
-            else if (session.shoulderMode === 'protect') tags.push('<span class="wh-badge warn">🛡️ Protect Mode</span>');
-            else tags.push('<span class="wh-badge safe">🛡️ Shoulder Good</span>');
+            const sInt = session.intensityLevel || (session.shoulderMode === 'tight' || session.shoulderMode === 'protect' ? 'light' : 'moderate');
+            tags.push(`<span class="wh-badge ${sInt === 'high' ? 'warn' : (sInt === 'light' ? 'safe' : 'accent')}">Intensity: ${escHtml(INTENSITY_LABELS[sInt] || 'Moderate')}</span>`);
 
             const completedRows = [];
             const skippedRows = [];
@@ -5839,12 +6185,29 @@
         }
 
         if (saved.length) {
-          html += `<div class="wh-section-label">Saved Workouts (${saved.length})</div>`;
+          html += `<div class="wh-section-label">Saved Activity (${saved.length})</div>`;
           html += saved.map(s => {
+            if (s.kind === 'cardio') {
+              const badgeTxt = s.distance > 0 ? `${s.distance} ${s.unit}` : `${s.durationMin}m`;
+              return `
+                <button class="wh-card" data-action="view-workout-detail" data-id="${escHtml(s.id)}">
+                  <div class="wh-card-main">
+                    <div class="wh-card-top">
+                      <span>${escHtml(formatWaistDate(s.date))}</span>
+                      <span class="wh-badge safe">🚶 ${escHtml(s.activity || 'Cardio')}</span>
+                    </div>
+                    <div class="wh-card-sub">${escHtml(buildHistoryCardSubtitle(s))}</div>
+                  </div>
+                  <div class="wh-card-right">
+                    <span class="wh-badge safe">✓ ${escHtml(badgeTxt)}</span>
+                    <span class="wh-chevron" aria-hidden="true">›</span>
+                  </div>
+                </button>`;
+            }
             const full = s.setsCompleted >= s.setsTotal && s.setsTotal > 0;
-            const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Mon';
+            const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Strength';
             const deloadBadge = s.deloadMode ? '<span class="wh-badge warn">Deload</span>' : '';
-            const swapBadge = s.exercises.some(e => e.swapped) ? '<span class="wh-badge warn">Swap</span>' : '';
+            const swapBadge = (s.exercises || []).some(e => e.swapped) ? '<span class="wh-badge warn">Swap</span>' : '';
             const profBadge = (s.profileType && s.profileType !== state.profileType)
               ? `<span class="wh-badge">${escHtml(getProfileConfig(s.profileType).label)}</span>`
               : '';
@@ -5962,8 +6325,25 @@
           return;
         }
         listEl.innerHTML = recent.map(s => {
+          if (s.kind === 'cardio') {
+            const badgeTxt = s.distance > 0 ? `${s.distance} ${s.unit}` : `${s.durationMin}m`;
+            return `
+              <button type="button" class="wh-card" data-action="open-workout-detail-modal" data-id="${escHtml(s.id)}">
+                <div class="wh-card-main">
+                  <div class="wh-card-top">
+                    <span>${escHtml(formatWaistDate(s.date))}</span>
+                    <span class="wh-badge safe">🚶 ${escHtml(s.activity || 'Cardio')}</span>
+                  </div>
+                  <div class="wh-card-sub">${escHtml(buildHistoryCardSubtitle(s))}</div>
+                </div>
+                <div class="wh-card-right">
+                  <span class="wh-badge safe">✓ ${escHtml(badgeTxt)}</span>
+                  <span class="wh-chevron" aria-hidden="true">›</span>
+                </div>
+              </button>`;
+          }
           const full = s.setsCompleted >= s.setsTotal && s.setsTotal > 0;
-          const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Workout A';
+          const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Strength';
           const profBadge = (s.profileType && s.profileType !== state.profileType)
             ? `<span class="wh-badge">${escHtml(getProfileConfig(s.profileType).label)}</span>`
             : '';
@@ -6093,40 +6473,51 @@
         const deloadBtn = document.getElementById('deload-toggle-btn');
         const deloadBanner = document.getElementById('deload-alert-banner');
 
-        if (goodBtn) {
-          const a = state.shoulderMode === 'good';
-          goodBtn.classList.toggle('active-state', a);
-          goodBtn.setAttribute('aria-pressed', String(a));
-        }
-        if (tightBtn) {
-          const a = state.shoulderMode === 'tight';
-          tightBtn.classList.toggle('active-state', a);
-          tightBtn.setAttribute('aria-pressed', String(a));
-        }
-        if (protectBtn) {
-          const a = state.shoulderMode === 'protect';
-          protectBtn.classList.toggle('active-state', a);
-          protectBtn.setAttribute('aria-pressed', String(a));
+        const intVal = state.intensityLevel || 'moderate';
+        ['light', 'moderate', 'high'].forEach(lvl => {
+          const b = document.getElementById(`intensity-${lvl}-btn`);
+          if (b) {
+            const active = intVal === lvl;
+            b.classList.toggle('active-state', active);
+            b.setAttribute('aria-pressed', String(active));
+          }
+        });
+
+        const intChip = document.getElementById('intensity-drawer-btn');
+        if (intChip) {
+          const icon = intVal === 'light' ? '🟢' : (intVal === 'high' ? '🔥' : '🟡');
+          intChip.textContent = `${icon} Intensity: ${INTENSITY_LABELS[intVal] || 'Moderate'} ▾`;
+          intChip.classList.toggle('active', intVal !== 'moderate');
         }
 
-        if (shoulderBanner) {
-          if (state.shoulderMode === 'tight') {
-            shoulderBanner.style.display = 'block';
-            shoulderBanner.innerHTML = '<strong>Mild Tightness Active:</strong> Exercise 1A automatically swapped to <strong>Dumbbell Floor Press</strong> so elbows stop safely at the floor. Keep lateral raises light and strictly below 90°.';
-          } else if (state.shoulderMode === 'protect') {
-            shoulderBanner.style.display = 'block';
-            shoulderBanner.innerHTML = '<strong>🛡️ Protect Mode Active:</strong> Exercise 1A automatically swapped to <strong>Dumbbell Floor Press</strong>. Add 3–5 extra minutes of below-shoulder arm circles &amp; band pull-aparts before pressing, drop upper-body load by 15–20%, and stop immediately if you feel any pinch.';
+        const intBanner = document.getElementById('intensity-alert-banner');
+        if (intBanner) {
+          if (intVal === 'light') {
+            intBanner.style.display = 'block';
+            intBanner.innerHTML = '<strong>🟢 Light Intensity Active:</strong> Keep effort easy and joint-safe. High-stress presses automatically swap to a gentler variation (like Floor Press).';
+          } else if (intVal === 'high') {
+            intBanner.style.display = 'block';
+            intBanner.innerHTML = '<strong>🔥 High Intensity Active:</strong> You’re feeling strong—aim for +1–2 crisp reps or +2.5–5 lb where form stays clean and pain-free!';
           } else {
-            shoulderBanner.style.display = 'none';
+            intBanner.style.display = 'none';
           }
         }
 
-        const shoulderChip = document.getElementById('shoulder-drawer-btn');
-        if (shoulderChip) {
-          const sTxt = state.shoulderMode === 'tight' ? 'Tight' : (state.shoulderMode === 'protect' ? 'Protect' : 'Good');
-          shoulderChip.textContent = `🛡️ Shoulder: ${sTxt} ▾`;
-          shoulderChip.classList.toggle('active', state.shoulderMode !== 'good');
-        }
+        // Toggle Strength vs Cardio Only view
+        const isCardio = state.todayMode === 'cardio';
+        const strBtn = document.getElementById('mode-strength-btn');
+        const carBtn = document.getElementById('mode-cardio-btn');
+        const strSec = document.getElementById('strength-section');
+        const carSec = document.getElementById('cardio-section');
+        const strHdr = document.getElementById('strength-header-controls');
+        const histBar = document.getElementById('circuit-history-bar');
+        if (strBtn) { strBtn.classList.toggle('active', !isCardio); strBtn.setAttribute('aria-pressed', String(!isCardio)); }
+        if (carBtn) { carBtn.classList.toggle('active', isCardio); carBtn.setAttribute('aria-pressed', String(isCardio)); }
+        if (strSec) strSec.style.display = isCardio ? 'none' : 'block';
+        if (carSec) carSec.style.display = isCardio ? 'block' : 'none';
+        if (strHdr) strHdr.style.display = isCardio ? 'none' : 'block';
+        if (histBar) histBar.style.display = isCardio ? 'none' : 'flex';
+        if (isCardio) renderCardioSection();
 
         if (deloadBtn) {
           deloadBtn.textContent = state.deloadMode ? '🔋 Deload: ON (-30%)' : '🔋 Deload: OFF';
@@ -6386,6 +6777,19 @@
       let timerInterval = null;
       let lastDisplayedSec = 60;
       let timerDoneTimeout = null;
+      let timerLoopEnabled = false;
+      let timerRound = 1;
+
+      function updateTimerRoundPill() {
+        const pill = document.getElementById('timer-round-pill');
+        if (!pill) return;
+        if (timerLoopEnabled) {
+          pill.textContent = `Rd ${timerRound}`;
+          pill.classList.add('show');
+        } else {
+          pill.classList.remove('show');
+        }
+      }
 
       function updateTimerPresetUI() {
         document.querySelectorAll('.timer-preset-btn').forEach(btn => {
@@ -6461,9 +6865,26 @@
         if (next > 0 && next <= 3 && next < prev) {
           playSFX('beep');
         } else if (next <= 0) {
-          stopTimer();
-          playSFX('celebration');
-          triggerTimerDoneFlash();
+          if (timerLoopEnabled) {
+            const finishedRound = timerRound;
+            timerRound++;
+            timerRem = timerTotal;
+            timerEndAt = Date.now() + timerTotal * 1000;
+            lastDisplayedSec = timerTotal;
+            updateTimerRoundPill();
+            updateTimerUI();
+            playSFX('celebration');
+            showToast(`🔁 Round ${finishedRound} done — Round ${timerRound} started!`);
+            try {
+              if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                navigator.vibrate([120, 60, 120]);
+              }
+            } catch (e) {}
+          } else {
+            stopTimer();
+            playSFX('celebration');
+            triggerTimerDoneFlash();
+          }
         }
       }
 
@@ -6960,10 +7381,113 @@
             toggleTimer();
             break;
 
+          case 'set-today-mode': {
+            const m = btn.getAttribute('data-mode');
+            if (VALID_TODAY_MODE.has(m)) {
+              state.todayMode = m;
+              saveState();
+              playSFX('shuffle');
+              renderCircuitTab();
+            }
+            break;
+          }
+
+          case 'toggle-intensity-drawer': {
+            const drawer = document.getElementById('intensity-drawer');
+            if (drawer) {
+              const open = drawer.classList.toggle('open');
+              btn.setAttribute('aria-expanded', String(open));
+            }
+            playSFX('shuffle');
+            break;
+          }
+
+          case 'set-intensity': {
+            const val = btn.getAttribute('data-val');
+            if (VALID_INTENSITY.has(val)) {
+              state.intensityLevel = val;
+              state.shoulderMode = val === 'light' ? 'protect' : 'good';
+              saveState();
+              playSFX('check');
+              renderCircuitTab();
+            }
+            break;
+          }
+
+          case 'set-cardio-activity': {
+            const act = btn.getAttribute('data-activity');
+            if (CARDIO_ACTIVITIES.includes(act)) {
+              if (!isPlainObject(state.cardioDraft)) state.cardioDraft = { activity: 'Walk', distance: '', unit: 'mi', durationMin: '', notes: '' };
+              state.cardioDraft.activity = act;
+              saveState();
+              playSFX('shuffle');
+              renderCardioSection();
+            }
+            break;
+          }
+
+          case 'set-cardio-unit': {
+            const u = btn.getAttribute('data-unit') === 'km' ? 'km' : 'mi';
+            if (!isPlainObject(state.cardioDraft)) state.cardioDraft = { activity: 'Walk', distance: '', unit: 'mi', durationMin: '', notes: '' };
+            state.cardioDraft.unit = u;
+            saveState();
+            playSFX('shuffle');
+            renderCardioSection();
+            break;
+          }
+
+          case 'save-cardio-session': {
+            const d = state.cardioDraft || {};
+            const distNum = Number(d.distance);
+            const durNum = Number(d.durationMin);
+            const distance = Number.isFinite(distNum) && distNum > 0 ? Number(distNum.toFixed(2)) : 0;
+            const durationMin = Number.isFinite(durNum) && durNum > 0 ? Math.round(durNum) : 0;
+            if (distance <= 0 && durationMin <= 0) {
+              showToast('⚠️ Enter a distance or duration to save cardio.', 'warn');
+              break;
+            }
+            const entry = {
+              id: `wh_${activeLogDate}_cardio`,
+              kind: 'cardio',
+              date: activeLogDate,
+              focus: 'cardio',
+              profileType: state.profileType,
+              intensityLevel: state.intensityLevel || 'moderate',
+              activity: CARDIO_ACTIVITIES.includes(d.activity) ? d.activity : 'Walk',
+              distance,
+              unit: d.unit === 'km' ? 'km' : 'mi',
+              durationMin,
+              notes: (d.notes || '').trim().slice(0, 120),
+              setsCompleted: 1,
+              setsTotal: 1,
+              exercises: []
+            };
+            const idx = state.workoutHistory.findIndex(w => w.id === entry.id);
+            const updated = idx >= 0;
+            if (updated) state.workoutHistory[idx] = entry;
+            else state.workoutHistory.push(entry);
+            state.workoutHistory.sort((a, b) => {
+              const cmp = b.date.localeCompare(a.date);
+              return cmp !== 0 ? cmp : b.id.localeCompare(a.id);
+            });
+            state.cardioDraft = { ...d, distance: '', durationMin: '', notes: '' };
+            saveState();
+            renderAll();
+            playSFX('celebration');
+            launchConfetti('mini');
+            const summaryTxt = [distance > 0 ? `${distance} ${entry.unit}` : '', durationMin > 0 ? `${durationMin} min` : ''].filter(Boolean).join(' • ');
+            showToast(updated
+              ? `↻ Updated ${entry.activity} (${summaryTxt}) on ${formatWaistShortDate(entry.date)}!`
+              : `🎉 Logged ${entry.activity} (${summaryTxt})!`);
+            break;
+          }
+
           case 'reset-timer':
             stopTimer();
             clearTimerDoneFlash();
+            timerRound = 1;
             timerRem = timerTotal;
+            updateTimerRoundPill();
             updateTimerUI();
             playSFX('shuffle');
             break;
@@ -6997,10 +7521,62 @@
 
           case 'toggle-set': {
             const key = btn.getAttribute('data-set-key');
-            state.completedSets[key] = !state.completedSets[key];
+            const nowDone = !state.completedSets[key];
+            state.completedSets[key] = nowDone;
             saveState();
-            playSFX(state.completedSets[key] ? 'check' : 'shuffle');
+
+            // Check if this tap finished the exercise or the entire workout!
+            let exJustCompleted = false;
+            let allJustCompleted = false;
+            let completedExName = '';
+            if (nowDone) {
+              const snap = buildWorkoutSnapshot(state.workoutFocus, state.shoulderMode, state.deloadMode, activeLogDate);
+              if (snap.setsTotal > 0 && snap.setsCompleted >= snap.setsTotal) {
+                allJustCompleted = true;
+              } else {
+                const match = String(key || '').match(/^([a-z]+)_([^_]+)_s\d+$/);
+                if (match) {
+                  const rawId = match[2];
+                  const activeSets = getActiveWorkoutSupersets();
+                  for (const g of activeSets) {
+                    const found = g.exercises.find(e => e.id === rawId);
+                    if (found) {
+                      const targetSets = state.deloadMode ? Math.max(1, Math.round(found.defaultSets * 0.7)) : found.defaultSets;
+                      let allDone = true;
+                      for (let s = 1; s <= targetSets; s++) {
+                        if (!state.completedSets[`${state.workoutFocus}_${rawId}_s${s}`]) {
+                          allDone = false;
+                          break;
+                        }
+                      }
+                      if (allDone) {
+                        exJustCompleted = true;
+                        completedExName = found.name.replace(/^[1-3+][AB1]?\.\s*/, '');
+                      }
+                      break;
+                    }
+                  }
+                }
+              }
+            }
+
             renderCircuitTab();
+
+            if (allJustCompleted) {
+              playSFX('celebration');
+              launchConfetti('grand');
+              const title = document.getElementById('celebration-modal-title');
+              const msg = document.getElementById('celebration-msg');
+              if (title) title.textContent = '🏆 Full Workout Complete!';
+              if (msg) msg.textContent = 'Every single set crushed—tap Save Workout to lock in your PRs and history!';
+              openModal('celebration-modal');
+            } else if (exJustCompleted) {
+              playSFX('celebration');
+              launchConfetti('mini');
+              showToast(`🎉 ${completedExName} complete!`);
+            } else {
+              playSFX(nowDone ? 'check' : 'shuffle');
+            }
             break;
           }
 
@@ -7411,6 +7987,25 @@
       });
 
       document.addEventListener('input', function (e) {
+        if (e.target.id === 'cardio-distance-input') {
+          if (!isPlainObject(state.cardioDraft)) state.cardioDraft = { activity: 'Walk', distance: '', unit: 'mi', durationMin: '', notes: '' };
+          state.cardioDraft.distance = e.target.value;
+          saveState();
+          const paceEl = document.getElementById('cardio-pace-display');
+          if (paceEl) paceEl.textContent = formatCardioPace(state.cardioDraft.distance, state.cardioDraft.durationMin, state.cardioDraft.unit);
+        }
+        if (e.target.id === 'cardio-duration-input') {
+          if (!isPlainObject(state.cardioDraft)) state.cardioDraft = { activity: 'Walk', distance: '', unit: 'mi', durationMin: '', notes: '' };
+          state.cardioDraft.durationMin = e.target.value;
+          saveState();
+          const paceEl = document.getElementById('cardio-pace-display');
+          if (paceEl) paceEl.textContent = formatCardioPace(state.cardioDraft.distance, state.cardioDraft.durationMin, state.cardioDraft.unit);
+        }
+        if (e.target.id === 'cardio-notes-input') {
+          if (!isPlainObject(state.cardioDraft)) state.cardioDraft = { activity: 'Walk', distance: '', unit: 'mi', durationMin: '', notes: '' };
+          state.cardioDraft.notes = e.target.value;
+          saveState();
+        }
         if (e.target.id === 'profile-name-input') {
           state.displayName = String(e.target.value || '').trim().slice(0, 32);
           saveState();
@@ -7451,6 +8046,13 @@
       });
 
       document.addEventListener('change', function (e) {
+        if (e.target.id === 'timer-loop-checkbox') {
+          timerLoopEnabled = !!e.target.checked;
+          if (!timerLoopEnabled) timerRound = 1;
+          updateTimerRoundPill();
+          showToast(timerLoopEnabled ? '🔁 Interval loop ON' : 'Interval loop OFF');
+          return;
+        }
         if (e.target.id === 'active-log-date') {
           const val = String(e.target.value || '').trim();
           if (isValidISODate(val)) {
