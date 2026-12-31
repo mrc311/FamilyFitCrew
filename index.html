@@ -2428,17 +2428,45 @@
 
       <div class="account-box">
         <div class="account-status-row">
-          <strong style="font-size:0.84rem;">🔐 Google Login &amp; Cloud Sync</strong>
-          <span class="status-badge" id="account-mode-badge">Local Only Mode</span>
+          <strong style="font-size:0.84rem;">🔐 Account &amp; Cloud Sync</strong>
+          <span class="status-badge" id="account-mode-badge">Connecting…</span>
         </div>
         <p id="account-status-text" style="font-size:0.75rem; color:var(--text-secondary); margin:0 0 8px 0;">
-          FamilyFitCrew uses the same Supabase + Google Sign-In architecture as BreakoutMix so every family member gets their own private login and synced workout logs.
+          Sign in with your own account so your workouts, goals, PRs, and waist history sync privately across all your devices.
         </p>
-        <div id="account-controls-area"></div>
+
+        <div id="auth-signed-out-view" style="display:none;">
+          <div id="g-signin-wrap" style="display:none; justify-content:center; margin-bottom:8px;"></div>
+          <button type="button" class="btn-secondary" data-action="auth-google" id="btn-auth-google" style="width:100%; justify-content:center; margin-bottom:8px;">
+            🔵 Continue with Google
+          </button>
+          <div style="display:grid; gap:6px; margin-bottom:8px;">
+            <input type="email" id="auth-email-input" class="mini-input" style="width:100%;" placeholder="Email address" aria-label="Email address" autocomplete="email" />
+            <input type="password" id="auth-pass-input" class="mini-input" style="width:100%;" placeholder="Password (min 6 chars)" aria-label="Password" autocomplete="current-password" />
+          </div>
+          <div id="auth-msg" style="display:none; font-size:0.74rem; margin-bottom:8px; padding:7px 9px; border-radius:9px;" aria-live="polite"></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <button type="button" class="btn-primary" data-action="auth-sign-in" id="btn-auth-in" style="justify-content:center;">Sign In</button>
+            <button type="button" class="btn-secondary" data-action="auth-sign-up" id="btn-auth-up" style="justify-content:center;">Create Account</button>
+          </div>
+        </div>
+
+        <div id="auth-signed-in-view" style="display:none;">
+          <div id="auth-user-email" style="font-size:0.8rem; font-weight:700; margin-bottom:2px; word-break:break-word;"></div>
+          <div id="auth-sync-msg" style="font-size:0.73rem; color:var(--text-secondary); margin-bottom:8px;"></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <button type="button" class="btn-primary" data-action="auth-sync-now" id="btn-sync-now" style="justify-content:center;">↻ Sync Now</button>
+            <button type="button" class="btn-secondary" data-action="auth-sign-out" id="btn-auth-out" style="justify-content:center;">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="account-controls-area" style="display:none; font-size:0.72rem; color:var(--text-muted);"></div>
       </div>
     </div>
   </div>
 
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1" integrity="sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ" crossorigin="anonymous"></script>
   <script>
     (function () {
       'use strict';
@@ -2448,13 +2476,51 @@
          ====================================================================== */
       const STORAGE_KEY = 'ironstride_v4_state';
 
-      // Optional Supabase + Google Identity Services config (matches BreakoutMix pattern).
-      // Leave blank to run in 100% Local Only Mode until your FamilyFitCrew Supabase project is ready.
-      const SUPABASE_URL = '';
-      const SUPABASE_ANON_KEY = '';
+      // Supabase + Google Identity Services config (matches BreakoutMix architecture).
+      const SUPABASE_URL = 'https://uemodqcjjfldtczckjqh.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_AiT434Om5_TOY77YC7xhJw_H8tJBfOX';
       const GOOGLE_CLIENT_ID = '';
       const SUPABASE_TABLE = 'familyfitcrew_state';
+      const SYNC_META_KEY = 'ironstride_sync_meta_v1';
       const hasCloudConfig = /^https?:\/\//.test(SUPABASE_URL) && Boolean(SUPABASE_ANON_KEY);
+      const sb = (hasCloudConfig && window.supabase && typeof window.supabase.createClient === 'function')
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+      let currentUser = null;
+      let syncTimer = null;
+      let isApplyingCloud = false;
+      let cloudStateMsg = '';
+      let authBusy = false;
+      let googleRawNonce = '';
+      let googleGsiInitialized = false;
+      let googleCredentialBusy = false;
+      let googleWaitTimer = null;
+
+      function loadSyncMeta() {
+        try {
+          const raw = localStorage.getItem(SYNC_META_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              return {
+                lastCloudUpdatedAt: typeof p.lastCloudUpdatedAt === 'string' ? p.lastCloudUpdatedAt : null,
+                hasUnsyncedLocal: p.hasUnsyncedLocal === true,
+                ownerUserId: typeof p.ownerUserId === 'string' ? p.ownerUserId : null
+              };
+            }
+          }
+        } catch (e) {}
+        return { lastCloudUpdatedAt: null, hasUnsyncedLocal: false, ownerUserId: null };
+      }
+
+      let syncMeta = loadSyncMeta();
+
+      function saveSyncMeta() {
+        try {
+          localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta));
+        } catch (e) {}
+      }
 
       const SOUND_RECIPES = {
         coin:    [{ f: 987.77, d: 0.08, t: 'square', w: 0 }, { f: 1318.5, d: 0.18, t: 'square', w: 0.07 }],
@@ -4000,7 +4066,7 @@
         }, 3200);
       }
 
-      function saveState() {
+      function saveState(skipCloud) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
@@ -4009,6 +4075,282 @@
             lastStorageWarnAt = now;
             showToast('⚠️ Storage full or blocked — changes may not persist.', 'warn');
           }
+        }
+        if (!skipCloud && !isApplyingCloud) {
+          syncMeta.hasUnsyncedLocal = true;
+          saveSyncMeta();
+          scheduleCloudSave();
+        }
+      }
+
+      /* ======================================================================
+         2B. SUPABASE AUTH & CONFLICT-AWARE CLOUD SYNC
+         ====================================================================== */
+      function setAuthMsg(text, ok) {
+        const el = document.getElementById('auth-msg');
+        if (!el) return;
+        if (!text) {
+          el.style.display = 'none';
+          el.textContent = '';
+          return;
+        }
+        el.style.display = 'block';
+        el.textContent = text;
+        el.style.background = ok ? 'var(--success-soft)' : 'color-mix(in srgb, var(--danger) 14%, transparent)';
+        el.style.color = ok ? 'var(--success)' : 'var(--danger)';
+        el.style.border = ok ? '1px solid var(--success)' : '1px solid var(--danger)';
+      }
+
+      function setAuthBusy(busy) {
+        authBusy = !!busy;
+        ['btn-auth-google', 'btn-auth-in', 'btn-auth-up', 'auth-email-input', 'auth-pass-input'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.disabled = authBusy;
+        });
+      }
+
+      function cancelPendingCloudSave() {
+        if (syncTimer) {
+          clearTimeout(syncTimer);
+          syncTimer = null;
+        }
+      }
+
+      function formatCloudError(err) {
+        const code = err && err.code;
+        const msg = (err && err.message) ? String(err.message) : 'Cloud sync error';
+        if (code === 'PGRST205' || code === '42P01') {
+          return `Table "${SUPABASE_TABLE}" missing — run the SQL setup in Supabase.`;
+        }
+        if (code === '42501' || /permission denied|row-level security/i.test(msg)) {
+          return `Supabase permission/RLS error on "${SUPABASE_TABLE}".`;
+        }
+        return msg;
+      }
+
+      function updateAccountUI() {
+        const badge = document.getElementById('account-mode-badge');
+        const outView = document.getElementById('auth-signed-out-view');
+        const inView = document.getElementById('auth-signed-in-view');
+        const emailEl = document.getElementById('auth-user-email');
+        const syncEl = document.getElementById('auth-sync-msg');
+        const fallbackArea = document.getElementById('account-controls-area');
+        const headerPill = document.getElementById('header-account-pill');
+
+        if (!sb) {
+          if (badge) { badge.textContent = 'Local Only Mode'; badge.className = 'status-badge'; }
+          if (outView) outView.style.display = 'none';
+          if (inView) inView.style.display = 'none';
+          if (fallbackArea) {
+            fallbackArea.style.display = 'block';
+            fallbackArea.textContent = 'Cloud client unavailable right now. Everything saves locally on this device.';
+          }
+          if (headerPill) headerPill.textContent = 'Profile & Login ›';
+          return;
+        }
+
+        if (fallbackArea) fallbackArea.style.display = 'none';
+
+        if (currentUser) {
+          if (badge) { badge.textContent = '☁️ Signed In'; badge.className = 'status-badge safe'; }
+          if (outView) outView.style.display = 'none';
+          if (inView) inView.style.display = 'block';
+          if (emailEl) emailEl.textContent = currentUser.email || 'Signed-in account';
+          if (syncEl) syncEl.textContent = cloudStateMsg || 'Cloud sync active.';
+          if (headerPill) {
+            headerPill.textContent = cloudStateMsg && cloudStateMsg.startsWith('Syncing') ? '☁️ Syncing…' : '☁️ Synced ›';
+          }
+        } else {
+          if (badge) { badge.textContent = 'Not Signed In'; badge.className = 'status-badge accent'; }
+          if (outView) outView.style.display = 'block';
+          if (inView) inView.style.display = 'none';
+          if (headerPill) headerPill.textContent = 'Sign In ›';
+        }
+      }
+
+      async function pushCloudState(silent) {
+        if (!sb || !currentUser) return false;
+        cancelPendingCloudSave();
+        const updatedAt = new Date().toISOString();
+        try {
+          const { error } = await sb
+            .from(SUPABASE_TABLE)
+            .upsert({
+              user_id: currentUser.id,
+              state,
+              updated_at: updatedAt
+            }, { onConflict: 'user_id' });
+          if (error) throw error;
+          syncMeta.lastCloudUpdatedAt = updatedAt;
+          syncMeta.hasUnsyncedLocal = false;
+          syncMeta.ownerUserId = currentUser.id;
+          saveSyncMeta();
+          cloudStateMsg = `Synced at ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+          updateAccountUI();
+          if (!silent) showToast('☁️ Synced to cloud.');
+          return true;
+        } catch (err) {
+          cloudStateMsg = formatCloudError(err);
+          updateAccountUI();
+          if (!silent) showToast(`⚠️ ${cloudStateMsg}`, 'warn');
+          return false;
+        }
+      }
+
+      function scheduleCloudSave() {
+        if (!sb || !currentUser) return;
+        cancelPendingCloudSave();
+        cloudStateMsg = 'Syncing changes…';
+        updateAccountUI();
+        syncTimer = setTimeout(() => {
+          syncTimer = null;
+          pushCloudState(true);
+        }, 800);
+      }
+
+      function applyCloudPayload(cleanState, updatedAt) {
+        isApplyingCloud = true;
+        try {
+          state = cleanState;
+          saveState(true);
+          renderAll();
+          syncMeta.lastCloudUpdatedAt = typeof updatedAt === 'string' ? updatedAt : null;
+          syncMeta.hasUnsyncedLocal = false;
+          syncMeta.ownerUserId = currentUser ? currentUser.id : null;
+          saveSyncMeta();
+        } finally {
+          isApplyingCloud = false;
+        }
+        cloudStateMsg = `Synced at ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+        updateAccountUI();
+      }
+
+      async function pullCloudState(notify) {
+        if (!sb || !currentUser) return;
+        cancelPendingCloudSave();
+        try {
+          const { data, error } = await sb
+            .from(SUPABASE_TABLE)
+            .select('state, updated_at')
+            .eq('user_id', currentUser.id)
+            .maybeSingle();
+          if (error) throw error;
+
+          if (!data || !data.state) {
+            if (syncMeta.ownerUserId && syncMeta.ownerUserId !== currentUser.id) {
+              cloudStateMsg = 'New empty cloud account — tap Sync Now to upload local data.';
+              updateAccountUI();
+              return;
+            }
+            await pushCloudState(!notify);
+            return;
+          }
+
+          const clean = sanitizeState(data.state);
+          const cloudMs = data.updated_at ? Date.parse(data.updated_at) : 0;
+          const localMs = syncMeta.lastCloudUpdatedAt ? Date.parse(syncMeta.lastCloudUpdatedAt) : 0;
+
+          if (syncMeta.ownerUserId === currentUser.id && syncMeta.hasUnsyncedLocal && localMs >= cloudMs) {
+            await pushCloudState(!notify);
+          } else {
+            applyCloudPayload(clean, data.updated_at);
+            if (notify) showToast('☁️ Pulled latest workouts from cloud.');
+          }
+        } catch (err) {
+          cloudStateMsg = formatCloudError(err);
+          updateAccountUI();
+          if (notify) showToast(`⚠️ ${cloudStateMsg}`, 'warn');
+        }
+      }
+
+      async function makeGoogleNonce() {
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        const raw = btoa(String.fromCharCode(...bytes));
+        const encoded = new TextEncoder().encode(raw);
+        const digest = await crypto.subtle.digest('SHA-256', encoded);
+        const hashed = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return { raw, hashed };
+      }
+
+      async function handleGoogleCredential(response) {
+        if (googleCredentialBusy || authBusy || !sb) return;
+        if (!response || !response.credential) {
+          setAuthMsg('Google sign-in did not return a credential.', false);
+          return;
+        }
+        googleCredentialBusy = true;
+        setAuthBusy(true);
+        setAuthMsg('Signing in with Google…', true);
+        try {
+          const { error } = await sb.auth.signInWithIdToken({
+            provider: 'google',
+            token: response.credential,
+            nonce: googleRawNonce || undefined
+          });
+          if (error) {
+            setAuthMsg(error.message, false);
+            googleCredentialBusy = false;
+            initGoogleSignIn(0, true);
+            return;
+          }
+          googleRawNonce = '';
+          setAuthMsg('Signed in!', true);
+          showToast('☁️ Signed in with Google!');
+        } catch (err) {
+          setAuthMsg(err && err.message ? err.message : 'Google sign-in failed.', false);
+          initGoogleSignIn(0, true);
+        } finally {
+          googleCredentialBusy = false;
+          setAuthBusy(false);
+        }
+      }
+
+      async function initGoogleSignIn(attempt, forceReinit) {
+        const wrap = document.getElementById('g-signin-wrap');
+        const fallbackBtn = document.getElementById('btn-auth-google');
+        if (!wrap || !fallbackBtn || !sb || !GOOGLE_CLIENT_ID || !window.crypto || !window.crypto.subtle) return;
+        if (googleCredentialBusy) return;
+        if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+          wrap.style.display = 'none';
+          fallbackBtn.style.display = 'inline-flex';
+          if ((attempt || 0) < 15) {
+            if (googleWaitTimer) clearTimeout(googleWaitTimer);
+            googleWaitTimer = setTimeout(() => {
+              googleWaitTimer = null;
+              const pm = document.getElementById('profile-modal');
+              if (pm && pm.classList.contains('open')) initGoogleSignIn((attempt || 0) + 1, forceReinit);
+            }, 250);
+          }
+          return;
+        }
+        try {
+          const needsInit = forceReinit || !googleGsiInitialized || !googleRawNonce;
+          if (needsInit) {
+            const { raw, hashed } = await makeGoogleNonce();
+            googleRawNonce = raw;
+            window.google.accounts.id.initialize({
+              client_id: GOOGLE_CLIENT_ID,
+              callback: handleGoogleCredential,
+              nonce: hashed,
+              ux_mode: 'popup'
+            });
+            googleGsiInitialized = true;
+            wrap.innerHTML = '';
+            window.google.accounts.id.renderButton(wrap, {
+              type: 'standard',
+              theme: state.theme === 'daylight' ? 'outline' : 'filled_black',
+              size: 'large',
+              text: 'continue_with',
+              shape: 'rectangular',
+              width: 280
+            });
+          }
+          wrap.style.display = 'flex';
+          fallbackBtn.style.display = 'none';
+        } catch (e) {
+          wrap.style.display = 'none';
+          fallbackBtn.style.display = 'inline-flex';
         }
       }
 
@@ -4826,19 +5168,7 @@
           }
         }
 
-        const acctBadge = document.getElementById('account-mode-badge');
-        const acctArea = document.getElementById('account-controls-area');
-        if (acctBadge && acctArea) {
-          if (!hasCloudConfig) {
-            acctBadge.textContent = 'Local Only Mode';
-            acctBadge.className = 'status-badge';
-            acctArea.innerHTML = '<div style="font-size:0.72rem; color:var(--text-muted);">Ready for Supabase + Google OAuth keys (<code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>, <code>GOOGLE_CLIENT_ID</code>). Everything saves locally on this device right now.</div>';
-          } else {
-            acctBadge.textContent = 'Cloud Configured';
-            acctBadge.className = 'status-badge safe';
-            acctArea.innerHTML = '<div style="font-size:0.72rem; color:var(--text-secondary);">Supabase config detected. Sign-in sync active.</div>';
-          }
-        }
+        updateAccountUI();
       }
 
       function renderGoalsCard() {
@@ -5895,10 +6225,89 @@
             const modalId = btn.getAttribute('data-modal');
             if (modalId === 'sound-modal') renderSoundStudio();
             if (modalId === 'data-modal') renderDataModalSummary();
+            if (modalId === 'profile-modal') {
+              renderProfileUI();
+              setAuthMsg('', true);
+              initGoogleSignIn(0, false);
+            }
             openModal(modalId);
             playSFX('shuffle');
             break;
           }
+
+          case 'auth-google': {
+            if (!sb) break;
+            setAuthBusy(true);
+            setAuthMsg('Redirecting to Google…', true);
+            const redirectTo = window.location.href.split('#')[0].split('?')[0];
+            sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } }).then(({ error }) => {
+              if (error) {
+                setAuthMsg(error.message, false);
+                setAuthBusy(false);
+              }
+            }).catch(err => {
+              setAuthMsg(err && err.message ? err.message : 'Google sign-in failed.', false);
+              setAuthBusy(false);
+            });
+            break;
+          }
+
+          case 'auth-sign-in': {
+            if (!sb || authBusy) break;
+            const em = (document.getElementById('auth-email-input')?.value || '').trim();
+            const pw = document.getElementById('auth-pass-input')?.value || '';
+            if (!em || !pw) { setAuthMsg('Enter your email and password.', false); break; }
+            setAuthBusy(true);
+            setAuthMsg('Signing in…', true);
+            sb.auth.signInWithPassword({ email: em, password: pw }).then(({ error }) => {
+              if (error) setAuthMsg(error.message, false);
+              else { setAuthMsg('Signed in!', true); showToast('☁️ Signed in — syncing workouts.'); }
+            }).catch(err => {
+              setAuthMsg(err && err.message ? err.message : 'Sign-in failed.', false);
+            }).finally(() => setAuthBusy(false));
+            break;
+          }
+
+          case 'auth-sign-up': {
+            if (!sb || authBusy) break;
+            const em = (document.getElementById('auth-email-input')?.value || '').trim();
+            const pw = document.getElementById('auth-pass-input')?.value || '';
+            if (!em || pw.length < 6) { setAuthMsg('Enter a valid email and a password of at least 6 characters.', false); break; }
+            setAuthBusy(true);
+            setAuthMsg('Creating account…', true);
+            sb.auth.signUp({ email: em, password: pw }).then(({ data, error }) => {
+              if (error) setAuthMsg(error.message, false);
+              else if (data && data.session) {
+                setAuthMsg('Account created!', true);
+                showToast('☁️ Account created — syncing workouts.');
+              } else {
+                setAuthMsg('Account created! Check your email to confirm before signing in.', true);
+              }
+            }).catch(err => {
+              setAuthMsg(err && err.message ? err.message : 'Could not create account.', false);
+            }).finally(() => setAuthBusy(false));
+            break;
+          }
+
+          case 'auth-sync-now':
+            if (sb && currentUser) {
+              cloudStateMsg = 'Syncing…';
+              updateAccountUI();
+              pushCloudState(false);
+            }
+            break;
+
+          case 'auth-sign-out':
+            if (sb) {
+              cancelPendingCloudSave();
+              sb.auth.signOut().catch(() => {});
+              currentUser = null;
+              googleRawNonce = '';
+              cloudStateMsg = '';
+              updateAccountUI();
+              showToast('Signed out.');
+            }
+            break;
 
           case 'close-modal':
             closeModal(btn.getAttribute('data-modal'));
@@ -6665,7 +7074,29 @@
         }
       }, { passive: false });
 
-      window.addEventListener('DOMContentLoaded', renderAll);
+      window.addEventListener('DOMContentLoaded', () => {
+        renderAll();
+        if (sb) {
+          let initialHandled = false;
+          sb.auth.onAuthStateChange((_event, session) => {
+            const nextUser = session ? session.user : null;
+            const changed = (nextUser && (!currentUser || currentUser.id !== nextUser.id)) || (!nextUser && currentUser);
+            currentUser = nextUser;
+            updateAccountUI();
+            if (nextUser && (!initialHandled || changed)) {
+              initialHandled = true;
+              pullCloudState(false);
+            } else if (!nextUser) {
+              initialHandled = true;
+            }
+          });
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && currentUser && !syncMeta.hasUnsyncedLocal) {
+              pullCloudState(false);
+            }
+          });
+        }
+      });
     })();
   </script>
   <script>
