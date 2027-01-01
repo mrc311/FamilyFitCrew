@@ -1232,6 +1232,48 @@
       color: var(--accent);
     }
 
+    .loc-toggle-pill {
+      display: inline-flex;
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--bg-surface-2);
+      min-height: 36px;
+    }
+
+    .loc-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .loc-toggle-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .custom-ex-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .add-custom-ex-bar {
+      width: 100%;
+      justify-content: center;
+      min-height: 40px;
+      margin: 6px 0 4px 0;
+      border-style: dashed;
+    }
+
     .progress-wrap {
       background: var(--bg-surface-2);
       border-radius: 999px;
@@ -2329,10 +2371,15 @@
           </div>
         </div>
 
-        <!-- Compact Intensity & Deload Controls -->
+        <!-- Compact Intensity, Location, Deload & Custom Exercise Controls -->
         <div class="compact-opts-row" id="today-opts-row">
+          <div class="loc-toggle-pill" id="workout-location-toggle" role="group" aria-label="Workout location">
+            <button type="button" class="loc-toggle-btn active" data-action="set-location" data-loc="gym" id="loc-gym-btn" aria-pressed="true">🏢 Gym</button>
+            <button type="button" class="loc-toggle-btn" data-action="set-location" data-loc="home" id="loc-home-btn" aria-pressed="false">🏠 Home</button>
+          </div>
           <button type="button" class="icon-pill-btn" data-action="toggle-intensity-drawer" id="intensity-drawer-btn" aria-expanded="false">🟡 Intensity: Moderate ▾</button>
           <button type="button" class="icon-pill-btn" data-action="toggle-deload" id="deload-toggle-btn" aria-pressed="false">🔋 Deload: OFF</button>
+          <button type="button" class="icon-pill-btn" data-action="open-custom-exercise" id="open-custom-ex-btn" aria-haspopup="dialog">＋ Exercise</button>
         </div>
 
         <div class="compact-opts-drawer" id="intensity-drawer">
@@ -2391,6 +2438,7 @@
           </div>
 
           <div id="workout-circuit-container"></div>
+          <button type="button" class="btn-secondary add-custom-ex-bar" data-action="open-custom-exercise" aria-haspopup="dialog">＋ Add Custom Exercise to Workout</button>
         </div>
 
         <!-- CARDIO ONLY SECTION -->
@@ -2811,6 +2859,78 @@
         <button class="close-btn" data-action="close-modal" data-modal="workout-history-modal" aria-label="Close workout history">✕</button>
       </div>
       <div id="workout-history-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 7: ADD / EDIT CUSTOM EXERCISE
+       ======================================================================== -->
+  <div class="modal-backdrop" id="custom-exercise-modal" role="dialog" aria-modal="true" aria-labelledby="custom-ex-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="custom-ex-modal-title" style="margin:0; font-size:1rem;">＋ Add Custom Exercise</h3>
+        <button class="close-btn" data-action="close-modal" data-modal="custom-exercise-modal" aria-label="Close custom exercise modal">✕</button>
+      </div>
+
+      <div style="display:grid; gap:10px;">
+        <label class="field-stack">
+          Exercise Title *
+          <input type="text" maxlength="80" class="mini-input" id="cx-name-input" placeholder="e.g. Dumbbell Bicep Curl" />
+        </label>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <label class="field-stack">
+            Add to Section
+            <select id="cx-group-select" class="sound-select" style="max-width:none;">
+              <option value="custom">Custom Exercises</option>
+              <option value="s1">Superset 1</option>
+              <option value="s2">Superset 2</option>
+              <option value="s3">Superset 3</option>
+              <option value="core">Finisher +1</option>
+            </select>
+          </label>
+          <label class="field-stack">
+            Show In
+            <select id="cx-location-select" class="sound-select" style="max-width:none;">
+              <option value="both">Both Gym &amp; Home</option>
+              <option value="gym">Gym Only</option>
+              <option value="home">Home Only</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="display:grid; grid-template-columns:92px 1fr; gap:8px;">
+          <label class="field-stack">
+            Sets
+            <input type="number" min="1" max="10" step="1" inputmode="numeric" class="mini-input" id="cx-sets-input" value="3" />
+          </label>
+          <label class="field-stack">
+            Reps / Target
+            <input type="text" maxlength="40" class="mini-input" id="cx-reps-input" placeholder="e.g. 10–12 reps" />
+          </label>
+        </div>
+
+        <label class="field-stack">
+          Equipment / Safety Cue (optional)
+          <input type="text" maxlength="120" class="mini-input" id="cx-safety-input" placeholder="e.g. Dumbbells only • Keep elbows pinned" />
+        </label>
+
+        <label class="field-stack">
+          Description / Form Cues (optional)
+          <textarea id="cx-cues-input" class="mini-input" rows="2" maxlength="240" placeholder="How to perform it smoothly and safely…" style="resize:vertical; min-height:62px; font-size:16px;"></textarea>
+        </label>
+
+        <label class="field-stack">
+          YouTube Link (optional)
+          <input type="url" maxlength="300" class="mini-input" id="cx-url-input" placeholder="https://www.youtube.com/watch?v=..." />
+          <span style="font-size:0.68rem; font-weight:500; color:var(--text-muted);">Leave blank to auto-link a YouTube form search.</span>
+        </label>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button type="button" class="btn-secondary" data-action="close-modal" data-modal="custom-exercise-modal" style="flex:1; justify-content:center;">Cancel</button>
+        <button type="button" class="btn-primary" data-action="save-custom-exercise" id="cx-save-btn" style="flex:1.5; justify-content:center;">✓ Save Exercise</button>
+      </div>
     </div>
   </div>
 
@@ -3930,6 +4050,398 @@
         }
       ];
 
+      const ADULT_MALE_HOME_SUPERSETS = [
+        {
+          group: 'Superset 1 • Home Upper Push + Lower Quad',
+          exercises: [
+            {
+              id: 'hm-1a',
+              name: '1A. Dumbbell Floor Press',
+              setsReps: '3 sets × 10–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Floor stops elbows safely • 45° arrow tuck • Zero bench needed',
+              cues: 'Lie flat on the floor or mat with knees bent. Lower smoothly until triceps lightly touch the floor, pause, and press up.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+floor+press+form+tucked+elbows',
+              timeLabel: 'Form Search',
+              tightSwap: {
+                logId: 'hm-1a-pushup',
+                logTag: 'Counter Push-Up',
+                name: '1A. Counter / Wall Push-Up (Light Swap)',
+                setsReps: '3 sets × 10–15 reps',
+                safety: '🛡️ Elevated angle reduces shoulder pressure • Straight body',
+                cues: 'Use a sturdy kitchen counter or wall for an easy, joint-friendly pressing set.',
+                url: 'https://www.youtube.com/results?search_query=incline+counter+push+up+form',
+                timeLabel: 'Form Search'
+              }
+            },
+            {
+              id: 'hm-1b',
+              name: '1B. Goblet Squat (or Chair Tap Squat)',
+              setsReps: '3 sets × 8–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Hold one dumbbell tight to chest • Upright torso',
+              cues: 'Sit smoothly between your heels (or lightly tap a sturdy chair) and drive back up tall.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+goblet+squat+home+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Home Back Row + Posterior Chain',
+          exercises: [
+            {
+              id: 'hm-2a',
+              name: '2A. Single-Arm Dumbbell Row (Chair/Couch)',
+              setsReps: '3 sets × 10–15 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Brace hand on chair or couch • Pull elbow toward hip',
+              cues: 'Keep back flat and squeeze shoulder blade at the top—replaces gym cable/inverted rows.',
+              url: 'https://www.youtube.com/results?search_query=single+arm+dumbbell+row+chair+home',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'hm-2b',
+              name: '2B. Dumbbell Romanian Deadlift (RDL)',
+              setsReps: '3 sets × 8–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Hip hinge • Soft knees • Keep weights close to legs',
+              cues: 'Push hips back until deep hamstring stretch with a flat spine, then squeeze glutes to stand.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+romanian+deadlift+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Home Mid-Back + Below-Shoulder Delts',
+          exercises: [
+            {
+              id: 'hm-3a',
+              name: '3A. Bent-Over Dumbbell Row (or Towel Row)',
+              setsReps: '3 sets × 10–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Hinge forward flat-backed • Pull to lower ribs',
+              cues: 'Hold two dumbbells (or a loaded backpack/water jugs) and pause 1 second to squeeze mid-back.',
+              url: 'https://www.youtube.com/results?search_query=bent+over+dumbbell+row+proper+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'hm-3b',
+              name: '3B. Seated Below-Shoulder Lateral Raise (Chair)',
+              setsReps: '2 sets × 12–15 reps (light DBs)',
+              defaultSets: 2,
+              safety: '🛡️ Sit upright on chair • STOP strictly below shoulder line',
+              cues: 'Keep slight elbow bend and control every rep smoothly—zero shrugging.',
+              url: 'https://www.youtube.com/results?search_query=seated+dumbbell+lateral+raise+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Core Stability',
+          exercises: [
+            {
+              id: 'hm-core',
+              name: '+1. Below-Shoulder Dead Bug',
+              setsReps: '3 sets × 10 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Lower back flat on mat/rug • Arms stop at shoulder level',
+              cues: 'Exhale slowly while extending opposite arm and leg with zero low-back arch.',
+              url: 'https://www.youtube.com/watch?v=n_YW24F5HGc&t=632s',
+              timeLabel: '10:32'
+            }
+          ]
+        }
+      ];
+
+      const ADULT_FEMALE_HOME_SUPERSETS = [
+        {
+          group: 'Superset 1 • Home Glutes & Upper Push',
+          exercises: [
+            {
+              id: 'hf-1a',
+              name: '1A. Couch Glute Bridge / Hip Thrust',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Upper back on couch or flat on floor • 2s squeeze at top',
+              cues: 'Add a light dumbbell or pillow across hips for gentle resistance and firm glute tone.',
+              url: 'https://www.youtube.com/results?search_query=couch+hip+thrust+dumbbell+home',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'hf-1b',
+              name: '1B. Incline Push-Up (Counter or Sturdy Chair)',
+              setsReps: '3 sets × 10–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Straight plank line • Elbows angled 45°',
+              cues: 'Higher surfaces make reps easier; lower smoothly as you get stronger.',
+              url: 'https://www.youtube.com/results?search_query=incline+push+up+counter+home',
+              timeLabel: 'Form Search',
+              tightSwap: {
+                logId: 'hf-1b-wall',
+                logTag: 'Wall Push-Up',
+                name: '1B. Wall Push-Up (Light Swap)',
+                setsReps: '3 sets × 12–15 reps',
+                safety: '🛡️ Gentle on wrists & shoulders • Keep core braced',
+                cues: 'Press calmly off a wall with controlled tempo.',
+                url: 'https://www.youtube.com/results?search_query=wall+push+up+proper+form',
+                timeLabel: 'Form Search'
+              }
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Home Posture Row & Lower Sculpt',
+          exercises: [
+            {
+              id: 'hf-2a',
+              name: '2A. Single-Arm Row (DB or Water Jug)',
+              setsReps: '3 sets × 12 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Brace hand on chair/couch • Flat spine',
+              cues: 'Squeeze your shoulder blade back for tall posture and sleek back definition.',
+              url: 'https://www.youtube.com/results?search_query=single+arm+dumbbell+row+home',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'hf-2b',
+              name: '2B. Reverse Lunge (BW or Light DBs)',
+              setsReps: '3 sets × 10–12 reps / leg',
+              defaultSets: 3,
+              safety: '🛡️ Step back gently • Hold chair edge if needed for balance',
+              cues: 'Drive smoothly through the front heel to sculpt legs and glutes.',
+              url: 'https://www.youtube.com/results?search_query=reverse+lunge+home+workout',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Home Hamstrings & Arms',
+          exercises: [
+            {
+              id: 'hf-3a',
+              name: '3A. Light Dumbbell RDL',
+              setsReps: '3 sets × 12–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Hinge hips back • Flat back • Soft knees',
+              cues: 'Feel the hamstring stretch, then stand tall squeezing glutes.',
+              url: 'https://www.youtube.com/results?search_query=light+dumbbell+rdl+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'hf-3b',
+              name: '3B. Seated Lateral Raise + Hammer Curl',
+              setsReps: '2 sets × 15 reps (light DBs/bottles)',
+              defaultSets: 2,
+              safety: '🛡️ Sit on chair • Stop raise below shoulder height',
+              cues: 'Clean, controlled tone for arms & shoulders with zero swinging.',
+              url: 'https://www.youtube.com/results?search_query=seated+lateral+raise+hammer+curl',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Core & Waist Tone',
+          exercises: [
+            {
+              id: 'hf-core',
+              name: '+1. Dead Bug & Forearm Plank Hold',
+              setsReps: '3 sets × 30–45s or 10 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Low back pressed flat on mat/rug',
+              cues: 'Steady breathing keeps deep core muscles engaged.',
+              url: 'https://www.youtube.com/results?search_query=dead+bug+forearm+plank+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        }
+      ];
+
+      const TEEN_MALE_HOME_SUPERSETS = [
+        {
+          group: 'Superset 1 • Home Push & Squat',
+          exercises: [
+            {
+              id: 'htm-1a',
+              name: '1A. Push-Up (Floor or Sturdy Chair)',
+              setsReps: '3 sets × 10–15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Straight plank body • Controlled lower',
+              cues: 'Add a backpack with books only after owning 3 clean sets of 15 reps.',
+              url: 'https://www.youtube.com/results?search_query=proper+push+up+form+home',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'htm-1b',
+              name: '1B. Goblet Squat (DB or Loaded Backpack)',
+              setsReps: '3 sets × 10–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Upright chest • Heels flat on floor',
+              cues: 'Hold a dumbbell or backpack close to chest and stand up strong.',
+              url: 'https://www.youtube.com/results?search_query=backpack+goblet+squat+home',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Home Back & Sport Legs',
+          exercises: [
+            {
+              id: 'htm-2a',
+              name: '2A. Single-Arm Row (DB or Backpack on Chair)',
+              setsReps: '3 sets × 10–12 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Flat back braced on chair • Pull to hip',
+              cues: 'Builds solid back strength and posture using household gear.',
+              url: 'https://www.youtube.com/results?search_query=backpack+single+arm+row+home',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'htm-2b',
+              name: '2B. Stair Step-Up or Reverse Lunge',
+              setsReps: '3 sets × 10 reps / leg',
+              defaultSets: 3,
+              safety: '🛡️ Use bottom step or flat floor • Knee tracks straight',
+              cues: 'Drives athletic single-leg power and balance.',
+              url: 'https://www.youtube.com/results?search_query=step+up+exercise+stairs+home',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Home Posterior & Arms',
+          exercises: [
+            {
+              id: 'htm-3a',
+              name: '3A. Dumbbell / Backpack RDL (or Glute Bridge)',
+              setsReps: '3 sets × 10–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Flat back • Controlled hinge',
+              cues: 'Keep weights close to thighs and stand tall with glute squeeze.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+rdl+proper+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'htm-3b',
+              name: '3B. Hammer Curl + Below-Shoulder Raise',
+              setsReps: '2 sets × 12–15 reps',
+              defaultSets: 2,
+              safety: '🛡️ Light DBs or water jugs • Zero swinging',
+              cues: 'Clean reps build steady arm & shoulder strength.',
+              url: 'https://www.youtube.com/results?search_query=dumbbell+hammer+curl+lateral+raise',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Core Stability',
+          exercises: [
+            {
+              id: 'htm-core',
+              name: '+1. Dead Bug & Side Plank',
+              setsReps: '3 sets × 10 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Low back flat • Steady exhale',
+              cues: 'Builds rock-solid athletic core strength right on your living-room floor.',
+              url: 'https://www.youtube.com/results?search_query=dead+bug+side+plank+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        }
+      ];
+
+      const TEEN_FEMALE_HOME_SUPERSETS = [
+        {
+          group: 'Superset 1 • Home Glutes & Push',
+          exercises: [
+            {
+              id: 'htf-1a',
+              name: '1A. Glute Bridge (Floor or Couch)',
+              setsReps: '3 sets × 15 reps',
+              defaultSets: 3,
+              safety: '🛡️ Pause 2s at top • Zero low-back arch',
+              cues: 'Builds strong glutes & core on a mat or rug.',
+              url: 'https://www.youtube.com/results?search_query=glute+bridge+proper+form',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'htf-1b',
+              name: '1B. Incline Push-Up (Counter or Chair)',
+              setsReps: '3 sets × 8–12 reps',
+              defaultSets: 3,
+              safety: '🛡️ Shoulders down • Smooth lower',
+              cues: 'Build confident upper-body strength at home.',
+              url: 'https://www.youtube.com/results?search_query=incline+push+up+counter+home',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 2 • Home Posture & Balance',
+          exercises: [
+            {
+              id: 'htf-2a',
+              name: '2A. Single-Arm Row (Light DB or Water Jug)',
+              setsReps: '3 sets × 12 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Brace hand on chair • Pull to hip',
+              cues: 'Great for tall posture and balanced back tone.',
+              url: 'https://www.youtube.com/results?search_query=single+arm+row+home+water+jug',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'htf-2b',
+              name: '2B. Reverse Lunge (BW or Light DBs)',
+              setsReps: '3 sets × 10–12 reps / leg',
+              defaultSets: 3,
+              safety: '🛡️ Knee tracks straight • Steady balance',
+              cues: 'Shapes legs and builds athletic stability.',
+              url: 'https://www.youtube.com/results?search_query=reverse+lunge+home+workout',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Superset 3 • Home Hamstrings & Mobility',
+          exercises: [
+            {
+              id: 'htf-3a',
+              name: '3A. Single-Leg RDL (BW or Light DB)',
+              setsReps: '3 sets × 10 reps / side',
+              defaultSets: 3,
+              safety: '🛡️ Lightly touch wall/chair if needed for balance',
+              cues: 'Slow, graceful hinge builds hamstring tone & balance.',
+              url: 'https://www.youtube.com/results?search_query=single+leg+rdl+bodyweight+home',
+              timeLabel: 'Form Search'
+            },
+            {
+              id: 'htf-3b',
+              name: '3B. Bird Dog & Light Shoulder Raise',
+              setsReps: '2 sets × 12 reps',
+              defaultSets: 2,
+              safety: '🛡️ Slow reach • Flat back',
+              cues: 'Keeps core engaged and shoulders toned without heavy weight.',
+              url: 'https://www.youtube.com/results?search_query=bird+dog+exercise+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        },
+        {
+          group: 'Finisher +1 • Core Control',
+          exercises: [
+            {
+              id: 'htf-core',
+              name: '+1. Forearm Plank Hold',
+              setsReps: '3 sets × 25–40s',
+              defaultSets: 3,
+              safety: '🛡️ Straight line from head to heels',
+              cues: 'Breathe calmly and hold strong posture.',
+              url: 'https://www.youtube.com/results?search_query=forearm+plank+proper+form',
+              timeLabel: 'Form Search'
+            }
+          ]
+        }
+      ];
+
       const PROFILE_CONFIGS = {
         adult_male: {
           id: 'adult_male',
@@ -4101,6 +4613,8 @@
         shoulderMode: 'good', // 'good' | 'tight' | 'protect'
         intensityLevel: 'moderate', // 'light' | 'moderate' | 'high'
         todayMode: 'strength', // 'strength' | 'cardio'
+        workoutLocation: 'gym', // 'gym' | 'home'
+        customExercises: [],
         cardioDraft: { activity: 'Walk', distance: '', unit: 'mi', durationMin: '', notes: '' },
         deloadMode: false,
         tracySwap: false,
@@ -4135,6 +4649,9 @@
       const VALID_INTENSITY = new Set(['light', 'moderate', 'high']);
       const INTENSITY_LABELS = { light: 'Light', moderate: 'Moderate', high: 'High' };
       const VALID_TODAY_MODE = new Set(['strength', 'cardio']);
+      const VALID_LOCATION = new Set(['gym', 'home']);
+      const VALID_CUSTOM_GROUPS = new Set(['s1', 's2', 's3', 'core', 'custom']);
+      const VALID_CUSTOM_LOC = new Set(['gym', 'home', 'both']);
       const CARDIO_ACTIVITIES = ['Walk', 'Brisk Walk', 'Pickleball', 'Run / Jog', 'Bike', 'Other Cardio'];
       const DAY_ID_BY_DOW = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
       const WEEKDAY_SHORT_INITIAL = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -4301,15 +4818,96 @@
         return { tier: 'adult', label: `Prime Adult (Age ${age})`, note: 'Full standard program calibrated for your selected profile goal.' };
       }
 
-      function getActiveWorkoutSupersets(profileType, rawAge) {
+      function isSafeHttpUrl(url) {
+        if (typeof url !== 'string' || !url.trim()) return false;
+        try {
+          const u = new URL(url.trim());
+          return u.protocol === 'https:' || u.protocol === 'http:';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function sanitizeCustomExercises(arr) {
+        if (!Array.isArray(arr)) return [];
+        const out = [];
+        const seen = new Set();
+        arr.forEach(item => {
+          if (!isPlainObject(item)) return;
+          const rawId = typeof item.id === 'string' ? item.id.trim().replace(/_/g, '-') : '';
+          const name = typeof item.name === 'string' ? item.name.trim().slice(0, 80) : '';
+          if (!rawId || !isSafeKey(rawId) || seen.has(rawId) || !name) return;
+          seen.add(rawId);
+          const group = VALID_CUSTOM_GROUPS.has(item.group) ? item.group : 'custom';
+          const location = VALID_CUSTOM_LOC.has(item.location) ? item.location : 'both';
+          const setsNum = Math.floor(Number(item.sets));
+          const defaultSets = Number.isFinite(setsNum) ? Math.min(10, Math.max(1, setsNum)) : 3;
+          const reps = typeof item.reps === 'string' ? item.reps.trim().slice(0, 40) : '';
+          const safety = typeof item.safety === 'string' ? item.safety.trim().slice(0, 120) : '';
+          const cues = typeof item.cues === 'string' ? item.cues.trim().slice(0, 240) : '';
+          const rawUrl = typeof item.url === 'string' ? item.url.trim() : '';
+          const hasCustomUrl = isSafeHttpUrl(rawUrl);
+          const safeUrl = hasCustomUrl
+            ? rawUrl
+            : `https://www.youtube.com/results?search_query=${encodeURIComponent(name + ' proper form')}`;
+          out.push({
+            id: rawId,
+            name,
+            group,
+            location,
+            defaultSets,
+            reps: reps || '10–12 reps',
+            setsReps: `${defaultSets} sets × ${reps || '10–12 reps'}`,
+            safety: safety || '🛡️ Controlled form • Stop if anything pinches',
+            cues: cues || 'Perform each rep smoothly with good posture and steady breathing.',
+            url: safeUrl,
+            rawUrl: hasCustomUrl ? rawUrl : '',
+            timeLabel: hasCustomUrl ? 'Video' : 'Form Search',
+            isCustom: true
+          });
+        });
+        return out;
+      }
+
+      function getActiveWorkoutSupersets(profileType, rawAge, locationOverride) {
         const pt = VALID_PROFILES.has(profileType != null ? profileType : state.profileType)
           ? (profileType != null ? profileType : state.profileType)
           : 'adult_male';
         const age = getNumericAge(rawAge !== undefined ? rawAge : state.userAge);
-        if (pt === 'adult_female') return ADULT_FEMALE_SUPERSETS;
-        if (pt === 'teen_male') return (age !== null && age <= 13) ? TEEN_MALE_YOUTH_SUPERSETS : TEEN_MALE_SUPERSETS;
-        if (pt === 'teen_female') return (age !== null && age <= 13) ? TEEN_FEMALE_YOUTH_SUPERSETS : TEEN_FEMALE_SUPERSETS;
-        return WORKOUT_SUPERSETS;
+        const loc = VALID_LOCATION.has(locationOverride) ? locationOverride : (VALID_LOCATION.has(state.workoutLocation) ? state.workoutLocation : 'gym');
+
+        let baseSets;
+        if (loc === 'home') {
+          if (pt === 'adult_female') baseSets = ADULT_FEMALE_HOME_SUPERSETS;
+          else if (pt === 'teen_male') baseSets = (age !== null && age <= 13) ? TEEN_MALE_YOUTH_SUPERSETS : TEEN_MALE_HOME_SUPERSETS;
+          else if (pt === 'teen_female') baseSets = (age !== null && age <= 13) ? TEEN_FEMALE_YOUTH_SUPERSETS : TEEN_FEMALE_HOME_SUPERSETS;
+          else baseSets = ADULT_MALE_HOME_SUPERSETS;
+        } else {
+          if (pt === 'adult_female') baseSets = ADULT_FEMALE_SUPERSETS;
+          else if (pt === 'teen_male') baseSets = (age !== null && age <= 13) ? TEEN_MALE_YOUTH_SUPERSETS : TEEN_MALE_SUPERSETS;
+          else if (pt === 'teen_female') baseSets = (age !== null && age <= 13) ? TEEN_FEMALE_YOUTH_SUPERSETS : TEEN_FEMALE_SUPERSETS;
+          else baseSets = WORKOUT_SUPERSETS;
+        }
+
+        // Shallow-clone groups so appending custom exercises never mutates built-in constants
+        const cloned = baseSets.map(g => ({ group: g.group, exercises: g.exercises.slice() }));
+        const customMatches = (state.customExercises || []).filter(cx => cx.location === 'both' || cx.location === loc);
+        if (!customMatches.length) return cloned;
+
+        const groupIdxMap = { s1: 0, s2: 1, s3: 2, core: 3 };
+        const extraCustom = [];
+        customMatches.forEach(cx => {
+          const gi = groupIdxMap[cx.group];
+          if (gi !== undefined && cloned[gi]) {
+            cloned[gi].exercises.push(cx);
+          } else {
+            extraCustom.push(cx);
+          }
+        });
+        if (extraCustom.length) {
+          cloned.push({ group: 'Custom Exercises', exercises: extraCustom });
+        }
+        return cloned;
       }
 
       function getAgeSuggestion(profileType, rawAge) {
@@ -4405,6 +5003,7 @@
           const rawId = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `wh_${date}_${focus}`;
           if (!isSafeKey(rawId)) return;
           const shoulderMode = VALID_SHOULDER.has(item.shoulderMode) ? item.shoulderMode : 'good';
+          const location = VALID_LOCATION.has(item.location) ? item.location : 'gym';
           const deloadMode = item.deloadMode === true;
           const rawEx = Array.isArray(item.exercises) ? item.exercises : [];
           const exercises = [];
@@ -4436,6 +5035,7 @@
             profileType,
             shoulderMode,
             intensityLevel,
+            location,
             deloadMode,
             setsCompleted,
             setsTotal,
@@ -4477,6 +5077,8 @@
           ? parsed.intensityLevel
           : (base.shoulderMode === 'tight' || base.shoulderMode === 'protect' ? 'light' : 'moderate');
         base.todayMode = VALID_TODAY_MODE.has(parsed.todayMode) ? parsed.todayMode : 'strength';
+        base.workoutLocation = VALID_LOCATION.has(parsed.workoutLocation) ? parsed.workoutLocation : 'gym';
+        base.customExercises = sanitizeCustomExercises(parsed.customExercises);
         if (isPlainObject(parsed.cardioDraft)) {
           base.cardioDraft = {
             activity: CARDIO_ACTIVITIES.includes(parsed.cardioDraft.activity) ? parsed.cardioDraft.activity : 'Walk',
@@ -5877,13 +6479,17 @@
         });
 
         const date = isValidISODate(dateStr) ? dateStr : getTodayLocalISO();
+        const loc = VALID_LOCATION.has(state.workoutLocation) ? state.workoutLocation : 'gym';
         const profilePart = state.profileType === 'adult_male' ? '' : `_${state.profileType}`;
+        const locPart = loc === 'home' ? '_home' : '';
         return {
-          id: `wh_${date}_${f}${profilePart}`,
+          id: `wh_${date}_${f}${profilePart}${locPart}`,
           date,
           focus: f,
+          location: loc,
           profileType: state.profileType,
           shoulderMode: sMode,
+          intensityLevel: state.intensityLevel || 'moderate',
           deloadMode: isDeload,
           setsCompleted,
           setsTotal,
@@ -6206,6 +6812,7 @@
             }
             const full = s.setsCompleted >= s.setsTotal && s.setsTotal > 0;
             const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Strength';
+            const locBadge = s.location === 'home' ? '<span class="wh-badge safe">🏠 Home</span>' : '';
             const deloadBadge = s.deloadMode ? '<span class="wh-badge warn">Deload</span>' : '';
             const swapBadge = (s.exercises || []).some(e => e.swapped) ? '<span class="wh-badge warn">Swap</span>' : '';
             const profBadge = (s.profileType && s.profileType !== state.profileType)
@@ -6217,7 +6824,7 @@
                   <div class="wh-card-top">
                     <span>${escHtml(formatWaistDate(s.date))}</span>
                     <span class="wh-badge accent">${escHtml(focusShort)}</span>
-                    ${profBadge}${deloadBadge}${swapBadge}
+                    ${locBadge}${profBadge}${deloadBadge}${swapBadge}
                   </div>
                   <div class="wh-card-sub">${escHtml(buildHistoryCardSubtitle(s))}</div>
                 </div>
@@ -6249,7 +6856,9 @@
           date: snap.date,
           focus: snap.focus,
           profileType: snap.profileType,
+          location: snap.location,
           shoulderMode: snap.shoulderMode,
+          intensityLevel: snap.intensityLevel,
           deloadMode: snap.deloadMode,
           setsCompleted: snap.setsCompleted,
           setsTotal: snap.setsTotal,
@@ -6344,6 +6953,7 @@
           }
           const full = s.setsCompleted >= s.setsTotal && s.setsTotal > 0;
           const focusShort = FOCUS_SHORT_LABELS[s.focus] || 'Strength';
+          const locBadge = s.location === 'home' ? '<span class="wh-badge safe">🏠 Home</span>' : '';
           const profBadge = (s.profileType && s.profileType !== state.profileType)
             ? `<span class="wh-badge">${escHtml(getProfileConfig(s.profileType).label)}</span>`
             : '';
@@ -6353,7 +6963,7 @@
                 <div class="wh-card-top">
                   <span>${escHtml(formatWaistDate(s.date))}</span>
                   <span class="wh-badge accent">${escHtml(focusShort)}</span>
-                  ${profBadge}
+                  ${locBadge}${profBadge}
                 </div>
                 <div class="wh-card-sub">${escHtml(buildHistoryCardSubtitle(s))}</div>
               </div>
@@ -6517,6 +7127,10 @@
         if (carSec) carSec.style.display = isCardio ? 'block' : 'none';
         if (strHdr) strHdr.style.display = isCardio ? 'none' : 'block';
         if (histBar) histBar.style.display = isCardio ? 'none' : 'flex';
+        const locToggle = document.getElementById('workout-location-toggle');
+        const addCxBtn = document.getElementById('open-custom-ex-btn');
+        if (locToggle) locToggle.style.display = isCardio ? 'none' : 'inline-flex';
+        if (addCxBtn) addCxBtn.style.display = isCardio ? 'none' : 'inline-flex';
         if (isCardio) renderCardioSection();
 
         if (deloadBtn) {
@@ -6547,8 +7161,14 @@
         const container = document.getElementById('workout-circuit-container');
         if (!container) return;
 
+        const gymLocBtn = document.getElementById('loc-gym-btn');
+        const homeLocBtn = document.getElementById('loc-home-btn');
+        const isHome = state.workoutLocation === 'home';
+        if (gymLocBtn) { gymLocBtn.classList.toggle('active', !isHome); gymLocBtn.setAttribute('aria-pressed', String(!isHome)); }
+        if (homeLocBtn) { homeLocBtn.classList.toggle('active', isHome); homeLocBtn.setAttribute('aria-pressed', String(isHome)); }
+
         const useSwap = state.shoulderMode === 'tight' || state.shoulderMode === 'protect';
-        const focusShort = FOCUS_SHORT_LABELS[state.workoutFocus] || 'Mon';
+        const focusShort = FOCUS_SHORT_LABELS[state.workoutFocus] || 'Form';
         const activeSupersets = getActiveWorkoutSupersets();
         container.innerHTML = activeSupersets.map(group => {
           const cardsHtml = group.exercises.map(raw => {
@@ -6557,23 +7177,32 @@
             const numSets = state.deloadMode ? Math.max(1, Math.round(raw.defaultSets * 0.7)) : raw.defaultSets;
             let setBtns = '';
             for (let s = 1; s <= numSets; s++) {
-              // Keep set completion tied to raw.id so mid-workout shoulder swaps keep checkmarks
+              // Keep set completion tied to raw.id so mid-workout intensity swaps keep checkmarks
               const key = `${state.workoutFocus}_${raw.id}_s${s}`;
               const done = !!state.completedSets[key];
               setBtns += `<button class="set-btn ${done ? 'done' : ''}" data-action="toggle-set" data-set-key="${escHtml(key)}" aria-pressed="${done}" aria-label="${escHtml(ex.name)} Set ${s}">${done ? '✓ ' : ''}Set ${s}</button>`;
             }
-            // Scope exercise logs by both workout focus (A/B/C) and swapped variant id
+            // Scope exercise logs by both workout focus and swapped variant id
             const logKey = getExerciseLogKey(state.workoutFocus, ex);
             const log = state.exerciseLogs[logKey] || { wt: '', reps: '' };
             const lastLog = getLastExerciseLogFromHistory(ex.logId || ex.id);
             const scopeLabel = isSwapped ? `${focusShort} • ${ex.logTag || 'Swap'}` : `${focusShort} Log`;
             const lastHtml = lastLog ? `<span class="last-log-hint">Last (${escHtml(formatWaistShortDate(lastLog.date))}): ${escHtml(lastLog.text)}</span>` : '';
+            const isDelCxArmed = raw.isCustom && armedCustomExDeleteId === raw.id;
+            const customActionsHtml = raw.isCustom
+              ? `<div class="custom-ex-actions">
+                  <span class="wh-badge accent">Custom</span>
+                  <button type="button" class="waist-del-btn" data-action="edit-custom-exercise" data-cx-id="${escHtml(raw.id)}" aria-label="Edit ${escHtml(ex.name)}">✎ Edit</button>
+                  <button type="button" class="waist-del-btn ${isDelCxArmed ? 'armed' : ''}" data-action="delete-custom-exercise" data-cx-id="${escHtml(raw.id)}" aria-label="Delete ${escHtml(ex.name)}">${isDelCxArmed ? 'Del?' : '✕'}</button>
+                </div>`
+              : '';
             return `
               <div class="exercise-card">
                 <div class="ex-top">
                   <div>
                     <h3 class="ex-name">${escHtml(ex.name)}</h3>
                     <p class="ex-meta">${escHtml(ex.setsReps)}${state.deloadMode ? ` (Deload: ${numSets} sets)` : ''}</p>
+                    ${customActionsHtml}
                   </div>
                   <a href="${escHtml(ex.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="white-space:nowrap; font-size:0.75rem;">
                     ▶ Watch Form (${escHtml(ex.timeLabel)}) ↗
@@ -6929,7 +7558,57 @@
       let activeWorkoutDetail = null;
       let armedWorkoutDeleteId = null;
       let workoutDeleteDisarmTimer = null;
+      let editingCustomExId = null;
+      let armedCustomExDeleteId = null;
+      let customExDeleteDisarmTimer = null;
       let copyResetTimer = null;
+
+      function clearCustomExDeleteArm() {
+        armedCustomExDeleteId = null;
+        if (customExDeleteDisarmTimer) {
+          clearTimeout(customExDeleteDisarmTimer);
+          customExDeleteDisarmTimer = null;
+        }
+      }
+
+      function populateCustomExModal(cx) {
+        const titleEl = document.getElementById('custom-ex-modal-title');
+        const nameEl = document.getElementById('cx-name-input');
+        const grpEl = document.getElementById('cx-group-select');
+        const locEl = document.getElementById('cx-location-select');
+        const setsEl = document.getElementById('cx-sets-input');
+        const repsEl = document.getElementById('cx-reps-input');
+        const safeEl = document.getElementById('cx-safety-input');
+        const cuesEl = document.getElementById('cx-cues-input');
+        const urlEl = document.getElementById('cx-url-input');
+        const saveBtn = document.getElementById('cx-save-btn');
+
+        if (cx) {
+          editingCustomExId = cx.id;
+          if (titleEl) titleEl.textContent = '✎ Edit Custom Exercise';
+          if (saveBtn) saveBtn.textContent = '✓ Save Changes';
+          if (nameEl) nameEl.value = cx.name || '';
+          if (grpEl) grpEl.value = cx.group || 'custom';
+          if (locEl) locEl.value = cx.location || 'both';
+          if (setsEl) setsEl.value = String(cx.defaultSets || 3);
+          if (repsEl) repsEl.value = cx.reps || '';
+          if (safeEl) safeEl.value = cx.safety || '';
+          if (cuesEl) cuesEl.value = cx.cues || '';
+          if (urlEl) urlEl.value = cx.rawUrl || '';
+        } else {
+          editingCustomExId = null;
+          if (titleEl) titleEl.textContent = '＋ Add Custom Exercise';
+          if (saveBtn) saveBtn.textContent = '✓ Save Exercise';
+          if (nameEl) nameEl.value = '';
+          if (grpEl) grpEl.value = 'custom';
+          if (locEl) locEl.value = state.workoutLocation === 'home' ? 'home' : 'both';
+          if (setsEl) setsEl.value = '3';
+          if (repsEl) repsEl.value = '10–12 reps';
+          if (safeEl) safeEl.value = '';
+          if (cuesEl) cuesEl.value = '';
+          if (urlEl) urlEl.value = '';
+        }
+      }
       let lastFocusedEl = null;
       let modalBackdropMouseDownTarget = null;
 
@@ -6969,6 +7648,9 @@
           activeWorkoutDetail = null;
           clearWorkoutDeleteArm();
         }
+        if (modalId === 'custom-exercise-modal') {
+          editingCustomExId = null;
+        }
         if (modalId === 'data-modal') {
           setResetButtonIdle();
           setResetWeekButtonIdle();
@@ -6983,6 +7665,8 @@
         document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
         activeWorkoutDetail = null;
         clearWorkoutDeleteArm();
+        clearCustomExDeleteArm();
+        editingCustomExId = null;
         setResetButtonIdle();
         setResetWeekButtonIdle();
         if (lastFocusedEl) {
@@ -7380,6 +8064,95 @@
           case 'toggle-timer':
             toggleTimer();
             break;
+
+          case 'set-location': {
+            const loc = btn.getAttribute('data-loc');
+            if (VALID_LOCATION.has(loc)) {
+              state.workoutLocation = loc;
+              saveState();
+              playSFX('shuffle');
+              renderCircuitTab();
+              renderGoalsCard();
+              showToast(loc === 'home' ? '🏠 Switched to Home Gym (dumbbells & household)' : '🏢 Switched to Gym Workout');
+            }
+            break;
+          }
+
+          case 'open-custom-exercise':
+            populateCustomExModal(null);
+            openModal('custom-exercise-modal');
+            playSFX('shuffle');
+            break;
+
+          case 'edit-custom-exercise': {
+            const cid = btn.getAttribute('data-cx-id');
+            const found = (state.customExercises || []).find(c => c.id === cid);
+            if (found) {
+              populateCustomExModal(found);
+              openModal('custom-exercise-modal');
+              playSFX('shuffle');
+            }
+            break;
+          }
+
+          case 'save-custom-exercise': {
+            const name = (document.getElementById('cx-name-input')?.value || '').trim();
+            if (!name) {
+              showToast('⚠️ Enter an exercise title.', 'warn');
+              document.getElementById('cx-name-input')?.focus();
+              break;
+            }
+            const rawUrl = (document.getElementById('cx-url-input')?.value || '').trim();
+            if (rawUrl && !isSafeHttpUrl(rawUrl)) {
+              showToast('⚠️ YouTube link must start with https:// or http://', 'warn');
+              document.getElementById('cx-url-input')?.focus();
+              break;
+            }
+            const group = document.getElementById('cx-group-select')?.value || 'custom';
+            const location = document.getElementById('cx-location-select')?.value || 'both';
+            const sets = Number(document.getElementById('cx-sets-input')?.value || 3);
+            const reps = (document.getElementById('cx-reps-input')?.value || '').trim() || '10–12 reps';
+            const safety = (document.getElementById('cx-safety-input')?.value || '').trim();
+            const cues = (document.getElementById('cx-cues-input')?.value || '').trim();
+            const id = editingCustomExId || `cx-${Date.now()}`;
+            const [clean] = sanitizeCustomExercises([{ id, name, group, location, sets, reps, safety, cues, url: rawUrl }]);
+            if (!clean) break;
+            if (!Array.isArray(state.customExercises)) state.customExercises = [];
+            const idx = state.customExercises.findIndex(c => c.id === id);
+            if (idx >= 0) state.customExercises[idx] = clean;
+            else state.customExercises.push(clean);
+            editingCustomExId = null;
+            saveState();
+            closeModal('custom-exercise-modal');
+            renderCircuitTab();
+            renderGoalsCard();
+            playSFX('check');
+            showToast(idx >= 0 ? `✓ Updated "${clean.name}".` : `✓ Added "${clean.name}" to your workout!`);
+            break;
+          }
+
+          case 'delete-custom-exercise': {
+            const cid = btn.getAttribute('data-cx-id');
+            if (!cid) break;
+            if (armedCustomExDeleteId !== cid) {
+              armedCustomExDeleteId = cid;
+              if (customExDeleteDisarmTimer) clearTimeout(customExDeleteDisarmTimer);
+              customExDeleteDisarmTimer = setTimeout(() => {
+                clearCustomExDeleteArm();
+                renderCircuitTab();
+              }, 3500);
+              renderCircuitTab();
+            } else {
+              state.customExercises = (state.customExercises || []).filter(c => c.id !== cid);
+              clearCustomExDeleteArm();
+              saveState();
+              renderCircuitTab();
+              renderGoalsCard();
+              playSFX('shuffle');
+              showToast('🗑️ Custom exercise removed.');
+            }
+            break;
+          }
 
           case 'set-today-mode': {
             const m = btn.getAttribute('data-mode');
