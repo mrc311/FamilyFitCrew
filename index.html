@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="FamilyFitCrew" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="description" content="Adaptive fitness tracker for adults and teens—tailored workouts, goals, personal records, rest timer, and hand-portion meal planner." />
-  <meta name="theme-color" content="#090e1a" id="meta-theme-color" />
+  <meta name="theme-color" content="#0B0F14" id="meta-theme-color" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
@@ -18,28 +18,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. 7 SWITCHABLE HIGH-CONTRAST THEMES
+       1. GLOBAL DESIGN SYSTEM TOKENS & SWITCHABLE THEMES
        ========================================================================== */
+    :root {
+      /* Core Design System Variables */
+      --bg-app: #0B0F14;
+      --bg-surface: #151B23;
+      --bg-surface-elevated: #1E2631;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: linear-gradient(135deg, rgba(132, 204, 22, 0.5), rgba(6, 182, 212, 0.4), rgba(249, 115, 22, 0.5));
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent-lime: #84CC16;
+      --accent-cyan: #22D3EE;
+      --accent-orange: #FB923C;
+      --track-dark: #242E3B;
+      --radius-card: 16px;
+      --radius-pill: 9999px;
+      --shadow-fab: 0 8px 24px rgba(34, 211, 238, 0.25);
+    }
+
     :root,
     [data-theme="midnight"] {
-      --bg-app: #090e1a;
-      --bg-surface: #11192c;
-      --bg-surface-2: #19243d;
-      --border-color: rgba(148, 163, 184, 0.18);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #8596ae;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --accent-text: #061322;
-      --success: #22c55e;
-      --success-soft: rgba(34, 197, 94, 0.16);
-      --success-text: #052e16;
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.16);
+      --bg-app: #0B0F14;
+      --bg-surface: #151B23;
+      --bg-surface-elevated: #1E2631;
+      --bg-surface-2: var(--bg-surface-elevated);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-color: var(--border-subtle);
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent: var(--accent-cyan);
+      --accent-soft: rgba(34, 211, 238, 0.14);
+      --accent-text: #0B0F14;
+      --success: var(--accent-lime);
+      --success-soft: rgba(132, 204, 22, 0.14);
+      --success-text: #0B0F14;
+      --warning: var(--accent-orange);
+      --warning-soft: rgba(251, 146, 60, 0.14);
       --danger: #f43f5e;
-      --shadow-card: 0 10px 26px -6px rgba(0, 0, 0, 0.45);
-      --gradient-hero: linear-gradient(135deg, #172542 0%, #0d1526 100%);
+      --shadow-card: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+      --gradient-hero: linear-gradient(165deg, #151B23 0%, #10161E 100%);
     }
 
     [data-theme="solar"] {
@@ -179,7 +200,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background-color: var(--bg-app);
       color: var(--text-primary);
       line-height: 1.5;
@@ -191,6 +212,10 @@
       touch-action: pan-y;
       -webkit-text-size-adjust: 100%;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, .card-title, .modal-title, .brand-title {
+      letter-spacing: -0.025em;
     }
 
     * {
@@ -695,9 +720,9 @@
 
     .card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 15px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-card);
     }
@@ -715,34 +740,42 @@
       font-size: 1rem;
       font-weight: 800;
       margin: 0;
+      letter-spacing: -0.02em;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: var(--accent-text);
+      background: linear-gradient(135deg, var(--accent-lime) 0%, var(--accent-cyan) 100%);
+      color: #0B0F14;
       border: none;
-      border-radius: 11px;
-      padding: 8px 13px;
-      min-height: 36px;
-      font-size: 0.8rem;
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      min-height: 38px;
+      font-size: 0.82rem;
       font-weight: 800;
+      letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       text-decoration: none;
+      box-shadow: 0 4px 14px rgba(34, 211, 238, 0.16);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
     }
 
     .btn-primary:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
     .btn-secondary {
-      background: var(--bg-surface-2);
+      background: transparent;
       color: var(--text-primary);
-      border: 1px solid var(--border-color);
-      border-radius: 11px;
-      padding: 7px 11px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
       min-height: 36px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -751,26 +784,66 @@
       align-items: center;
       gap: 5px;
       text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-elevated);
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
     .btn-secondary:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
     .btn-secondary.active-state {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: rgba(34, 211, 238, 0.14);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .mini-input,
+    .sound-select,
+    .app-shell input[type="text"],
+    .app-shell input[type="number"],
+    .app-shell input[type="email"],
+    .app-shell input[type="password"],
+    .app-shell input[type="date"],
+    .app-shell input[type="url"],
+    .app-shell textarea,
+    .app-shell select,
+    .modal-sheet input[type="text"],
+    .modal-sheet input[type="number"],
+    .modal-sheet input[type="email"],
+    .modal-sheet input[type="password"],
+    .modal-sheet input[type="date"],
+    .modal-sheet input[type="url"],
+    .modal-sheet textarea,
+    .modal-sheet select {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mini-input:focus,
+    .sound-select:focus,
+    .app-shell input:focus,
+    .app-shell textarea:focus,
+    .app-shell select:focus,
+    .modal-sheet input:focus,
+    .modal-sheet textarea:focus,
+    .modal-sheet select:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22);
+      outline: none;
     }
 
     .mini-input {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      border-radius: 10px;
-      padding: 7px 10px;
+      padding: 8px 11px;
       font-size: 16px;
-      min-height: 38px;
+      min-height: 40px;
       width: 112px;
     }
 
@@ -778,12 +851,13 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(5px);
+      background: rgba(5, 8, 12, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 1500;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -792,14 +866,14 @@
 
     .modal-sheet {
       background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
       padding: 18px;
       width: 100%;
       max-width: 480px;
       max-height: 90dvh;
       overflow-y: auto;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.7);
     }
 
     .modal-header {
@@ -809,22 +883,27 @@
       gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .close-btn {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-color);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
       font-weight: 800;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .close-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
     /* ==========================================================================
@@ -1331,17 +1410,17 @@
     }
 
     .progress-wrap {
-      background: var(--bg-surface-2);
-      border-radius: 999px;
-      height: 11px;
+      background: var(--track-dark);
+      border-radius: var(--radius-pill);
+      height: 10px;
       overflow: hidden;
       margin: 10px 0 6px 0;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--success));
-      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-lime), var(--accent-cyan));
+      border-radius: var(--radius-pill);
       transition: width 0.3s ease;
     }
 
@@ -1421,15 +1500,16 @@
 
     .timer-bar-track {
       height: 7px;
-      background: var(--bg-surface-2);
-      border-radius: 999px;
+      background: var(--track-dark);
+      border-radius: var(--radius-pill);
       overflow: hidden;
       margin-top: 10px;
     }
 
     .timer-bar-fill {
       height: 100%;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-lime));
+      border-radius: var(--radius-pill);
       width: 100%;
       transition: width 0.25s linear;
     }
@@ -2337,28 +2417,52 @@
     }
 
     /* ==========================================================================
-       DASHBOARD VIEW (SLEEK DARK-MODE MOBILE-FIRST REDESIGN)
-       Scoped to .app-shell.on-dashboard & .dash-* so other tabs/themes stay untouched
+       UNIFIED GLOBAL DESIGN SYSTEM SHELL, TOP BAR, DASHBOARD & BOTTOM NAV
        ========================================================================== */
-    body.dash-active-bg {
-      background: #0D1117;
+    .app-shell {
+      background: var(--bg-app);
+      color: var(--text-primary);
     }
 
-    .app-shell.on-dashboard {
-      background: #0D1117;
-      color: #F0F6FC;
+    .app-scroll {
+      background:
+        radial-gradient(ellipse 85% 42% at 18% 0%, rgba(132, 204, 22, 0.065), transparent 62%),
+        radial-gradient(ellipse 70% 36% at 88% 4%, rgba(34, 211, 238, 0.06), transparent 58%),
+        var(--bg-app);
+      padding: calc(10px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom)) 16px;
     }
 
     .app-shell.on-dashboard .app-scroll {
-      background:
-        radial-gradient(ellipse 85% 42% at 18% 0%, rgba(74, 222, 128, 0.08), transparent 62%),
-        radial-gradient(ellipse 70% 36% at 88% 4%, rgba(34, 211, 238, 0.07), transparent 58%),
-        #0D1117;
-      padding: calc(12px + env(safe-area-inset-top)) 16px 148px 16px;
+      padding-bottom: calc(148px + env(safe-area-inset-bottom));
     }
 
-    .app-shell.on-dashboard .top-header {
-      display: none;
+    /* Hide old duplicate top-header visually while preserving bound DOM IDs for JS */
+    .top-header {
+      display: none !important;
+    }
+
+    /* Tabular numerals across every numeric stat */
+    .waist-stat-val,
+    .circuit-progress-val,
+    .dash-stat-val,
+    .dash-legend-val,
+    .dash-rings-pct,
+    .dash-feed-pts,
+    .wh-badge,
+    .status-badge {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Standardize transparent pill secondary icon buttons */
+    .icon-pill-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-pill);
+    }
+
+    .icon-pill-btn:hover {
+      background: var(--bg-surface-elevated);
     }
 
     .dash-view {
@@ -2366,13 +2470,15 @@
       margin: 0 auto;
     }
 
-    /* 1. Top App Bar */
+    /* Unified Top App Bar (visible across ALL tabs) */
     .dash-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 6px 2px 18px 2px;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 6px 2px 16px 2px;
     }
 
     .dash-brand {
@@ -2386,8 +2492,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(163, 230, 53, 0.08);
-      border: 1px solid rgba(163, 230, 53, 0.2);
+      background: rgba(132, 204, 22, 0.09);
+      border: 1px solid rgba(132, 204, 22, 0.22);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2399,7 +2505,7 @@
       font-weight: 900;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #F0F6FC;
+      color: var(--text-primary);
       white-space: nowrap;
     }
 
@@ -2408,9 +2514,9 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: #161B22;
-      border: 1px solid #2A323D;
-      color: #E6EDF3;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2421,7 +2527,7 @@
 
     .dash-notif-btn:hover {
       border-color: rgba(34, 211, 238, 0.45);
-      background: #1C232D;
+      background: var(--bg-surface-elevated);
     }
 
     .dash-notif-dot {
@@ -2430,9 +2536,9 @@
       right: 9px;
       width: 8px;
       height: 8px;
-      border-radius: 50%;
-      background: #F97316;
-      box-shadow: 0 0 0 2px #161B22, 0 0 8px rgba(249, 115, 22, 0.75);
+      border-radius: var(--radius-pill);
+      background: var(--accent-orange);
+      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 8px rgba(251, 146, 60, 0.75);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
@@ -2443,12 +2549,13 @@
 
     .dash-notif-popover {
       display: none;
-      background: #161B22;
-      border: 1px solid #2A323D;
-      border-radius: 16px;
+      max-width: 680px;
+      margin: -4px auto 16px auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
       padding: 12px;
-      margin: -6px 0 16px 0;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
     }
 
     .dash-notif-popover.open {
@@ -2463,17 +2570,17 @@
     }
 
     .dash-notif-head-title {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #8B949E;
+      color: var(--text-secondary);
     }
 
     .dash-notif-close {
       background: transparent;
       border: none;
-      color: #8B949E;
+      color: var(--text-secondary);
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
@@ -2484,14 +2591,14 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 9px 8px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
       margin-bottom: 6px;
       font-size: 0.8rem;
       line-height: 1.35;
-      color: #E6EDF3;
+      color: var(--text-primary);
     }
 
     .dash-notif-item:last-child {
@@ -2500,7 +2607,7 @@
 
     .dash-notif-item small {
       display: block;
-      color: #8B949E;
+      color: var(--text-secondary);
       font-size: 0.72rem;
       margin-top: 2px;
     }
@@ -2515,38 +2622,39 @@
       margin: 0;
       font-size: 1.48rem;
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       line-height: 1.18;
-      color: #F0F6FC;
+      color: var(--text-primary);
     }
 
     .dash-subgreeting {
       margin: 5px 0 0 0;
       font-size: 0.88rem;
       font-weight: 500;
-      color: #8B949E;
+      color: var(--text-secondary);
     }
 
     .dash-subgreeting strong {
-      color: #E6EDF3;
+      color: var(--text-primary);
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .dash-hero-border {
       position: relative;
-      border-radius: 17px;
+      border-radius: calc(var(--radius-card) + 1px);
       padding: 1px;
-      background: linear-gradient(135deg, rgba(74, 222, 128, 0.55) 0%, rgba(163, 230, 53, 0.22) 38%, rgba(34, 211, 238, 0.14) 64%, rgba(251, 146, 60, 0.48) 100%);
+      background: var(--border-accent);
       box-shadow:
-        0 18px 40px -18px rgba(0, 0, 0, 0.8),
-        0 0 32px -12px rgba(74, 222, 128, 0.22),
+        0 18px 40px -18px rgba(0, 0, 0, 0.85),
+        0 0 32px -12px rgba(132, 204, 22, 0.2),
         0 0 28px -14px rgba(251, 146, 60, 0.2);
       margin-bottom: 22px;
     }
 
     .dash-hero-card {
-      background: linear-gradient(165deg, rgba(22, 27, 34, 0.96) 0%, rgba(17, 22, 29, 0.98) 100%);
-      border-radius: 16px;
+      background: linear-gradient(165deg, rgba(21, 27, 35, 0.97) 0%, rgba(16, 22, 30, 0.99) 100%);
+      border-radius: var(--radius-card);
       padding: 18px 16px 16px 16px;
     }
 
@@ -2590,7 +2698,7 @@
 
     .dash-ring-track {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.08);
+      stroke: var(--track-dark);
     }
 
     .dash-ring-prog {
@@ -2612,7 +2720,7 @@
     .dash-rings-pct {
       font-size: 1.05rem;
       font-weight: 900;
-      color: #F0F6FC;
+      color: var(--text-primary);
       letter-spacing: -0.02em;
       line-height: 1;
     }
@@ -2622,7 +2730,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #8B949E;
+      color: var(--text-secondary);
       margin-top: 3px;
     }
 
@@ -2646,7 +2754,7 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
-      color: #E6EDF3;
+      color: var(--text-primary);
       font-weight: 600;
     }
 
@@ -2661,38 +2769,38 @@
     }
 
     .dash-legend-dot.steps {
-      background: rgba(74, 222, 128, 0.14);
-      color: #4ADE80;
+      background: rgba(132, 204, 22, 0.14);
+      color: var(--accent-lime);
     }
 
     .dash-legend-dot.mins {
       background: rgba(34, 211, 238, 0.14);
-      color: #22D3EE;
+      color: var(--accent-cyan);
     }
 
     .dash-legend-dot.challenges {
       background: rgba(251, 146, 60, 0.14);
-      color: #FB923C;
+      color: var(--accent-orange);
     }
 
     .dash-legend-val {
       font-size: 0.78rem;
       font-weight: 800;
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    .dash-legend-val.steps { color: #86EFAC; }
-    .dash-legend-val.mins { color: #67E8F9; }
-    .dash-legend-val.challenges { color: #FDBA74; }
+    .dash-legend-val.steps { color: var(--accent-lime); }
+    .dash-legend-val.mins { color: var(--accent-cyan); }
+    .dash-legend-val.challenges { color: var(--accent-orange); }
 
     .dash-legend-summary {
       margin-top: 2px;
       padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-top: 1px solid var(--border-subtle);
       font-size: 0.74rem;
       line-height: 1.4;
-      color: #8B949E;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Encouragement Banner */
@@ -2703,19 +2811,19 @@
       margin-top: 16px;
       padding: 11px 13px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
       font-size: 0.8rem;
       line-height: 1.42;
-      color: #D1D9E2;
+      color: var(--text-primary);
     }
 
     .dash-encourage-icon {
       width: 24px;
       height: 24px;
       border-radius: 8px;
-      background: rgba(163, 230, 53, 0.14);
-      color: #BEF264;
+      background: rgba(251, 146, 60, 0.16);
+      color: var(--accent-orange);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2724,7 +2832,7 @@
     }
 
     .dash-encourage-banner strong {
-      color: #F0F6FC;
+      color: var(--text-primary);
       font-weight: 800;
     }
 
@@ -2736,7 +2844,7 @@
       gap: 12px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-top: 1px solid var(--border-subtle);
     }
 
     .dash-crew-avatars {
@@ -2764,59 +2872,59 @@
     .dash-avatar-ring {
       width: 40px;
       height: 40px;
-      border-radius: 50%;
+      border-radius: var(--radius-pill);
       padding: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #4ADE80, #22D3EE);
+      background: linear-gradient(135deg, var(--accent-lime), var(--accent-cyan));
     }
 
     .dash-avatar-ring.active-amber {
-      background: linear-gradient(135deg, #FBBF24, #FB923C);
+      background: linear-gradient(135deg, #FBBF24, var(--accent-orange));
     }
 
     .dash-avatar-ring.active-cyan {
-      background: linear-gradient(135deg, #22D3EE, #38BDF8);
+      background: linear-gradient(135deg, var(--accent-cyan), #38BDF8);
     }
 
     .dash-avatar-ring.active-lime {
-      background: linear-gradient(135deg, #A3E635, #22C55E);
+      background: linear-gradient(135deg, var(--accent-lime), #22C55E);
     }
 
     .dash-avatar-ring.pending {
-      background: #2A323D;
+      background: var(--track-dark);
     }
 
     .dash-avatar-inner {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
-      border: 2px solid #161B22;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--bg-surface);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.78rem;
       font-weight: 800;
-      color: #F0F6FC;
+      color: var(--text-primary);
     }
 
     .dash-member-name {
       font-size: 0.69rem;
       font-weight: 600;
-      color: #8B949E;
+      color: var(--text-secondary);
     }
 
     .dash-crew-divider {
       width: 1px;
       height: 44px;
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--border-subtle);
       flex-shrink: 0;
     }
 
     .dash-workout-done-btn {
-      background: rgba(74, 222, 128, 0.08);
-      border: 1px solid rgba(74, 222, 128, 0.24);
+      background: rgba(132, 204, 22, 0.1);
+      border: 1px solid rgba(132, 204, 22, 0.28);
       border-radius: 12px;
       padding: 8px 11px;
       display: flex;
@@ -2825,14 +2933,14 @@
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      color: #86EFAC;
+      color: var(--accent-lime);
       flex-shrink: 0;
       min-width: 78px;
       transition: background 0.15s ease, transform 0.1s ease;
     }
 
     .dash-workout-done-btn:hover {
-      background: rgba(74, 222, 128, 0.14);
+      background: rgba(132, 204, 22, 0.16);
     }
 
     .dash-workout-done-btn:active {
@@ -2844,10 +2952,10 @@
       font-weight: 800;
       line-height: 1.15;
       text-align: center;
-      color: #D1FAE5;
+      color: var(--text-primary);
     }
 
-    /* Section Headers */
+    /* Section Headers (12px-13px bold uppercase 0.08em muted) */
     .dash-section-head {
       display: flex;
       align-items: center;
@@ -2856,20 +2964,21 @@
       margin: 0 2px 10px 2px;
     }
 
-    .dash-section-title {
-      font-size: 0.72rem;
+    .dash-section-title,
+    .section-eyebrow {
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #8B949E;
+      color: var(--text-muted);
       margin: 0;
     }
 
     .dash-section-link {
       background: transparent;
       border: none;
-      color: #22D3EE;
-      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       padding: 2px 4px;
@@ -2884,20 +2993,21 @@
     }
 
     .dash-stat-card {
-      background: #161B22;
-      border: 1px solid #2A323D;
-      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
       min-width: 0;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .dash-stat-card:hover {
-      border-color: #3B4654;
+      background: var(--bg-surface-elevated);
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .dash-stat-top {
@@ -2906,7 +3016,7 @@
       gap: 7px;
       font-size: 0.76rem;
       font-weight: 600;
-      color: #8B949E;
+      color: var(--text-secondary);
     }
 
     .dash-stat-ico {
@@ -2919,58 +3029,57 @@
       flex-shrink: 0;
     }
 
-    .dash-stat-ico.lime { background: rgba(163, 230, 53, 0.12); color: #A3E635; }
-    .dash-stat-ico.cyan { background: rgba(34, 211, 238, 0.12); color: #22D3EE; }
-    .dash-stat-ico.amber { background: rgba(251, 146, 60, 0.12); color: #FB923C; }
-    .dash-stat-ico.green { background: rgba(74, 222, 128, 0.12); color: #4ADE80; }
+    .dash-stat-ico.lime { background: rgba(132, 204, 22, 0.14); color: var(--accent-lime); }
+    .dash-stat-ico.cyan { background: rgba(34, 211, 238, 0.14); color: var(--accent-cyan); }
+    .dash-stat-ico.amber { background: rgba(251, 146, 60, 0.14); color: var(--accent-orange); }
+    .dash-stat-ico.green { background: rgba(132, 204, 22, 0.14); color: var(--accent-lime); }
 
     .dash-stat-val {
       font-size: 1.15rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.2;
-      color: #F0F6FC;
-      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
       word-break: break-word;
     }
 
     .dash-stat-val .denom {
       font-size: 0.78rem;
       font-weight: 600;
-      color: #8B949E;
+      color: var(--text-secondary);
     }
 
     .dash-stat-bar-track {
       width: 100%;
       height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      background: var(--track-dark);
       overflow: hidden;
     }
 
     .dash-stat-bar-fill {
       height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #A3E635 0%, #22D3EE 100%);
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent-lime) 0%, var(--accent-cyan) 100%);
       transition: width 0.5s ease;
     }
 
     .dash-stat-bar-fill.cyan {
-      background: linear-gradient(90deg, #22D3EE 0%, #38BDF8 100%);
+      background: var(--accent-cyan);
     }
 
     .dash-stat-bar-fill.orange {
-      background: linear-gradient(90deg, #FBBF24 0%, #FB923C 100%);
+      background: var(--accent-orange);
     }
 
     .dash-stat-delta {
       font-size: 0.72rem;
       font-weight: 700;
-      color: #4ADE80;
+      color: var(--accent-lime);
     }
 
     .dash-stat-delta.muted {
-      color: #8B949E;
+      color: var(--text-secondary);
       font-weight: 600;
     }
 
@@ -2984,21 +3093,21 @@
     .dash-feed-row {
       width: 100%;
       text-align: left;
-      background: #161B22;
-      border: 1px solid #2A323D;
-      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
       padding: 12px 13px;
       display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
-      color: #F0F6FC;
+      color: var(--text-primary);
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
 
     .dash-feed-row:hover {
-      background: #1B222C;
-      border-color: #3B4654;
+      background: var(--bg-surface-elevated);
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .dash-feed-row:active {
@@ -3008,15 +3117,15 @@
     .dash-feed-avatar {
       width: 38px;
       height: 38px;
-      border-radius: 50%;
+      border-radius: var(--radius-pill);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.82rem;
       font-weight: 800;
-      color: #F0F6FC;
+      color: var(--text-primary);
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border-subtle);
     }
 
     .dash-feed-body {
@@ -3027,7 +3136,7 @@
     .dash-feed-title {
       font-size: 0.85rem;
       font-weight: 700;
-      color: #F0F6FC;
+      color: var(--text-primary);
       line-height: 1.3;
       white-space: nowrap;
       overflow: hidden;
@@ -3035,7 +3144,7 @@
     }
 
     .dash-feed-title span.dot {
-      color: #6E7681;
+      color: var(--text-muted);
       font-weight: 500;
       margin: 0 3px;
     }
@@ -3043,18 +3152,18 @@
     .dash-feed-pts {
       font-size: 0.75rem;
       font-weight: 800;
-      color: #4ADE80;
+      color: var(--accent-lime);
       margin-top: 2px;
     }
 
     .dash-feed-meta {
-      color: #8B949E;
+      color: var(--text-secondary);
       font-weight: 600;
       margin-left: 6px;
     }
 
     .dash-feed-chevron {
-      color: #6E7681;
+      color: var(--text-muted);
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
@@ -3063,7 +3172,7 @@
     .dash-feed-footnote {
       margin: 10px 2px 0 2px;
       font-size: 0.69rem;
-      color: #6E7681;
+      color: var(--text-muted);
       text-align: center;
     }
 
@@ -3077,18 +3186,16 @@
       align-items: center;
       gap: 6px;
       border: none;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       padding: 13px 20px;
-      background: linear-gradient(135deg, #BEF264 0%, #2DD4BF 100%);
-      color: #071317;
+      background: linear-gradient(135deg, var(--accent-lime) 0%, var(--accent-cyan) 100%);
+      color: #0B0F14;
       font-size: 0.88rem;
       font-weight: 900;
       letter-spacing: -0.01em;
       cursor: pointer;
-      box-shadow:
-        0 10px 26px -4px rgba(45, 212, 191, 0.4),
-        0 4px 12px rgba(0, 0, 0, 0.45);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: var(--shadow-fab), 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
 
     .app-shell.on-dashboard .dash-fab {
@@ -3097,26 +3204,24 @@
 
     .dash-fab:hover {
       transform: translateY(-1px);
-      box-shadow:
-        0 14px 30px -4px rgba(45, 212, 191, 0.5),
-        0 6px 16px rgba(0, 0, 0, 0.5);
+      filter: brightness(1.06);
     }
 
     .dash-fab:active {
       transform: scale(0.96);
     }
 
-    /* 6. Sleek Bottom Navigation Bar (#0D1117 blurred) */
+    /* 6. Sticky Bottom Navigation Bar (visible across ALL tabs) */
     .app-nav.dash-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       top: auto;
-      background: rgba(13, 17, 23, 0.88);
+      background: rgba(11, 15, 20, 0.9);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--border-subtle);
       border-left: none;
       border-right: none;
       border-bottom: none;
@@ -3142,7 +3247,7 @@
       background: transparent;
       border: none;
       border-radius: 12px;
-      color: #8B949E;
+      color: var(--text-secondary);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -3161,13 +3266,13 @@
     }
 
     .app-nav.dash-nav .nav-tab.active {
-      color: #22D3EE;
+      color: var(--accent-cyan);
       background: rgba(34, 211, 238, 0.1);
     }
 
     .app-nav.dash-nav .nav-tab:not(.active):hover {
-      color: #E6EDF3;
-      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      background: var(--bg-surface-elevated);
     }
 
     /* Quick Log & Settings Dark Action Sheets */
@@ -3180,11 +3285,11 @@
     .dash-sheet-btn {
       width: 100%;
       text-align: left;
-      background: #161B22;
-      border: 1px solid #2A323D;
-      border-radius: 14px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
       padding: 13px 14px;
-      color: #F0F6FC;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -3192,12 +3297,12 @@
       cursor: pointer;
       font-size: 0.88rem;
       font-weight: 700;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, filter 0.15s ease;
     }
 
     .dash-sheet-btn:hover {
       border-color: rgba(34, 211, 238, 0.45);
-      background: #1C232D;
+      filter: brightness(1.06);
     }
 
     .dash-sheet-btn-left {
@@ -3211,17 +3316,26 @@
       display: block;
       font-size: 0.72rem;
       font-weight: 500;
-      color: #8B949E;
+      color: var(--text-secondary);
       margin-top: 1px;
     }
 
+    /* Align inner non-dashboard tab panels neatly with unified max-width */
+    .tab-panel:not(#tab-dashboard) {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
     @media (min-width: 768px) {
-      .app-shell.on-dashboard .app-scroll {
+      .app-scroll {
         display: block;
-        padding: 20px 20px 140px 20px;
+        padding: 20px 20px 104px 20px;
       }
-      .app-shell:not(.on-dashboard) {
-        padding-bottom: 92px;
+      .app-shell.on-dashboard .app-scroll {
+        padding: 20px 20px 144px 20px;
+      }
+      .app-shell {
+        padding: 0;
       }
       .app-nav.dash-nav {
         order: 99;
@@ -3247,12 +3361,6 @@
         padding: 22px 22px 18px 22px;
       }
     }
-
-    @media (max-width: 767px) {
-      .app-shell:not(.on-dashboard) .app-scroll {
-        padding-bottom: 90px;
-      }
-    }
   </style>
 </head>
 <body class="dash-active-bg">
@@ -3261,9 +3369,47 @@
   <div class="app-shell on-dashboard" id="app-shell">
     <div class="app-scroll" id="app-scroll">
     <!-- ======================================================================
-         HEADER
+         UNIFIED GLOBAL TOP APP BAR (VISIBLE ACROSS ALL TABS)
          ====================================================================== -->
-    <header class="top-header">
+    <header class="dash-topbar" id="global-topbar">
+      <div class="dash-brand">
+        <span class="dash-shoe-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="ffcShoeGrad" x1="2" y1="6" x2="22" y2="18" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#84CC16" />
+                <stop offset="100%" stop-color="#22D3EE" />
+              </linearGradient>
+            </defs>
+            <path d="M3 16.5h17.2a1.6 1.6 0 0 0 1.3-2.5l-1.5-2.1c-.4-.5-.9-.9-1.5-1l-3.6-.8-2.6-3.7a1 1 0 0 0-1.3-.3L9.4 7.2c-.8.4-1.8.2-2.4-.5L6.1 5.6a.9.9 0 0 0-1.5.2L2.8 9.6c-.4.9-.5 1.9-.2 2.9l.9 2.7c.2.8.9 1.3 1.7 1.3" stroke="url(#ffcShoeGrad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.5 18.8h18.5" stroke="url(#ffcShoeGrad)" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M10.2 11.4l2.2 1.2M12.6 9.8l1.9 1" stroke="url(#ffcShoeGrad)" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="dash-brand-title">Family Fit Crew</span>
+      </div>
+      <button type="button" class="dash-notif-btn" id="dash-notif-btn" data-action="toggle-dash-notif" aria-expanded="false" aria-controls="dash-notif-popover" aria-label="Notifications">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="dash-notif-dot" id="dash-notif-dot" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Notification Popover (accessible from any tab) -->
+    <div class="dash-notif-popover" id="dash-notif-popover" role="region" aria-label="Crew notifications">
+      <div class="dash-notif-head">
+        <span class="dash-notif-head-title">Notifications</span>
+        <button type="button" class="dash-notif-close" data-action="close-dash-notif">Close</button>
+      </div>
+      <div id="dash-notif-list"></div>
+    </div>
+
+    <!-- ======================================================================
+         HIDDEN LEGACY HEADER BINDINGS (PRESERVES ALL EXISTING JS HOOKS)
+         ====================================================================== -->
+    <header class="top-header" aria-hidden="true">
       <div class="header-compact-row">
         <h1 class="brand-title" style="margin:0; font-size:1.22rem;">⚡ FamilyFitCrew</h1>
         <button type="button" class="header-options-btn" data-action="toggle-header-options" id="header-options-btn" aria-expanded="false" aria-controls="header-options-drawer">
@@ -3303,42 +3449,6 @@
            TAB 0: DASHBOARD — SLEEK DARK-MODE FAMILY CREW OVERVIEW
            ====================================================================== -->
       <section id="tab-dashboard" class="tab-panel active dash-view" role="tabpanel" aria-labelledby="nav-tab-dashboard">
-        <!-- 1. Top App Bar -->
-        <header class="dash-topbar">
-          <div class="dash-brand">
-            <span class="dash-shoe-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <defs>
-                  <linearGradient id="ffcShoeGrad" x1="2" y1="6" x2="22" y2="18" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#A3E635" />
-                    <stop offset="100%" stop-color="#22D3EE" />
-                  </linearGradient>
-                </defs>
-                <path d="M3 16.5h17.2a1.6 1.6 0 0 0 1.3-2.5l-1.5-2.1c-.4-.5-.9-.9-1.5-1l-3.6-.8-2.6-3.7a1 1 0 0 0-1.3-.3L9.4 7.2c-.8.4-1.8.2-2.4-.5L6.1 5.6a.9.9 0 0 0-1.5.2L2.8 9.6c-.4.9-.5 1.9-.2 2.9l.9 2.7c.2.8.9 1.3 1.7 1.3" stroke="url(#ffcShoeGrad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M2.5 18.8h18.5" stroke="url(#ffcShoeGrad)" stroke-width="1.9" stroke-linecap="round"/>
-                <path d="M10.2 11.4l2.2 1.2M12.6 9.8l1.9 1" stroke="url(#ffcShoeGrad)" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="dash-brand-title">Family Fit Crew</span>
-          </div>
-          <button type="button" class="dash-notif-btn" id="dash-notif-btn" data-action="toggle-dash-notif" aria-expanded="false" aria-controls="dash-notif-popover" aria-label="Notifications">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-            </svg>
-            <span class="dash-notif-dot" id="dash-notif-dot" aria-hidden="true"></span>
-          </button>
-        </header>
-
-        <!-- Notification Popover -->
-        <div class="dash-notif-popover" id="dash-notif-popover" role="region" aria-label="Crew notifications">
-          <div class="dash-notif-head">
-            <span class="dash-notif-head-title">Notifications</span>
-            <button type="button" class="dash-notif-close" data-action="close-dash-notif">Close</button>
-          </div>
-          <div id="dash-notif-list"></div>
-        </div>
-
         <!-- 2. Welcome & Progress Hero Card -->
         <div class="dash-greeting-wrap">
           <h1 class="dash-greeting" id="dash-greeting">HELLO, COLEMAN CREW! 👋</h1>
@@ -3352,15 +3462,15 @@
                 <svg class="dash-rings-svg" viewBox="0 0 140 140" role="img" aria-label="Concentric progress rings for Steps, Active Minutes, and Family Challenges">
                   <defs>
                     <linearGradient id="ringStepsGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#A3E635"/>
+                      <stop offset="0%" stop-color="#84CC16"/>
                       <stop offset="100%" stop-color="#22C55E"/>
                     </linearGradient>
                     <linearGradient id="ringMinsGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#22D3EE"/>
-                      <stop offset="100%" stop-color="#38BDF8"/>
+                      <stop offset="100%" stop-color="#06B6D4"/>
                     </linearGradient>
                     <linearGradient id="ringChalGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#FBBF24"/>
+                      <stop offset="0%" stop-color="#FB923C"/>
                       <stop offset="100%" stop-color="#F97316"/>
                     </linearGradient>
                   </defs>
@@ -3847,7 +3957,7 @@
       <span>Quick Log</span>
     </button>
 
-    <!-- 6. Bottom Navigation Bar (#0D1117 blurred, 5 tabs) -->
+    <!-- 6. Bottom Navigation Bar (#0B0F14 blurred, 5 tabs) -->
     <nav class="app-nav dash-nav" role="tablist" aria-label="Main Navigation">
       <div class="nav-inner">
         <button class="nav-tab active" role="tab" id="nav-tab-dashboard" aria-selected="true" aria-controls="tab-dashboard" data-action="switch-tab" data-tab="tab-dashboard">
@@ -3894,27 +4004,27 @@
        DASHBOARD QUICK LOG SHEET
        ======================================================================== -->
   <div class="modal-backdrop" id="dash-quicklog-modal" role="dialog" aria-modal="true" aria-labelledby="dash-quicklog-title">
-    <div class="modal-sheet" style="background:#0D1117; border-color:#2A323D;">
+    <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title" id="dash-quicklog-title" style="color:#F0F6FC;">+ Quick Log</h2>
+        <h2 class="modal-title" id="dash-quicklog-title">+ Quick Log</h2>
         <button class="close-btn" data-action="close-modal" data-modal="dash-quicklog-modal" aria-label="Close">✕</button>
       </div>
       <div class="dash-sheet-list">
         <button type="button" class="dash-sheet-btn" data-action="dash-go-mode" data-mode="strength">
           <span class="dash-sheet-btn-left"><span>🏋️</span><span>Log Strength Workout<small>Open today's sets, reps &amp; interval timer</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
         <button type="button" class="dash-sheet-btn" data-action="dash-go-mode" data-mode="cardio">
           <span class="dash-sheet-btn-left"><span>🚶</span><span>Log Cardio / Walk<small>Record walk, bike ride, run, or pickleball</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
         <button type="button" class="dash-sheet-btn" data-action="dash-sheet-nav" data-tab="tab-meals">
           <span class="dash-sheet-btn-left"><span>🥗</span><span>Meal Plan &amp; Groceries<small>Open hand-portion meal cycler</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
         <button type="button" class="dash-sheet-btn" data-action="dash-sheet-history">
           <span class="dash-sheet-btn-left"><span>🕘</span><span>Workout History<small>View or review completed sessions</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
       </div>
     </div>
@@ -3924,35 +4034,35 @@
        DASHBOARD SETTINGS & APP SHORTCUTS SHEET
        ======================================================================== -->
   <div class="modal-backdrop" id="dash-settings-modal" role="dialog" aria-modal="true" aria-labelledby="dash-settings-title">
-    <div class="modal-sheet" style="background:#0D1117; border-color:#2A323D;">
+    <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title" id="dash-settings-title" style="color:#F0F6FC;">Settings &amp; More</h2>
+        <h2 class="modal-title" id="dash-settings-title">Settings &amp; More</h2>
         <button class="close-btn" data-action="close-modal" data-modal="dash-settings-modal" aria-label="Close">✕</button>
       </div>
       <div class="dash-sheet-list">
         <button type="button" class="dash-sheet-btn" data-action="dash-sheet-nav" data-tab="tab-meals">
           <span class="dash-sheet-btn-left"><span>🥗</span><span>Meals &amp; Grocery List<small>Hand-portion meal cycler &amp; swaps</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
         <button type="button" class="dash-sheet-btn" data-action="dash-sheet-modal" data-target="profile-modal">
           <span class="dash-sheet-btn-left"><span>👤</span><span>Profile, Age &amp; Login<small>Family profiles &amp; Google/Supabase sync</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
         <button type="button" class="dash-sheet-btn" data-action="dash-sheet-modal" data-target="theme-modal">
           <span class="dash-sheet-btn-left"><span>🎨</span><span>App Theme<small>Switch colors for Workouts, Meals &amp; Badges</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
         <button type="button" class="dash-sheet-btn" data-action="dash-sheet-modal" data-target="sound-modal">
           <span class="dash-sheet-btn-left"><span>🎛️</span><span>Sound Studio<small>Choose chimes, volume &amp; sound events</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
         <button type="button" class="dash-sheet-btn" data-action="dash-toggle-mute">
           <span class="dash-sheet-btn-left"><span id="dash-settings-mute-icon">🔊</span><span>Sound Effects<small id="dash-settings-mute-label">On — tap to mute</small></span></span>
-          <span style="color:#22D3EE; font-size:0.78rem;" id="dash-settings-mute-pill">ON</span>
+          <span style="color:var(--accent-cyan); font-size:0.78rem;" id="dash-settings-mute-pill">ON</span>
         </button>
         <button type="button" class="dash-sheet-btn" data-action="dash-sheet-modal" data-target="data-modal">
           <span class="dash-sheet-btn-left"><span>💾</span><span>Data &amp; Backups<small>Export, import, exercise logs &amp; resets</small></span></span>
-          <span style="color:#6E7681;">›</span>
+          <span style="color:var(--text-muted);">›</span>
         </button>
       </div>
     </div>
@@ -7271,7 +7381,7 @@
         if (document.body) document.body.classList.toggle('dash-active-bg', isDash);
         const notifPop = document.getElementById('dash-notif-popover');
         const notifBtn = document.getElementById('dash-notif-btn');
-        if (!isDash && notifPop) {
+        if (notifPop) {
           notifPop.classList.remove('open');
           if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
         }
