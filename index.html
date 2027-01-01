@@ -3238,7 +3238,7 @@
       width: 100%;
       max-width: 680px;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
     }
 
@@ -3612,7 +3612,7 @@
           <button type="button" class="dash-section-link" data-action="open-workout-history">History ›</button>
         </div>
         <div class="dash-feed-list" id="dash-feed-list"></div>
-        <p class="dash-feed-footnote" id="dash-feed-footnote">Stored locally on this device • Sign in via Family to sync across devices.</p>
+        <p class="dash-feed-footnote" id="dash-feed-footnote">Stored locally on this device • Sign in via Settings to sync across devices.</p>
       </section>
 
       <!-- ======================================================================
@@ -3965,7 +3965,7 @@
       <span>Quick Log</span>
     </button>
 
-    <!-- 6. Bottom Navigation Bar (#0B0F14 blurred, 5 tabs) -->
+    <!-- 6. Bottom Navigation Bar (#0B0F14 blurred, 4 tabs) -->
     <nav class="app-nav dash-nav" role="tablist" aria-label="Main Navigation">
       <div class="nav-inner">
         <button class="nav-tab active" role="tab" id="nav-tab-dashboard" aria-selected="true" aria-controls="tab-dashboard" data-action="switch-tab" data-tab="tab-dashboard">
@@ -3974,13 +3974,6 @@
             <rect x="14" y="14" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/>
           </svg>
           <span>Dashboard</span>
-        </button>
-        <button class="nav-tab" role="button" id="nav-tab-family" aria-haspopup="dialog" data-action="open-modal" data-modal="profile-modal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          <span>Family</span>
         </button>
         <button class="nav-tab" role="tab" id="nav-tab-circuit" aria-selected="false" aria-controls="tab-circuit" data-action="switch-tab" data-tab="tab-circuit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -7657,7 +7650,7 @@
         if (footEl) {
           footEl.textContent = currentUser
             ? `Signed in as ${currentUser.email || 'your account'} • Showing only your data.`
-            : 'Stored locally on this device • Sign in via Family to sync your account.';
+            : 'Stored locally on this device • Sign in via Settings to sync your account.';
         }
 
         // Notifications popover (strictly this user's status)
@@ -7677,7 +7670,7 @@
             {
               icon: currentUser ? '☁️' : '👤',
               title: currentUser ? 'Account synced' : 'Not signed in',
-              sub: currentUser ? `Signed in as ${currentUser.email || 'your account'}.` : 'Open Family to sign in and back up your logs.'
+              sub: currentUser ? `Signed in as ${currentUser.email || 'your account'}.` : 'Open Settings to sign in and back up your logs.'
             }
           ];
           notifList.innerHTML = alerts.map(a => `
