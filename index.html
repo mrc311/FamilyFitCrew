@@ -3446,20 +3446,20 @@
 
     <main id="app-main">
       <!-- ======================================================================
-           TAB 0: DASHBOARD — SLEEK DARK-MODE FAMILY CREW OVERVIEW
+           TAB 0: DASHBOARD — PERSONAL SIGNED-IN USER OVERVIEW
            ====================================================================== -->
       <section id="tab-dashboard" class="tab-panel active dash-view" role="tabpanel" aria-labelledby="nav-tab-dashboard">
-        <!-- 2. Welcome & Progress Hero Card -->
+        <!-- Welcome & Personal Progress Hero Card -->
         <div class="dash-greeting-wrap">
-          <h1 class="dash-greeting" id="dash-greeting">HELLO, COLEMAN CREW! 👋</h1>
-          <p class="dash-subgreeting" id="dash-subgreeting">Overall progress: <strong>90%</strong> of weekly target achieved!</p>
+          <h1 class="dash-greeting" id="dash-greeting">HELLO THERE! 👋</h1>
+          <p class="dash-subgreeting" id="dash-subgreeting">Overall progress: <strong>0%</strong> of weekly target achieved!</p>
         </div>
 
         <div class="dash-hero-border">
           <div class="dash-hero-card">
             <div class="dash-hero-top">
-              <div class="dash-rings-wrap" aria-label="Weekly crew progress rings">
-                <svg class="dash-rings-svg" viewBox="0 0 140 140" role="img" aria-label="Concentric progress rings for Steps, Active Minutes, and Family Challenges">
+              <div class="dash-rings-wrap" aria-label="Your weekly progress rings">
+                <svg class="dash-rings-svg" viewBox="0 0 140 140" role="img" aria-label="Concentric progress rings for Weekly Workouts, Today's Session, and Milestones">
                   <defs>
                     <linearGradient id="ringStepsGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#84CC16"/>
@@ -3474,19 +3474,19 @@
                       <stop offset="100%" stop-color="#F97316"/>
                     </linearGradient>
                   </defs>
-                  <!-- Outer Ring: Steps (r=57, c=358.14) -->
+                  <!-- Outer Ring: Weekly Workouts (r=57, c=358.14) -->
                   <circle class="dash-ring-track" cx="70" cy="70" r="57" stroke-width="10"/>
-                  <circle class="dash-ring-prog" id="dash-ring-steps" cx="70" cy="70" r="57" stroke="url(#ringStepsGrad)" stroke-width="10" stroke-dasharray="358.14" stroke-dashoffset="17.91"/>
-                  <!-- Middle Ring: Active Minutes (r=43, c=270.18) -->
+                  <circle class="dash-ring-prog" id="dash-ring-week" cx="70" cy="70" r="57" stroke="url(#ringStepsGrad)" stroke-width="10" stroke-dasharray="358.14" stroke-dashoffset="358.14"/>
+                  <!-- Middle Ring: Today's Activity (r=43, c=270.18) -->
                   <circle class="dash-ring-track" cx="70" cy="70" r="43" stroke-width="10"/>
-                  <circle class="dash-ring-prog" id="dash-ring-mins" cx="70" cy="70" r="43" stroke="url(#ringMinsGrad)" stroke-width="10" stroke-dasharray="270.18" stroke-dashoffset="29.72"/>
-                  <!-- Inner Ring: Family Challenges (r=29, c=182.21) -->
+                  <circle class="dash-ring-prog" id="dash-ring-today" cx="70" cy="70" r="43" stroke="url(#ringMinsGrad)" stroke-width="10" stroke-dasharray="270.18" stroke-dashoffset="270.18"/>
+                  <!-- Inner Ring: Milestones (r=29, c=182.21) -->
                   <circle class="dash-ring-track" cx="70" cy="70" r="29" stroke-width="10"/>
-                  <circle class="dash-ring-prog" id="dash-ring-chal" cx="70" cy="70" r="29" stroke="url(#ringChalGrad)" stroke-width="10" stroke-dasharray="182.21" stroke-dashoffset="27.33"/>
+                  <circle class="dash-ring-prog" id="dash-ring-milestones" cx="70" cy="70" r="29" stroke="url(#ringChalGrad)" stroke-width="10" stroke-dasharray="182.21" stroke-dashoffset="182.21"/>
                 </svg>
                 <div class="dash-rings-center">
-                  <span class="dash-rings-pct" id="dash-rings-pct">90%</span>
-                  <span class="dash-rings-label">Weekly</span>
+                  <span class="dash-rings-pct" id="dash-rings-pct">0%</span>
+                  <span class="dash-rings-label">Overall</span>
                 </div>
               </div>
 
@@ -3494,11 +3494,11 @@
                 <div class="dash-legend-item">
                   <span class="dash-legend-left">
                     <span class="dash-legend-dot steps" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l4.5-6 4 4 4-6L20 12"/><path d="M4 20h16"/></svg>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
                     </span>
-                    Steps
+                    Weekly Goal
                   </span>
-                  <span class="dash-legend-val steps" id="dash-leg-steps">95%</span>
+                  <span class="dash-legend-val steps" id="dash-leg-week">0%</span>
                 </div>
 
                 <div class="dash-legend-item">
@@ -3506,9 +3506,9 @@
                     <span class="dash-legend-dot mins" aria-hidden="true">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                     </span>
-                    Active Minutes
+                    Today
                   </span>
-                  <span class="dash-legend-val mins" id="dash-leg-mins">89%</span>
+                  <span class="dash-legend-val mins" id="dash-leg-today">0%</span>
                 </div>
 
                 <div class="dash-legend-item">
@@ -3516,13 +3516,13 @@
                     <span class="dash-legend-dot challenges" aria-hidden="true">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1 0-4h2"/><path d="M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M9 20h6"/><path d="M12 15v5"/></svg>
                     </span>
-                    Family Challenges
+                    Milestones
                   </span>
-                  <span class="dash-legend-val challenges" id="dash-leg-chal">85%</span>
+                  <span class="dash-legend-val challenges" id="dash-leg-milestones">0%</span>
                 </div>
 
                 <div class="dash-legend-summary" id="dash-hero-summary">
-                  28.4 / 32 hrs active • 74,200 steps total
+                  0 / 3 workouts this week • 0 saved total
                 </div>
               </div>
             </div>
@@ -3531,35 +3531,43 @@
               <span class="dash-encourage-icon" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
               </span>
-              <span id="dash-encourage-text"><strong>Team streak: 9 days!</strong> You're just 3,800 steps away from hitting this week's family goal. Let's finish strong together!</span>
+              <span id="dash-encourage-text">Ready for a fresh week! Tap <strong>+ Quick Log</strong> to record your first workout or walk.</span>
             </div>
 
             <div class="dash-crew-row">
-              <div class="dash-crew-avatars" id="dash-crew-avatars" aria-label="Crew member status"></div>
+              <button type="button" id="dash-user-chip" data-action="open-modal" data-modal="profile-modal" style="background:transparent; border:none; padding:0; display:flex; align-items:center; gap:11px; flex:1; min-width:0; text-align:left; cursor:pointer; color:inherit;">
+                <div class="dash-avatar-ring pending" id="dash-user-ring" style="flex-shrink:0;">
+                  <div class="dash-avatar-inner" id="dash-user-avatar" style="background:var(--bg-surface-elevated);">ME</div>
+                </div>
+                <div style="min-width:0; flex:1;">
+                  <div id="dash-user-name" style="font-size:0.86rem; font-weight:800; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Your Account</div>
+                  <div id="dash-user-meta" style="font-size:0.72rem; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Tap to sign in or edit profile</div>
+                </div>
+              </button>
               <div class="dash-crew-divider" aria-hidden="true"></div>
-              <button type="button" class="dash-workout-done-btn" data-action="switch-tab" data-tab="tab-circuit" aria-label="Open Workouts">
+              <button type="button" class="dash-workout-done-btn" id="dash-workout-done-btn" data-action="switch-tab" data-tab="tab-circuit" aria-label="Open Workouts">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-4.8"/></svg>
-                <span id="dash-workout-done-label">Workout done</span>
+                <span id="dash-workout-done-label">Log workout</span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- 3. Crew Stats (2x2 Grid) -->
+        <!-- Personal Stats (2x2 Grid) -->
         <div class="dash-section-head">
-          <h2 class="dash-section-title">Crew Stats</h2>
+          <h2 class="dash-section-title">Your Stats</h2>
         </div>
         <div class="dash-stats-grid">
           <article class="dash-stat-card">
             <div class="dash-stat-top">
               <span class="dash-stat-ico lime" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5h15.5a1.5 1.5 0 0 0 1.2-2.4l-1.5-2c-.3-.5-.9-.8-1.5-.9l-3.1-.7-2.2-3.2a1 1 0 0 0-1.3-.3l-1.6.9a2 2 0 0 1-2.3-.4L6.2 6.5a.8.8 0 0 0-1.3.2L3.5 10c-.3.8-.4 1.7-.1 2.6l.6 2.5"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
               </span>
-              Daily Steps
+              This Week
             </div>
-            <div class="dash-stat-val" id="dash-stat-steps">11,420 <span class="denom">/ 12,000</span></div>
-            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill" id="dash-stat-steps-bar" style="width:95%;"></div></div>
-            <div class="dash-stat-delta" id="dash-stat-steps-delta">+12% from yesterday</div>
+            <div class="dash-stat-val" id="dash-stat-week">0 <span class="denom">/ 3</span></div>
+            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill" id="dash-stat-week-bar" style="width:0%;"></div></div>
+            <div class="dash-stat-delta muted" id="dash-stat-week-delta">3 left this week</div>
           </article>
 
           <article class="dash-stat-card">
@@ -3569,9 +3577,9 @@
               </span>
               Active Minutes
             </div>
-            <div class="dash-stat-val" id="dash-stat-mins">48 min <span class="denom">/ 60 min</span></div>
-            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill cyan" id="dash-stat-mins-bar" style="width:80%;"></div></div>
-            <div class="dash-stat-delta muted" id="dash-stat-mins-delta">12 min left today</div>
+            <div class="dash-stat-val" id="dash-stat-mins">0 <span class="denom">min</span></div>
+            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill cyan" id="dash-stat-mins-bar" style="width:0%;"></div></div>
+            <div class="dash-stat-delta muted" id="dash-stat-mins-delta">This week's total</div>
           </article>
 
           <article class="dash-stat-card">
@@ -3579,11 +3587,11 @@
               <span class="dash-stat-ico amber" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="17.5" r="3.2"/><circle cx="17.5" cy="17.5" r="3.2"/><path d="M6.5 17.5L10 9h4l3.5 8.5M10 9h5l-2 4.5H9"/></svg>
               </span>
-              Family Challenge
+              Cardio Distance
             </div>
-            <div class="dash-stat-val" style="font-size:1.02rem;" id="dash-stat-challenge">Sunset Bike Ride</div>
-            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill orange" id="dash-stat-challenge-bar" style="width:85%;"></div></div>
-            <div class="dash-stat-delta" style="color:#FDBA74;" id="dash-stat-challenge-pct">85% completed</div>
+            <div class="dash-stat-val" id="dash-stat-cardio">0.0 <span class="denom">mi</span></div>
+            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill orange" id="dash-stat-cardio-bar" style="width:0%;"></div></div>
+            <div class="dash-stat-delta muted" id="dash-stat-cardio-sub">0 sessions this week</div>
           </article>
 
           <article class="dash-stat-card">
@@ -3591,20 +3599,20 @@
               <span class="dash-stat-ico green" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
               </span>
-              Points Earned
+              Personal Bests
             </div>
-            <div class="dash-stat-val" id="dash-stat-points">1,450 <span class="denom">pts</span></div>
-            <div class="dash-stat-delta" id="dash-stat-points-delta">+300 pts streak bonus</div>
+            <div class="dash-stat-val" id="dash-stat-prs">0 <span class="denom">PRs</span></div>
+            <div class="dash-stat-delta muted" id="dash-stat-streak">0 wk streak</div>
           </article>
         </div>
 
-        <!-- 4. Today's Activity Feed -->
+        <!-- Personal Recent Activity Feed -->
         <div class="dash-section-head">
-          <h2 class="dash-section-title">Today's Activity Feed</h2>
+          <h2 class="dash-section-title">Your Recent Activity</h2>
           <button type="button" class="dash-section-link" data-action="open-workout-history">History ›</button>
         </div>
         <div class="dash-feed-list" id="dash-feed-list"></div>
-        <p class="dash-feed-footnote">Your logged workouts &amp; cardio sync automatically • Crew step totals include preview data.</p>
+        <p class="dash-feed-footnote" id="dash-feed-footnote">Stored locally on this device • Sign in via Family to sync across devices.</p>
       </section>
 
       <!-- ======================================================================
@@ -6705,6 +6713,7 @@
           if (inView) inView.style.display = 'none';
           if (headerPill) headerPill.textContent = 'Sign In ›';
         }
+        if (typeof renderDashboardView === 'function') renderDashboardView();
       }
 
       async function pushCloudState(silent) {
@@ -7390,109 +7399,96 @@
         if (window.scrollY > 0) window.scrollTo(0, 0);
       }
 
-      // Pure read-only Dashboard view model (does not mutate backend state)
-      const DASHBOARD_CREW_DEFAULTS = {
-        crewName: 'COLEMAN CREW',
-        weeklySteps: 74200,
-        weeklyStepsGoal: 78000,
-        weeklyActiveHrs: 28.4,
-        weeklyActiveHrsGoal: 32,
-        challengeTitle: 'Sunset Bike Ride',
-        challengePct: 85,
-        dailySteps: 11420,
-        dailyStepsGoal: 12000,
-        dailyStepsDelta: '+12% from yesterday',
-        dailyActiveMin: 48,
-        dailyActiveGoal: 60,
-        pointsEarned: 1450,
-        streakBonus: 300,
-        teamStreakDays: 9,
-        members: [
-          { name: 'Dad', init: 'D', bg: 'linear-gradient(135deg,#1f3b2c,#14532d)', ring: 'active-lime', done: true },
-          { name: 'Mom', init: 'M', bg: 'linear-gradient(135deg,#164e63,#0e7490)', ring: 'active-cyan', done: true },
-          { name: 'Olivia', init: 'O', bg: 'linear-gradient(135deg,#78350f,#b45309)', ring: 'active-amber', done: true },
-          { name: 'Michael', init: 'Mi', bg: 'linear-gradient(135deg,#1e3a5f,#0f4c5c)', ring: 'active-lime', done: true }
-        ],
-        feed: [
-          { name: 'Michael', init: 'Mi', bg: 'linear-gradient(135deg,#1e3a5f,#0f4c5c)', summary: '45 min Jazz Band / Walking', pts: 450, time: 'Today' },
-          { name: 'Olivia', init: 'O', bg: 'linear-gradient(135deg,#78350f,#b45309)', summary: '35 min Sunset Bike Warmup', pts: 380, time: 'Today' },
-          { name: 'Mom', init: 'M', bg: 'linear-gradient(135deg,#164e63,#0e7490)', summary: '3.1 mi Brisk Neighborhood Walk', pts: 340, time: 'Today' },
-          { name: 'Dad', init: 'D', bg: 'linear-gradient(135deg,#1f3b2c,#14532d)', summary: 'Strength Session — Crisp Form', pts: 280, time: 'Today' }
-        ]
-      };
+      // Pure read-only personal Dashboard view model — strictly the signed-in user's own data
+      function getPersonalDisplayName() {
+        const custom = (state.displayName || '').trim();
+        if (custom) return custom;
+        if (currentUser) {
+          const meta = currentUser.user_metadata || {};
+          const metaName = (meta.full_name || meta.name || '').trim();
+          if (metaName) return metaName;
+          const email = (currentUser.email || '').trim();
+          if (email && email.includes('@')) {
+            const local = email.split('@')[0].replace(/[._-]+/g, ' ').trim();
+            if (local) return local.replace(/\b\w/g, c => c.toUpperCase());
+          }
+        }
+        return '';
+      }
+
+      function getInitials(name) {
+        const clean = (name || '').trim();
+        if (!clean) return 'ME';
+        const parts = clean.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return clean.slice(0, 2).toUpperCase();
+      }
 
       function renderDashboardView() {
-        const d = DASHBOARD_CREW_DEFAULTS;
         const todayISO = getTodayLocalISO();
+        const weekStartISO = getWeekStartISO(todayISO);
         const history = Array.isArray(state.workoutHistory) ? state.workoutHistory : [];
+        const weekLogs = history.filter(w => getWeekStartISO(w.date) === weekStartISO);
         const todayLogs = history.filter(w => w.date === todayISO);
-        const prog = computeWeeklyProgress(history, state.goals && state.goals.weeklyWorkouts ? state.goals.weeklyWorkouts : 3);
+        const cfg = getProfileConfig(state.profileType);
+        const weeklyTarget = state.goals && state.goals.weeklyWorkouts ? state.goals.weeklyWorkouts : 3;
+        const prog = computeWeeklyProgress(history, weeklyTarget);
+        const bests = computePersonalBests(history);
+        const prCount = Object.keys(bests).length;
 
-        // Estimate extra steps / active minutes / points from user's real logs today
-        let bonusMin = 0;
-        let bonusSteps = 0;
-        let bonusPts = 0;
-        const liveFeed = [];
-        const userLabel = (state.displayName || '').trim() || 'You';
-        todayLogs.forEach(w => {
+        // Calculate real weekly active minutes & cardio distance strictly from user's logs
+        let weekActiveMin = 0;
+        let weekCardioMiles = 0;
+        let weekCardioCount = 0;
+        weekLogs.forEach(w => {
           if (w.kind === 'cardio') {
             const dist = Number(w.distance) || 0;
             const miles = w.unit === 'km' ? dist * 0.621371 : dist;
             const dur = Number(w.durationMin) || Math.round(miles * 16);
-            bonusMin += dur;
-            bonusSteps += Math.round(miles * 2000);
-            const pts = Math.max(120, Math.round(dur * 8 + miles * 60));
-            bonusPts += pts;
-            const detail = [dist > 0 ? `${dist} ${w.unit || 'mi'}` : '', dur > 0 ? `${dur} min` : ''].filter(Boolean).join(' • ');
-            liveFeed.push({
-              name: userLabel,
-              init: userLabel.slice(0, 2).toUpperCase(),
-              bg: 'linear-gradient(135deg,#365314,#115e59)',
-              summary: `${w.activity || 'Cardio'}${detail ? ' — ' + detail : ''}`,
-              pts,
-              time: 'Logged',
-              isLive: true
-            });
+            weekActiveMin += dur;
+            weekCardioMiles += miles;
+            weekCardioCount++;
           } else {
             const setsDone = Number(w.setsCompleted) || 0;
-            const dur = Math.max(20, setsDone * 2);
-            const pts = Math.max(200, setsDone * 18);
-            bonusMin += dur;
-            bonusPts += pts;
-            const focusName = FOCUS_SHORT_LABELS[w.focus] || 'Strength';
-            liveFeed.push({
-              name: userLabel,
-              init: userLabel.slice(0, 2).toUpperCase(),
-              bg: 'linear-gradient(135deg,#14532d,#0f766e)',
-              summary: `${focusName} Workout (${setsDone}/${w.setsTotal || setsDone} sets)`,
-              pts,
-              time: 'Logged',
-              isLive: true
-            });
+            weekActiveMin += Math.max(0, setsDone * 2);
           }
         });
 
-        const totalDailySteps = d.dailySteps + bonusSteps;
-        const totalDailyMins = d.dailyActiveMin + bonusMin;
-        const totalWeeklySteps = d.weeklySteps + bonusSteps;
-        const totalWeeklyHrs = Number((d.weeklyActiveHrs + bonusMin / 60).toFixed(1));
-        const stepsLeft = Math.max(0, d.weeklyStepsGoal - totalWeeklySteps);
-        const totalPts = d.pointsEarned + bonusPts;
+        // Today's completion % strictly from user's own logs today
+        let todayPct = 0;
+        if (todayLogs.length > 0) {
+          const cardioToday = todayLogs.some(w => w.kind === 'cardio');
+          let maxRatio = cardioToday ? 1 : 0;
+          todayLogs.forEach(w => {
+            if (w.kind !== 'cardio' && Number(w.setsTotal) > 0) {
+              maxRatio = Math.max(maxRatio, Math.min(1, (Number(w.setsCompleted) || 0) / Number(w.setsTotal)));
+            }
+          });
+          todayPct = Math.round(maxRatio * 100);
+        }
 
-        const stepsPct = Math.min(100, Math.round((totalWeeklySteps / d.weeklyStepsGoal) * 100));
-        const minsPct = Math.min(100, Math.round((totalWeeklyHrs / d.weeklyActiveHrsGoal) * 100));
-        const chalPct = Math.min(100, d.challengePct);
-        const overallPct = Math.round((stepsPct + minsPct + chalPct) / 3);
-        const streakDays = Math.max(d.teamStreakDays, (prog.streak || 0) * 7);
+        // Roadmap milestones % strictly from user's checkedMilestones
+        const phases = cfg.roadmapPhases || ROADMAP_PHASES;
+        let totalMilestones = 0;
+        let checkedMilestones = 0;
+        phases.forEach(p => {
+          const items = Array.isArray(p.milestones) ? p.milestones : [];
+          totalMilestones += items.length;
+          items.forEach(m => {
+            if (state.checkedMilestones && state.checkedMilestones[m.id]) checkedMilestones++;
+          });
+        });
+        const milestonePct = totalMilestones > 0 ? Math.min(100, Math.round((checkedMilestones / totalMilestones) * 100)) : 0;
+        const weekPct = Math.min(100, Math.round((prog.thisWeekCount / prog.target) * 100));
+        const overallPct = Math.round((weekPct + todayPct + milestonePct) / 3);
+        const leftWorkouts = Math.max(0, prog.target - prog.thisWeekCount);
 
-        // Greeting
-        const rawName = (state.displayName || '').trim();
+        // Personal greeting
+        const displayName = getPersonalDisplayName();
         const greetEl = document.getElementById('dash-greeting');
         if (greetEl) {
-          const crewTitle = rawName && /crew|family/i.test(rawName)
-            ? rawName.toUpperCase()
-            : d.crewName;
-          greetEl.textContent = `HELLO, ${crewTitle}! 👋`;
+          const first = displayName ? displayName.split(/\s+/)[0].toUpperCase() : '';
+          greetEl.textContent = first ? `HELLO, ${first}! 👋` : 'HELLO THERE! 👋';
         }
         const subEl = document.getElementById('dash-subgreeting');
         if (subEl) {
@@ -7504,105 +7500,185 @@
           const el = document.getElementById(id);
           if (el) el.setAttribute('stroke-dashoffset', String((circ * (1 - Math.max(0, Math.min(100, pct)) / 100)).toFixed(2)));
         };
-        setRing('dash-ring-steps', 358.14, stepsPct);
-        setRing('dash-ring-mins', 270.18, minsPct);
-        setRing('dash-ring-chal', 182.21, chalPct);
+        setRing('dash-ring-week', 358.14, weekPct);
+        setRing('dash-ring-today', 270.18, todayPct);
+        setRing('dash-ring-milestones', 182.21, milestonePct);
 
         const pctEl = document.getElementById('dash-rings-pct');
         if (pctEl) pctEl.textContent = `${overallPct}%`;
-        const legSteps = document.getElementById('dash-leg-steps');
-        const legMins = document.getElementById('dash-leg-mins');
-        const legChal = document.getElementById('dash-leg-chal');
-        if (legSteps) legSteps.textContent = `${stepsPct}%`;
-        if (legMins) legMins.textContent = `${minsPct}%`;
-        if (legChal) legChal.textContent = `${chalPct}%`;
+        const legWeek = document.getElementById('dash-leg-week');
+        const legToday = document.getElementById('dash-leg-today');
+        const legMile = document.getElementById('dash-leg-milestones');
+        if (legWeek) legWeek.textContent = `${weekPct}%`;
+        if (legToday) legToday.textContent = `${todayPct}%`;
+        if (legMile) legMile.textContent = `${milestonePct}%`;
 
         const heroSum = document.getElementById('dash-hero-summary');
         if (heroSum) {
-          heroSum.textContent = `${totalWeeklyHrs} / ${d.weeklyActiveHrsGoal} hrs active • ${totalWeeklySteps.toLocaleString()} steps total`;
+          heroSum.textContent = `${prog.thisWeekCount} / ${prog.target} workouts this week • ${prog.totalSessions} saved total`;
         }
 
-        // Encouragement banner
+        // Personal encouragement banner
         const encEl = document.getElementById('dash-encourage-text');
         if (encEl) {
-          if (stepsLeft === 0) {
-            encEl.innerHTML = `<strong>Team streak: ${streakDays} days!</strong> You crushed this week's family step goal! Keep the momentum rolling.`;
+          if (leftWorkouts === 0) {
+            encEl.innerHTML = `<strong>Weekly goal hit!</strong> ${prog.streak > 0 ? `${prog.streak} wk streak going strong. ` : ''}You completed ${prog.thisWeekCount} session${prog.thisWeekCount === 1 ? '' : 's'} this week!`;
+          } else if (prog.thisWeekCount > 0) {
+            encEl.innerHTML = `<strong>${prog.streak > 0 ? `${prog.streak} wk streak! ` : 'Great momentum! '}</strong>Just ${leftWorkouts} more workout${leftWorkouts === 1 ? '' : 's'} to hit your weekly target of ${prog.target}.`;
           } else {
-            encEl.innerHTML = `<strong>Team streak: ${streakDays} days!</strong> You're just ${stepsLeft.toLocaleString()} steps away from hitting this week's family goal. Let's finish strong together!`;
+            encEl.innerHTML = `<strong>Ready for a fresh week!</strong> Tap <strong>+ Quick Log</strong> to record your first workout or walk.`;
           }
         }
 
-        // Crew avatars row
-        const crewEl = document.getElementById('dash-crew-avatars');
-        if (crewEl) {
-          crewEl.innerHTML = d.members.map(m => `
-            <div class="dash-member-chip">
-              <div class="dash-avatar-ring ${m.done ? m.ring : 'pending'}">
-                <div class="dash-avatar-inner" style="background:${m.bg};">${escHtml(m.init)}</div>
-              </div>
-              <span class="dash-member-name">${escHtml(m.name)}</span>
-            </div>`).join('');
+        // Signed-in user chip (only this user's identity & status)
+        const avatarEl = document.getElementById('dash-user-avatar');
+        const ringEl = document.getElementById('dash-user-ring');
+        const nameEl = document.getElementById('dash-user-name');
+        const metaEl = document.getElementById('dash-user-meta');
+        if (avatarEl) {
+          avatarEl.textContent = getInitials(displayName);
+          avatarEl.style.background = currentUser
+            ? 'linear-gradient(135deg,#14532d,#0f766e)'
+            : 'var(--bg-surface-elevated)';
         }
+        if (ringEl) {
+          ringEl.className = 'dash-avatar-ring ' + (todayLogs.length > 0 ? 'active-lime' : (currentUser ? 'active-cyan' : 'pending'));
+        }
+        if (nameEl) {
+          nameEl.textContent = displayName || (currentUser ? (currentUser.email || 'Signed In') : 'Your Profile');
+        }
+        if (metaEl) {
+          metaEl.textContent = currentUser
+            ? `${cfg.label} • Synced`
+            : `${cfg.label} • Tap to sign in`;
+        }
+
+        // Quick action status badge
+        const doneBtn = document.getElementById('dash-workout-done-btn');
         const doneLbl = document.getElementById('dash-workout-done-label');
+        if (doneBtn) {
+          doneBtn.style.borderColor = todayLogs.length > 0 ? 'rgba(132, 204, 22, 0.35)' : 'rgba(34, 211, 238, 0.3)';
+          doneBtn.style.background = todayLogs.length > 0 ? 'rgba(132, 204, 22, 0.12)' : 'rgba(34, 211, 238, 0.1)';
+          doneBtn.style.color = todayLogs.length > 0 ? 'var(--accent-lime)' : 'var(--accent-cyan)';
+        }
         if (doneLbl) {
-          doneLbl.textContent = todayLogs.length > 0 ? 'Workout done' : 'Workout done';
+          doneLbl.textContent = todayLogs.length > 0 ? 'Workout done' : 'Log workout';
         }
 
-        // 2x2 Stats Grid
-        const statSteps = document.getElementById('dash-stat-steps');
-        const statStepsBar = document.getElementById('dash-stat-steps-bar');
-        const statStepsDelta = document.getElementById('dash-stat-steps-delta');
-        if (statSteps) statSteps.innerHTML = `${totalDailySteps.toLocaleString()} <span class="denom">/ ${d.dailyStepsGoal.toLocaleString()}</span>`;
-        if (statStepsBar) statStepsBar.style.width = `${Math.min(100, Math.round((totalDailySteps / d.dailyStepsGoal) * 100))}%`;
-        if (statStepsDelta) statStepsDelta.textContent = d.dailyStepsDelta;
+        // 2x2 Personal Stats Grid
+        const statWeek = document.getElementById('dash-stat-week');
+        const statWeekBar = document.getElementById('dash-stat-week-bar');
+        const statWeekDelta = document.getElementById('dash-stat-week-delta');
+        if (statWeek) statWeek.innerHTML = `${prog.thisWeekCount} <span class="denom">/ ${prog.target}</span>`;
+        if (statWeekBar) statWeekBar.style.width = `${weekPct}%`;
+        if (statWeekDelta) {
+          statWeekDelta.textContent = leftWorkouts === 0 ? 'Goal achieved!' : `${leftWorkouts} left this week`;
+          statWeekDelta.className = leftWorkouts === 0 ? 'dash-stat-delta' : 'dash-stat-delta muted';
+        }
 
+        const minGoal = Math.max(60, prog.target * 45);
         const statMins = document.getElementById('dash-stat-mins');
         const statMinsBar = document.getElementById('dash-stat-mins-bar');
         const statMinsDelta = document.getElementById('dash-stat-mins-delta');
-        if (statMins) statMins.innerHTML = `${totalDailyMins} min <span class="denom">/ ${d.dailyActiveGoal} min</span>`;
-        if (statMinsBar) statMinsBar.style.width = `${Math.min(100, Math.round((totalDailyMins / d.dailyActiveGoal) * 100))}%`;
+        if (statMins) statMins.innerHTML = `${weekActiveMin} <span class="denom">min</span>`;
+        if (statMinsBar) statMinsBar.style.width = `${Math.min(100, Math.round((weekActiveMin / minGoal) * 100))}%`;
         if (statMinsDelta) {
-          const left = Math.max(0, d.dailyActiveGoal - totalDailyMins);
-          statMinsDelta.textContent = left === 0 ? 'Daily goal hit!' : `${left} min left today`;
-          statMinsDelta.className = left === 0 ? 'dash-stat-delta' : 'dash-stat-delta muted';
+          statMinsDelta.textContent = weekLogs.length > 0 ? `Est. across ${weekLogs.length} session${weekLogs.length === 1 ? '' : 's'}` : 'This week\'s total';
         }
 
-        const statChal = document.getElementById('dash-stat-challenge');
-        const statChalBar = document.getElementById('dash-stat-challenge-bar');
-        const statChalPct = document.getElementById('dash-stat-challenge-pct');
-        if (statChal) statChal.textContent = d.challengeTitle;
-        if (statChalBar) statChalBar.style.width = `${chalPct}%`;
-        if (statChalPct) statChalPct.textContent = `${chalPct}% completed`;
+        const roundedMiles = Number(weekCardioMiles.toFixed(1));
+        const statCardio = document.getElementById('dash-stat-cardio');
+        const statCardioBar = document.getElementById('dash-stat-cardio-bar');
+        const statCardioSub = document.getElementById('dash-stat-cardio-sub');
+        if (statCardio) statCardio.innerHTML = `${roundedMiles.toFixed(1)} <span class="denom">mi</span>`;
+        if (statCardioBar) statCardioBar.style.width = `${Math.min(100, Math.round((roundedMiles / 10) * 100))}%`;
+        if (statCardioSub) {
+          statCardioSub.textContent = weekCardioCount > 0 ? `${weekCardioCount} cardio log${weekCardioCount === 1 ? '' : 's'} this wk` : '0 sessions this week';
+        }
 
-        const statPts = document.getElementById('dash-stat-points');
-        const statPtsDelta = document.getElementById('dash-stat-points-delta');
-        if (statPts) statPts.innerHTML = `${totalPts.toLocaleString()} <span class="denom">pts</span>`;
-        if (statPtsDelta) statPtsDelta.textContent = `+${d.streakBonus} pts streak bonus`;
+        const statPrs = document.getElementById('dash-stat-prs');
+        const statStreak = document.getElementById('dash-stat-streak');
+        if (statPrs) statPrs.innerHTML = `${prCount} <span class="denom">PR${prCount === 1 ? '' : 's'}</span>`;
+        if (statStreak) {
+          statStreak.textContent = prog.streak > 0 ? `🔥 ${prog.streak} wk streak` : `${prog.totalSessions} total saved`;
+          statStreak.className = prog.streak > 0 ? 'dash-stat-delta' : 'dash-stat-delta muted';
+        }
 
-        // Activity Feed (prepend real today logs ahead of crew feed)
-        const feedItems = liveFeed.concat(d.feed);
+        // Personal Recent Activity Feed (strictly this user's workoutHistory)
         const feedEl = document.getElementById('dash-feed-list');
         if (feedEl) {
-          feedEl.innerHTML = feedItems.map(item => `
-            <button type="button" class="dash-feed-row" data-action="${item.isLive ? 'open-workout-history' : 'switch-tab'}" ${item.isLive ? '' : 'data-tab="tab-circuit"'}>
-              <span class="dash-feed-avatar" style="background:${item.bg};">${escHtml(item.init)}</span>
-              <span class="dash-feed-body">
-                <span class="dash-feed-title" style="display:block;">${escHtml(item.name)}<span class="dot">•</span>${escHtml(item.summary)}</span>
-                <span class="dash-feed-pts" style="display:block;">+${item.pts} pts<span class="dash-feed-meta">${escHtml(item.time)}</span></span>
-              </span>
-              <span class="dash-feed-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-              </span>
-            </button>`).join('');
+          if (history.length === 0) {
+            feedEl.innerHTML = `
+              <div class="dash-stat-card" style="text-align:center; padding:22px 16px;">
+                <div style="font-size:0.9rem; font-weight:800; color:var(--text-primary); margin-bottom:4px;">No workouts logged yet</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:12px;">Tap <strong>+ Quick Log</strong> to save your first strength session or walk.</div>
+                <div><button type="button" class="btn-primary" data-action="open-modal" data-modal="dash-quicklog-modal">＋ Quick Log</button></div>
+              </div>`;
+          } else {
+            const recent = history.slice(0, 6);
+            feedEl.innerHTML = recent.map(w => {
+              const isCardio = w.kind === 'cardio';
+              const isToday = w.date === todayISO;
+              const dateLabel = isToday ? 'Today' : formatWaistShortDate(w.date);
+              let title = '';
+              let sub = '';
+              if (isCardio) {
+                const dist = Number(w.distance) || 0;
+                const dur = Number(w.durationMin) || 0;
+                const parts = [dist > 0 ? `${dist} ${w.unit || 'mi'}` : '', dur > 0 ? `${dur} min` : ''].filter(Boolean);
+                title = `${w.activity || 'Cardio'}${parts.length ? ' — ' + parts.join(' • ') : ''}`;
+                sub = w.notes ? w.notes : 'Cardio session';
+              } else {
+                const focusName = FOCUS_SHORT_LABELS[w.focus] || 'Strength';
+                const setsDone = Number(w.setsCompleted) || 0;
+                const setsTotal = Number(w.setsTotal) || setsDone;
+                title = `${focusName} Workout`;
+                sub = `${setsDone}/${setsTotal} sets${w.location === 'home' ? ' • Home' : ' • Gym'}`;
+              }
+              const bg = isCardio ? 'linear-gradient(135deg,#78350f,#b45309)' : 'linear-gradient(135deg,#14532d,#0f766e)';
+              const icon = isCardio ? '🚶' : '🏋️';
+              return `
+                <button type="button" class="dash-feed-row" data-action="open-workout-history">
+                  <span class="dash-feed-avatar" style="background:${bg}; font-size:0.95rem;">${icon}</span>
+                  <span class="dash-feed-body">
+                    <span class="dash-feed-title" style="display:block;">${escHtml(title)}</span>
+                    <span class="dash-feed-pts" style="display:block; color:${isToday ? 'var(--accent-lime)' : 'var(--accent-cyan)'};">${escHtml(sub)}<span class="dash-feed-meta">${escHtml(dateLabel)}</span></span>
+                  </span>
+                  <span class="dash-feed-chevron" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                  </span>
+                </button>`;
+            }).join('');
+          }
         }
 
-        // Notifications popover items
+        // Footnote reflects actual auth/sync state
+        const footEl = document.getElementById('dash-feed-footnote');
+        if (footEl) {
+          footEl.textContent = currentUser
+            ? `Signed in as ${currentUser.email || 'your account'} • Showing only your data.`
+            : 'Stored locally on this device • Sign in via Family to sync your account.';
+        }
+
+        // Notifications popover (strictly this user's status)
         const notifList = document.getElementById('dash-notif-list');
         if (notifList) {
           const alerts = [
-            { icon: '🔥', title: `${streakDays}-day team streak active!`, sub: stepsLeft > 0 ? `${stepsLeft.toLocaleString()} steps left to hit this week's family goal.` : 'Weekly step goal completed!' },
-            { icon: '🚴', title: `Family Challenge: ${d.challengeTitle} (${chalPct}%)`, sub: 'Tap Workouts to log a walk, ride, or strength session.' },
-            { icon: '✅', title: `${prog.thisWeekCount} / ${prog.target} personal workouts saved this week`, sub: todayLogs.length > 0 ? `Great job logging ${todayLogs.length} session(s) today.` : 'Ready to log today with + Quick Log.' }
+            {
+              icon: '🎯',
+              title: `${prog.thisWeekCount} / ${prog.target} workouts this week`,
+              sub: leftWorkouts === 0 ? 'You hit your weekly goal!' : `${leftWorkouts} more workout${leftWorkouts === 1 ? '' : 's'} to reach your target.`
+            },
+            {
+              icon: todayLogs.length > 0 ? '✅' : '⚡',
+              title: todayLogs.length > 0 ? `Logged ${todayLogs.length} session${todayLogs.length === 1 ? '' : 's'} today` : 'No workout logged yet today',
+              sub: todayLogs.length > 0 ? 'Nice work staying consistent.' : 'Tap + Quick Log whenever you are ready.'
+            },
+            {
+              icon: currentUser ? '☁️' : '👤',
+              title: currentUser ? 'Account synced' : 'Not signed in',
+              sub: currentUser ? `Signed in as ${currentUser.email || 'your account'}.` : 'Open Family to sign in and back up your logs.'
+            }
           ];
           notifList.innerHTML = alerts.map(a => `
             <div class="dash-notif-item">
