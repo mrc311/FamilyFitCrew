@@ -2907,6 +2907,50 @@
       font-size: 0.78rem;
       font-weight: 800;
       color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    .dash-avatar-inner img,
+    .profile-photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+
+    .profile-photo-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-pill);
+      border: 2px solid rgba(34, 211, 238, 0.35);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-photo-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .dash-member-name {
@@ -3451,7 +3495,7 @@
       <section id="tab-dashboard" class="tab-panel active dash-view" role="tabpanel" aria-labelledby="nav-tab-dashboard">
         <!-- Welcome & Personal Progress Hero Card -->
         <div class="dash-greeting-wrap">
-          <h1 class="dash-greeting" id="dash-greeting">HELLO THERE! 👋</h1>
+          <h1 class="dash-greeting" id="dash-greeting">HELLO THERE!</h1>
           <p class="dash-subgreeting" id="dash-subgreeting">Overall progress: <strong>0%</strong> of weekly target achieved!</p>
         </div>
 
@@ -4323,6 +4367,20 @@
       <div class="modal-header">
         <h3 id="profile-modal-title" style="margin:0; font-size:1rem;">👤 Profile, Age &amp; Account</h3>
         <button class="close-btn" data-action="close-modal" data-modal="profile-modal" aria-label="Close profile and account">✕</button>
+      </div>
+
+      <div class="profile-photo-row">
+        <div class="profile-photo-preview" id="profile-photo-preview" aria-label="Profile photo preview">ME</div>
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--text-primary); margin-bottom:5px;">Profile Photo</div>
+          <div class="profile-photo-actions">
+            <label class="btn-secondary" style="cursor:pointer; min-height:32px; padding:5px 11px; font-size:0.75rem;">
+              Upload Photo
+              <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" />
+            </label>
+            <button type="button" class="btn-secondary" id="profile-photo-remove-btn" data-action="remove-profile-photo" style="display:none; min-height:32px; padding:5px 10px; font-size:0.75rem; color:var(--danger);">Remove</button>
+          </div>
+        </div>
       </div>
 
       <div style="font-size:0.76rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px;">Choose Workout Profile</div>
@@ -5988,6 +6046,7 @@
         soundEvents: { check: 'bowl', beep: 'chime', shuffle: 'chime', celebration: 'bowl' },
         profileType: 'adult_male',
         displayName: '',
+        profilePhoto: '',
         userAge: '',
         selectedDay: 'mon',
         workoutFocus: 'mon',
@@ -6448,6 +6507,7 @@
         });
         base.profileType = VALID_PROFILES.has(parsed.profileType) ? parsed.profileType : base.profileType;
         base.displayName = typeof parsed.displayName === 'string' ? parsed.displayName.trim().slice(0, 32) : '';
+        base.profilePhoto = sanitizeProfilePhoto(parsed.profilePhoto);
         const parsedAge = getNumericAge(parsed.userAge);
         base.userAge = parsedAge !== null ? String(parsedAge) : '';
         base.goals = sanitizeGoals(parsed.goals);
@@ -7409,6 +7469,29 @@
         return '';
       }
 
+      const PROFILE_PHOTO_RE = /^data:image\/(?:jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+
+      function sanitizeProfilePhoto(val) {
+        if (typeof val !== 'string') return '';
+        const trimmed = val.trim();
+        if (trimmed.length === 0 || trimmed.length > 120000) return '';
+        return PROFILE_PHOTO_RE.test(trimmed) ? trimmed : '';
+      }
+
+      function renderAvatarContent(el, photo, initials) {
+        if (!el) return;
+        const safePhoto = sanitizeProfilePhoto(photo);
+        if (safePhoto) {
+          el.textContent = '';
+          const img = document.createElement('img');
+          img.src = safePhoto;
+          img.alt = 'Profile photo';
+          el.appendChild(img);
+        } else {
+          el.textContent = initials || 'ME';
+        }
+      }
+
       function getInitials(name) {
         const clean = (name || '').trim();
         if (!clean) return 'ME';
@@ -7481,7 +7564,7 @@
         const greetEl = document.getElementById('dash-greeting');
         if (greetEl) {
           const first = displayName ? displayName.split(/\s+/)[0].toUpperCase() : '';
-          greetEl.textContent = first ? `HELLO, ${first}! 👋` : 'HELLO THERE! 👋';
+          greetEl.textContent = first ? `HELLO, ${first}!` : 'HELLO THERE!';
         }
         const subEl = document.getElementById('dash-subgreeting');
         if (subEl) {
@@ -7529,7 +7612,7 @@
         const nameEl = document.getElementById('dash-user-name');
         const metaEl = document.getElementById('dash-user-meta');
         if (avatarEl) {
-          avatarEl.textContent = getInitials(displayName);
+          renderAvatarContent(avatarEl, state.profilePhoto, getInitials(displayName));
           avatarEl.style.background = currentUser
             ? 'linear-gradient(135deg,#14532d,#0f766e)'
             : 'var(--bg-surface-elevated)';
@@ -8023,6 +8106,16 @@
         const ageIn = document.getElementById('profile-age-input');
         if (nameIn && document.activeElement !== nameIn) nameIn.value = state.displayName || '';
         if (ageIn && document.activeElement !== ageIn) ageIn.value = state.userAge || '';
+
+        const photoPrev = document.getElementById('profile-photo-preview');
+        const photoRemBtn = document.getElementById('profile-photo-remove-btn');
+        const safePhoto = sanitizeProfilePhoto(state.profilePhoto);
+        if (photoPrev) {
+          renderAvatarContent(photoPrev, safePhoto, getInitials(getPersonalDisplayName()));
+        }
+        if (photoRemBtn) {
+          photoRemBtn.style.display = safePhoto ? 'inline-flex' : 'none';
+        }
 
         const tierNote = document.getElementById('profile-age-tier-note');
         if (tierNote) {
@@ -9477,6 +9570,14 @@
             break;
           }
 
+          case 'remove-profile-photo': {
+            state.profilePhoto = '';
+            saveState();
+            renderProfileUI();
+            showToast('Profile photo removed.');
+            break;
+          }
+
           case 'dash-toggle-mute': {
             state.soundEnabled = !state.soundEnabled;
             saveState();
@@ -10609,6 +10710,53 @@
       });
 
       document.addEventListener('change', function (e) {
+        if (e.target.id === 'profile-photo-input') {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (!file.type || !file.type.startsWith('image/')) {
+            showToast('⚠️ Please choose an image file.', 'warn');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function () {
+            const img = new Image();
+            img.onload = function () {
+              try {
+                const size = 160;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const minSide = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
+                const sx = ((img.naturalWidth || img.width) - minSide) / 2;
+                const sy = ((img.naturalHeight || img.height) - minSide) / 2;
+                ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                const safe = sanitizeProfilePhoto(dataUrl);
+                if (!safe) {
+                  showToast('⚠️ Image is too large to save. Try another photo.', 'warn');
+                  return;
+                }
+                state.profilePhoto = safe;
+                saveState();
+                renderProfileUI();
+                showToast('✓ Profile photo updated!');
+              } catch (err) {
+                showToast('⚠️ Could not process that photo.', 'warn');
+              }
+            };
+            img.onerror = function () {
+              showToast('⚠️ Could not read that image file.', 'warn');
+            };
+            img.src = String(reader.result || '');
+          };
+          reader.onerror = function () {
+            showToast('⚠️ Could not load that image file.', 'warn');
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
         if (e.target.id === 'timer-loop-checkbox') {
           timerLoopEnabled = !!e.target.checked;
           if (!timerLoopEnabled) timerRound = 1;
