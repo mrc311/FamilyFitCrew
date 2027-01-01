@@ -253,10 +253,42 @@
     .top-header {
       background: var(--gradient-hero);
       border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: calc(16px + env(safe-area-inset-top)) 16px 16px 16px;
+      border-radius: 16px;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .header-compact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-options-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 6px 11px;
+      min-height: 34px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-options-drawer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .header-options-drawer.open {
+      display: block;
     }
 
     .header-row {
@@ -1017,25 +1049,49 @@
       min-width: 0;
     }
 
-    .timer-card.compact {
-      padding: 9px 12px;
+    .timer-card.expanded {
+      padding: 12px 13px;
     }
 
-    .timer-card.compact .timer-display {
-      font-size: 1.32rem;
-    }
-
-    .timer-presets-drawer {
-      display: none;
-      gap: 6px;
+    .timer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 8px;
-      padding-top: 8px;
+    }
+
+    .timer-readout-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-card.expanded .timer-display {
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+    }
+
+    .timer-main-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-presets-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border-color);
     }
 
-    .timer-presets-drawer.open {
-      display: flex;
+    .timer-presets-row .timer-preset-btn {
+      justify-content: center;
+      padding: 6px 4px;
+      min-height: 34px;
+      font-size: 0.76rem;
     }
 
     .compact-opts-row {
@@ -2290,32 +2346,37 @@
          HEADER
          ====================================================================== -->
     <header class="top-header">
-      <div class="header-row">
-        <div>
-          <h1 class="brand-title">⚡ FamilyFitCrew</h1>
-          <p class="brand-sub">Adaptive Workouts, Goals &amp; Progress for Every Age</p>
-        </div>
+      <div class="header-compact-row">
+        <h1 class="brand-title" style="margin:0; font-size:1.22rem;">⚡ FamilyFitCrew</h1>
+        <button type="button" class="header-options-btn" data-action="toggle-header-options" id="header-options-btn" aria-expanded="false" aria-controls="header-options-drawer">
+          ⚙️ Themes &amp; Options ▾
+        </button>
+      </div>
+
+      <div class="header-options-drawer" id="header-options-drawer">
+        <p class="brand-sub" style="margin:0 0 10px 0;">Adaptive Workouts, Goals &amp; Progress for Every Age</p>
+
         <div class="header-actions">
           <button class="icon-pill-btn" data-action="toggle-mute" id="btn-mute-toggle" aria-label="Toggle Sound" aria-pressed="true">🔊 On</button>
           <button class="icon-pill-btn" data-action="open-modal" data-modal="sound-modal" aria-haspopup="dialog" aria-label="Open Sound Studio">🎛️ Sound</button>
           <button class="icon-pill-btn" data-action="open-modal" data-modal="theme-modal" aria-haspopup="dialog" aria-label="Choose Theme">🎨 Theme</button>
           <button class="icon-pill-btn" data-action="open-modal" data-modal="data-modal" aria-haspopup="dialog" aria-label="Open Data and Backup">💾 Data</button>
         </div>
-      </div>
 
-      <button type="button" class="profile-bar-btn" data-action="open-modal" data-modal="profile-modal" id="header-profile-btn" aria-haspopup="dialog" aria-label="Open profile, age, and account settings">
-        <div class="profile-bar-left">
-          <span class="profile-bar-title" id="header-profile-title">💪 Adult Male</span>
-          <span class="profile-bar-sub" id="header-profile-sub">Muscle &amp; Trim Waist</span>
+        <button type="button" class="profile-bar-btn" data-action="open-modal" data-modal="profile-modal" id="header-profile-btn" aria-haspopup="dialog" aria-label="Open profile, age, and account settings">
+          <div class="profile-bar-left">
+            <span class="profile-bar-title" id="header-profile-title">💪 Adult Male</span>
+            <span class="profile-bar-sub" id="header-profile-sub">Muscle &amp; Trim Waist</span>
+          </div>
+          <span class="status-badge accent" id="header-account-pill">Profile &amp; Login ›</span>
+        </button>
+
+        <div class="badge-strip" id="header-badge-strip">
+          <span class="status-badge accent">🏋️ 3x/Wk A/B/C Gym</span>
+          <span class="status-badge safe">🛡️ Below-Shoulder Safe</span>
+          <span class="status-badge">💧 Zero Liquid Calories</span>
+          <span class="status-badge">🏓 Sun ~2-Hr Pickleball</span>
         </div>
-        <span class="status-badge accent" id="header-account-pill">Profile &amp; Login ›</span>
-      </button>
-
-      <div class="badge-strip" id="header-badge-strip">
-        <span class="status-badge accent">🏋️ 3x/Wk A/B/C Gym</span>
-        <span class="status-badge safe">🛡️ Below-Shoulder Safe</span>
-        <span class="status-badge">💧 Zero Liquid Calories</span>
-        <span class="status-badge">🏓 Sun ~2-Hr Pickleball</span>
       </div>
     </header>
 
@@ -2371,14 +2432,13 @@
           </div>
         </div>
 
-        <!-- Compact Intensity, Location, Deload & Custom Exercise Controls -->
+        <!-- Compact Location, Intensity & Custom Exercise Controls -->
         <div class="compact-opts-row" id="today-opts-row">
           <div class="loc-toggle-pill" id="workout-location-toggle" role="group" aria-label="Workout location">
             <button type="button" class="loc-toggle-btn active" data-action="set-location" data-loc="gym" id="loc-gym-btn" aria-pressed="true">🏢 Gym</button>
             <button type="button" class="loc-toggle-btn" data-action="set-location" data-loc="home" id="loc-home-btn" aria-pressed="false">🏠 Home</button>
           </div>
           <button type="button" class="icon-pill-btn" data-action="toggle-intensity-drawer" id="intensity-drawer-btn" aria-expanded="false">🟡 Intensity: Moderate ▾</button>
-          <button type="button" class="icon-pill-btn" data-action="toggle-deload" id="deload-toggle-btn" aria-pressed="false">🔋 Deload: OFF</button>
           <button type="button" class="icon-pill-btn" data-action="open-custom-exercise" id="open-custom-ex-btn" aria-haspopup="dialog">＋ Exercise</button>
         </div>
 
@@ -2387,11 +2447,11 @@
           <div class="intensity-grid" role="group" aria-label="Workout intensity level">
             <button type="button" class="intensity-btn" data-action="set-intensity" data-val="light" id="intensity-light-btn" aria-pressed="false">
               <span>🟢 Light</span>
-              <small>Easy / Joint-Safe</small>
+              <small>Deload / -30% Sets</small>
             </button>
             <button type="button" class="intensity-btn active-state" data-action="set-intensity" data-val="moderate" id="intensity-moderate-btn" aria-pressed="true">
               <span>🟡 Moderate</span>
-              <small>Balanced Pace</small>
+              <small>Standard Sets</small>
             </button>
             <button type="button" class="intensity-btn" data-action="set-intensity" data-val="high" id="intensity-high-btn" aria-pressed="false">
               <span>🔥 High</span>
@@ -2401,37 +2461,36 @@
         </div>
 
         <div class="alert-banner" id="intensity-alert-banner" style="display:none;"></div>
-        <div class="alert-banner" id="deload-alert-banner" style="display:none;">
-          <strong>🔋 Deload Week Active:</strong> Target sets are reduced by ~30% so your body and joints recover fully.
-        </div>
 
         <!-- STRENGTH SECTION -->
         <div id="strength-section">
-          <!-- Compact 1-Line Interval / Rest Timer (Loop checkbox + expandable presets) -->
-          <div class="card timer-card compact" id="timer-card">
-            <div class="timer-compact-row">
-              <div class="timer-compact-left">
-                <div class="timer-display" id="timer-display">01:00</div>
+          <!-- Expanded Interval / Rest Timer (Always Open) -->
+          <div class="card timer-card expanded" id="timer-card">
+            <div class="timer-top-row">
+              <div class="timer-readout-group">
+                <div>
+                  <div style="font-size:0.65rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em;">Rest / Interval</div>
+                  <div class="timer-display" id="timer-display">01:00</div>
+                </div>
                 <span class="timer-round-pill" id="timer-round-pill">Rd 1</span>
               </div>
-              <div style="display:flex; gap:5px; align-items:center; flex-wrap:nowrap;">
+              <div class="timer-main-actions">
                 <label class="timer-loop-label" aria-label="Loop timer as interval timer">
                   <input type="checkbox" id="timer-loop-checkbox" />
                   <span>🔁 Loop</span>
                 </label>
-                <button class="btn-primary" data-action="toggle-timer" id="timer-start-btn" aria-pressed="false" style="min-height:34px; padding:6px 10px;">▶</button>
-                <button class="btn-secondary" data-action="reset-timer" aria-label="Reset timer" style="min-height:34px; padding:6px 8px;">↺</button>
-                <button class="btn-secondary" data-action="toggle-timer-presets" id="timer-presets-toggle" aria-expanded="false" aria-label="Show rest timer presets" style="min-height:34px; padding:6px 8px;">▾</button>
+                <button class="btn-primary" data-action="toggle-timer" id="timer-start-btn" aria-pressed="false" style="min-height:36px; padding:6px 12px;">▶ Start</button>
+                <button class="btn-secondary" data-action="reset-timer" aria-label="Reset timer" style="min-height:36px; padding:6px 10px;">↺</button>
               </div>
             </div>
-            <div class="timer-presets-drawer" id="timer-presets-drawer">
+            <div class="timer-presets-row" role="group" aria-label="Rest timer duration presets">
               <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="30" aria-pressed="false">30s</button>
               <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="45" aria-pressed="false">45s</button>
               <button class="btn-secondary timer-preset-btn active-state" data-action="set-timer" data-sec="60" aria-pressed="true">60s</button>
               <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="90" aria-pressed="false">90s</button>
               <button class="btn-secondary timer-preset-btn" data-action="set-timer" data-sec="120" aria-pressed="false">120s</button>
             </div>
-            <div class="timer-bar-track" style="margin-top:7px;">
+            <div class="timer-bar-track" style="margin-top:9px;">
               <div class="timer-bar-fill" id="timer-bar-fill"></div>
             </div>
             <div class="timer-done-msg" id="timer-done-msg">✓ Rest complete — ready for your next set!</div>
@@ -5073,9 +5132,16 @@
         base.selectedDay = VALID_DAYS.has(parsed.selectedDay) ? parsed.selectedDay : base.selectedDay;
         base.workoutFocus = VALID_FOCUS.has(parsed.workoutFocus) ? parsed.workoutFocus : base.workoutFocus;
         base.shoulderMode = VALID_SHOULDER.has(parsed.shoulderMode) ? parsed.shoulderMode : base.shoulderMode;
+        base.deloadMode = typeof parsed.deloadMode === 'boolean' ? parsed.deloadMode : base.deloadMode;
+        // Fold legacy Deload toggle cleanly into Light intensity
         base.intensityLevel = VALID_INTENSITY.has(parsed.intensityLevel)
           ? parsed.intensityLevel
-          : (base.shoulderMode === 'tight' || base.shoulderMode === 'protect' ? 'light' : 'moderate');
+          : ((base.deloadMode || base.shoulderMode === 'tight' || base.shoulderMode === 'protect') ? 'light' : 'moderate');
+        if (base.deloadMode && base.intensityLevel !== 'light') {
+          base.intensityLevel = 'light';
+        }
+        base.deloadMode = base.intensityLevel === 'light';
+        base.shoulderMode = base.intensityLevel === 'light' ? 'protect' : 'good';
         base.todayMode = VALID_TODAY_MODE.has(parsed.todayMode) ? parsed.todayMode : 'strength';
         base.workoutLocation = VALID_LOCATION.has(parsed.workoutLocation) ? parsed.workoutLocation : 'gym';
         base.customExercises = sanitizeCustomExercises(parsed.customExercises);
@@ -5088,7 +5154,6 @@
             notes: typeof parsed.cardioDraft.notes === 'string' ? parsed.cardioDraft.notes.slice(0, 120) : ''
           };
         }
-        base.deloadMode = typeof parsed.deloadMode === 'boolean' ? parsed.deloadMode : base.deloadMode;
         base.tracySwap = typeof parsed.tracySwap === 'boolean' ? parsed.tracySwap : base.tracySwap;
 
         if (isPlainObject(parsed.waist)) {
@@ -7104,7 +7169,7 @@
         if (intBanner) {
           if (intVal === 'light') {
             intBanner.style.display = 'block';
-            intBanner.innerHTML = '<strong>🟢 Light Intensity Active:</strong> Keep effort easy and joint-safe. High-stress presses automatically swap to a gentler variation (like Floor Press).';
+            intBanner.innerHTML = '<strong>🟢 Light / Deload Active:</strong> Target sets are reduced by ~30% and high-stress presses swap to gentler variations (like Floor Press) so your body and joints recover smoothly.';
           } else if (intVal === 'high') {
             intBanner.style.display = 'block';
             intBanner.innerHTML = '<strong>🔥 High Intensity Active:</strong> You’re feeling strong—aim for +1–2 crisp reps or +2.5–5 lb where form stays clean and pain-free!';
@@ -8175,10 +8240,22 @@
             break;
           }
 
+          case 'toggle-header-options': {
+            const drawer = document.getElementById('header-options-drawer');
+            if (drawer) {
+              const open = drawer.classList.toggle('open');
+              btn.setAttribute('aria-expanded', String(open));
+              btn.textContent = open ? '⚙️ Themes & Options ▴' : '⚙️ Themes & Options ▾';
+            }
+            playSFX('shuffle');
+            break;
+          }
+
           case 'set-intensity': {
             const val = btn.getAttribute('data-val');
             if (VALID_INTENSITY.has(val)) {
               state.intensityLevel = val;
+              state.deloadMode = val === 'light';
               state.shoulderMode = val === 'light' ? 'protect' : 'good';
               saveState();
               playSFX('check');
