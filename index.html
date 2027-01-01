@@ -2335,12 +2335,930 @@
       pointer-events: none;
       z-index: 2100;
     }
+
+    /* ==========================================================================
+       DASHBOARD VIEW (SLEEK DARK-MODE MOBILE-FIRST REDESIGN)
+       Scoped to .app-shell.on-dashboard & .dash-* so other tabs/themes stay untouched
+       ========================================================================== */
+    body.dash-active-bg {
+      background: #0D1117;
+    }
+
+    .app-shell.on-dashboard {
+      background: #0D1117;
+      color: #F0F6FC;
+    }
+
+    .app-shell.on-dashboard .app-scroll {
+      background:
+        radial-gradient(ellipse 85% 42% at 18% 0%, rgba(74, 222, 128, 0.08), transparent 62%),
+        radial-gradient(ellipse 70% 36% at 88% 4%, rgba(34, 211, 238, 0.07), transparent 58%),
+        #0D1117;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 148px 16px;
+    }
+
+    .app-shell.on-dashboard .top-header {
+      display: none;
+    }
+
+    .dash-view {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 1. Top App Bar */
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px 18px 2px;
+    }
+
+    .dash-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dash-shoe-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(163, 230, 53, 0.08);
+      border: 1px solid rgba(163, 230, 53, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dash-brand-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F0F6FC;
+      white-space: nowrap;
+    }
+
+    .dash-notif-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #161B22;
+      border: 1px solid #2A323D;
+      color: #E6EDF3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dash-notif-btn:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      background: #1C232D;
+    }
+
+    .dash-notif-dot {
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F97316;
+      box-shadow: 0 0 0 2px #161B22, 0 0 8px rgba(249, 115, 22, 0.75);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .dash-notif-dot.read {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    .dash-notif-popover {
+      display: none;
+      background: #161B22;
+      border: 1px solid #2A323D;
+      border-radius: 16px;
+      padding: 12px;
+      margin: -6px 0 16px 0;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .dash-notif-popover.open {
+      display: block;
+    }
+
+    .dash-notif-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .dash-notif-head-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B949E;
+    }
+
+    .dash-notif-close {
+      background: transparent;
+      border: none;
+      color: #8B949E;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .dash-notif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 8px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: #E6EDF3;
+    }
+
+    .dash-notif-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .dash-notif-item small {
+      display: block;
+      color: #8B949E;
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    /* 2. Welcome & Progress Hero Card */
+    .dash-greeting-wrap {
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    .dash-greeting {
+      margin: 0;
+      font-size: 1.48rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: #F0F6FC;
+    }
+
+    .dash-subgreeting {
+      margin: 5px 0 0 0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #8B949E;
+    }
+
+    .dash-subgreeting strong {
+      color: #E6EDF3;
+      font-weight: 700;
+    }
+
+    .dash-hero-border {
+      position: relative;
+      border-radius: 17px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.55) 0%, rgba(163, 230, 53, 0.22) 38%, rgba(34, 211, 238, 0.14) 64%, rgba(251, 146, 60, 0.48) 100%);
+      box-shadow:
+        0 18px 40px -18px rgba(0, 0, 0, 0.8),
+        0 0 32px -12px rgba(74, 222, 128, 0.22),
+        0 0 28px -14px rgba(251, 146, 60, 0.2);
+      margin-bottom: 22px;
+    }
+
+    .dash-hero-card {
+      background: linear-gradient(165deg, rgba(22, 27, 34, 0.96) 0%, rgba(17, 22, 29, 0.98) 100%);
+      border-radius: 16px;
+      padding: 18px 16px 16px 16px;
+    }
+
+    .dash-hero-top {
+      display: grid;
+      grid-template-columns: 136px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 390px) {
+      .dash-hero-top {
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .dash-rings-wrap {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 390px) {
+      .dash-rings-wrap {
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    .dash-rings-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .dash-ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+    }
+
+    .dash-ring-prog {
+      fill: none;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dash-rings-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .dash-rings-pct {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #F0F6FC;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .dash-rings-label {
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B949E;
+      margin-top: 3px;
+    }
+
+    .dash-legend-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .dash-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .dash-legend-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: #E6EDF3;
+      font-weight: 600;
+    }
+
+    .dash-legend-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dash-legend-dot.steps {
+      background: rgba(74, 222, 128, 0.14);
+      color: #4ADE80;
+    }
+
+    .dash-legend-dot.mins {
+      background: rgba(34, 211, 238, 0.14);
+      color: #22D3EE;
+    }
+
+    .dash-legend-dot.challenges {
+      background: rgba(251, 146, 60, 0.14);
+      color: #FB923C;
+    }
+
+    .dash-legend-val {
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .dash-legend-val.steps { color: #86EFAC; }
+    .dash-legend-val.mins { color: #67E8F9; }
+    .dash-legend-val.challenges { color: #FDBA74; }
+
+    .dash-legend-summary {
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.74rem;
+      line-height: 1.4;
+      color: #8B949E;
+    }
+
+    /* Encouragement Banner */
+    .dash-encourage-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      line-height: 1.42;
+      color: #D1D9E2;
+    }
+
+    .dash-encourage-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(163, 230, 53, 0.14);
+      color: #BEF264;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .dash-encourage-banner strong {
+      color: #F0F6FC;
+      font-weight: 800;
+    }
+
+    /* Crew Status Row */
+    .dash-crew-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .dash-crew-avatars {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .dash-crew-avatars::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dash-member-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .dash-avatar-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #4ADE80, #22D3EE);
+    }
+
+    .dash-avatar-ring.active-amber {
+      background: linear-gradient(135deg, #FBBF24, #FB923C);
+    }
+
+    .dash-avatar-ring.active-cyan {
+      background: linear-gradient(135deg, #22D3EE, #38BDF8);
+    }
+
+    .dash-avatar-ring.active-lime {
+      background: linear-gradient(135deg, #A3E635, #22C55E);
+    }
+
+    .dash-avatar-ring.pending {
+      background: #2A323D;
+    }
+
+    .dash-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid #161B22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #F0F6FC;
+    }
+
+    .dash-member-name {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: #8B949E;
+    }
+
+    .dash-crew-divider {
+      width: 1px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .dash-workout-done-btn {
+      background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.24);
+      border-radius: 12px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      color: #86EFAC;
+      flex-shrink: 0;
+      min-width: 78px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .dash-workout-done-btn:hover {
+      background: rgba(74, 222, 128, 0.14);
+    }
+
+    .dash-workout-done-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dash-workout-done-btn span {
+      font-size: 0.64rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+      color: #D1FAE5;
+    }
+
+    /* Section Headers */
+    .dash-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 2px 10px 2px;
+    }
+
+    .dash-section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8B949E;
+      margin: 0;
+    }
+
+    .dash-section-link {
+      background: transparent;
+      border: none;
+      color: #22D3EE;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    /* 3. Crew Stats 2x2 Grid */
+    .dash-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .dash-stat-card {
+      background: #161B22;
+      border: 1px solid #2A323D;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      transition: border-color 0.15s ease;
+    }
+
+    .dash-stat-card:hover {
+      border-color: #3B4654;
+    }
+
+    .dash-stat-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #8B949E;
+    }
+
+    .dash-stat-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dash-stat-ico.lime { background: rgba(163, 230, 53, 0.12); color: #A3E635; }
+    .dash-stat-ico.cyan { background: rgba(34, 211, 238, 0.12); color: #22D3EE; }
+    .dash-stat-ico.amber { background: rgba(251, 146, 60, 0.12); color: #FB923C; }
+    .dash-stat-ico.green { background: rgba(74, 222, 128, 0.12); color: #4ADE80; }
+
+    .dash-stat-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #F0F6FC;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .dash-stat-val .denom {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #8B949E;
+    }
+
+    .dash-stat-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .dash-stat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #A3E635 0%, #22D3EE 100%);
+      transition: width 0.5s ease;
+    }
+
+    .dash-stat-bar-fill.cyan {
+      background: linear-gradient(90deg, #22D3EE 0%, #38BDF8 100%);
+    }
+
+    .dash-stat-bar-fill.orange {
+      background: linear-gradient(90deg, #FBBF24 0%, #FB923C 100%);
+    }
+
+    .dash-stat-delta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #4ADE80;
+    }
+
+    .dash-stat-delta.muted {
+      color: #8B949E;
+      font-weight: 600;
+    }
+
+    /* 4. Today's Activity Feed */
+    .dash-feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dash-feed-row {
+      width: 100%;
+      text-align: left;
+      background: #161B22;
+      border: 1px solid #2A323D;
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: #F0F6FC;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .dash-feed-row:hover {
+      background: #1B222C;
+      border-color: #3B4654;
+    }
+
+    .dash-feed-row:active {
+      transform: scale(0.99);
+    }
+
+    .dash-feed-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #F0F6FC;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dash-feed-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dash-feed-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #F0F6FC;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dash-feed-title span.dot {
+      color: #6E7681;
+      font-weight: 500;
+      margin: 0 3px;
+    }
+
+    .dash-feed-pts {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #4ADE80;
+      margin-top: 2px;
+    }
+
+    .dash-feed-meta {
+      color: #8B949E;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .dash-feed-chevron {
+      color: #6E7681;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dash-feed-footnote {
+      margin: 10px 2px 0 2px;
+      font-size: 0.69rem;
+      color: #6E7681;
+      text-align: center;
+    }
+
+    /* 5. Floating Action Button (FAB) */
+    .dash-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      z-index: 920;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #BEF264 0%, #2DD4BF 100%);
+      color: #071317;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow:
+        0 10px 26px -4px rgba(45, 212, 191, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .app-shell.on-dashboard .dash-fab {
+      display: inline-flex;
+    }
+
+    .dash-fab:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 30px -4px rgba(45, 212, 191, 0.5),
+        0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .dash-fab:active {
+      transform: scale(0.96);
+    }
+
+    /* 6. Sleek Bottom Navigation Bar (#0D1117 blurred) */
+    .app-nav.dash-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      background: rgba(13, 17, 23, 0.88);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      border-radius: 0;
+      margin: 0;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      z-index: 950;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-nav.dash-nav .nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .app-nav.dash-nav .nav-tab {
+      max-width: none;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      color: #8B949E;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .app-nav.dash-nav .nav-tab svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .app-nav.dash-nav .nav-tab.active {
+      color: #22D3EE;
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    .app-nav.dash-nav .nav-tab:not(.active):hover {
+      color: #E6EDF3;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Quick Log & Settings Dark Action Sheets */
+    .dash-sheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dash-sheet-btn {
+      width: 100%;
+      text-align: left;
+      background: #161B22;
+      border: 1px solid #2A323D;
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: #F0F6FC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dash-sheet-btn:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      background: #1C232D;
+    }
+
+    .dash-sheet-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dash-sheet-btn small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #8B949E;
+      margin-top: 1px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell.on-dashboard .app-scroll {
+        display: block;
+        padding: 20px 20px 140px 20px;
+      }
+      .app-shell:not(.on-dashboard) {
+        padding-bottom: 92px;
+      }
+      .app-nav.dash-nav {
+        order: 99;
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
+      }
+      .app-nav.dash-nav .nav-tab {
+        flex-direction: column;
+        gap: 4px;
+        padding: 7px 6px;
+        font-size: 0.7rem;
+      }
+      .dash-fab {
+        right: max(20px, calc(50% - 340px));
+        bottom: calc(86px + env(safe-area-inset-bottom));
+      }
+      .dash-greeting {
+        font-size: 1.72rem;
+      }
+      .dash-hero-card {
+        padding: 22px 22px 18px 22px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .app-shell:not(.on-dashboard) .app-scroll {
+        padding-bottom: 90px;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="dash-active-bg">
   <canvas id="confetti-canvas"></canvas>
 
-  <div class="app-shell">
+  <div class="app-shell on-dashboard" id="app-shell">
     <div class="app-scroll" id="app-scroll">
     <!-- ======================================================================
          HEADER
@@ -2382,9 +3300,207 @@
 
     <main id="app-main">
       <!-- ======================================================================
+           TAB 0: DASHBOARD — SLEEK DARK-MODE FAMILY CREW OVERVIEW
+           ====================================================================== -->
+      <section id="tab-dashboard" class="tab-panel active dash-view" role="tabpanel" aria-labelledby="nav-tab-dashboard">
+        <!-- 1. Top App Bar -->
+        <header class="dash-topbar">
+          <div class="dash-brand">
+            <span class="dash-shoe-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <linearGradient id="ffcShoeGrad" x1="2" y1="6" x2="22" y2="18" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#A3E635" />
+                    <stop offset="100%" stop-color="#22D3EE" />
+                  </linearGradient>
+                </defs>
+                <path d="M3 16.5h17.2a1.6 1.6 0 0 0 1.3-2.5l-1.5-2.1c-.4-.5-.9-.9-1.5-1l-3.6-.8-2.6-3.7a1 1 0 0 0-1.3-.3L9.4 7.2c-.8.4-1.8.2-2.4-.5L6.1 5.6a.9.9 0 0 0-1.5.2L2.8 9.6c-.4.9-.5 1.9-.2 2.9l.9 2.7c.2.8.9 1.3 1.7 1.3" stroke="url(#ffcShoeGrad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2.5 18.8h18.5" stroke="url(#ffcShoeGrad)" stroke-width="1.9" stroke-linecap="round"/>
+                <path d="M10.2 11.4l2.2 1.2M12.6 9.8l1.9 1" stroke="url(#ffcShoeGrad)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="dash-brand-title">Family Fit Crew</span>
+          </div>
+          <button type="button" class="dash-notif-btn" id="dash-notif-btn" data-action="toggle-dash-notif" aria-expanded="false" aria-controls="dash-notif-popover" aria-label="Notifications">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="dash-notif-dot" id="dash-notif-dot" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <!-- Notification Popover -->
+        <div class="dash-notif-popover" id="dash-notif-popover" role="region" aria-label="Crew notifications">
+          <div class="dash-notif-head">
+            <span class="dash-notif-head-title">Notifications</span>
+            <button type="button" class="dash-notif-close" data-action="close-dash-notif">Close</button>
+          </div>
+          <div id="dash-notif-list"></div>
+        </div>
+
+        <!-- 2. Welcome & Progress Hero Card -->
+        <div class="dash-greeting-wrap">
+          <h1 class="dash-greeting" id="dash-greeting">HELLO, COLEMAN CREW! 👋</h1>
+          <p class="dash-subgreeting" id="dash-subgreeting">Overall progress: <strong>90%</strong> of weekly target achieved!</p>
+        </div>
+
+        <div class="dash-hero-border">
+          <div class="dash-hero-card">
+            <div class="dash-hero-top">
+              <div class="dash-rings-wrap" aria-label="Weekly crew progress rings">
+                <svg class="dash-rings-svg" viewBox="0 0 140 140" role="img" aria-label="Concentric progress rings for Steps, Active Minutes, and Family Challenges">
+                  <defs>
+                    <linearGradient id="ringStepsGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#A3E635"/>
+                      <stop offset="100%" stop-color="#22C55E"/>
+                    </linearGradient>
+                    <linearGradient id="ringMinsGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#22D3EE"/>
+                      <stop offset="100%" stop-color="#38BDF8"/>
+                    </linearGradient>
+                    <linearGradient id="ringChalGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FBBF24"/>
+                      <stop offset="100%" stop-color="#F97316"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Outer Ring: Steps (r=57, c=358.14) -->
+                  <circle class="dash-ring-track" cx="70" cy="70" r="57" stroke-width="10"/>
+                  <circle class="dash-ring-prog" id="dash-ring-steps" cx="70" cy="70" r="57" stroke="url(#ringStepsGrad)" stroke-width="10" stroke-dasharray="358.14" stroke-dashoffset="17.91"/>
+                  <!-- Middle Ring: Active Minutes (r=43, c=270.18) -->
+                  <circle class="dash-ring-track" cx="70" cy="70" r="43" stroke-width="10"/>
+                  <circle class="dash-ring-prog" id="dash-ring-mins" cx="70" cy="70" r="43" stroke="url(#ringMinsGrad)" stroke-width="10" stroke-dasharray="270.18" stroke-dashoffset="29.72"/>
+                  <!-- Inner Ring: Family Challenges (r=29, c=182.21) -->
+                  <circle class="dash-ring-track" cx="70" cy="70" r="29" stroke-width="10"/>
+                  <circle class="dash-ring-prog" id="dash-ring-chal" cx="70" cy="70" r="29" stroke="url(#ringChalGrad)" stroke-width="10" stroke-dasharray="182.21" stroke-dashoffset="27.33"/>
+                </svg>
+                <div class="dash-rings-center">
+                  <span class="dash-rings-pct" id="dash-rings-pct">90%</span>
+                  <span class="dash-rings-label">Weekly</span>
+                </div>
+              </div>
+
+              <div class="dash-legend-col">
+                <div class="dash-legend-item">
+                  <span class="dash-legend-left">
+                    <span class="dash-legend-dot steps" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l4.5-6 4 4 4-6L20 12"/><path d="M4 20h16"/></svg>
+                    </span>
+                    Steps
+                  </span>
+                  <span class="dash-legend-val steps" id="dash-leg-steps">95%</span>
+                </div>
+
+                <div class="dash-legend-item">
+                  <span class="dash-legend-left">
+                    <span class="dash-legend-dot mins" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </span>
+                    Active Minutes
+                  </span>
+                  <span class="dash-legend-val mins" id="dash-leg-mins">89%</span>
+                </div>
+
+                <div class="dash-legend-item">
+                  <span class="dash-legend-left">
+                    <span class="dash-legend-dot challenges" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1 0-4h2"/><path d="M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M9 20h6"/><path d="M12 15v5"/></svg>
+                    </span>
+                    Family Challenges
+                  </span>
+                  <span class="dash-legend-val challenges" id="dash-leg-chal">85%</span>
+                </div>
+
+                <div class="dash-legend-summary" id="dash-hero-summary">
+                  28.4 / 32 hrs active • 74,200 steps total
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-encourage-banner" id="dash-encourage-banner">
+              <span class="dash-encourage-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+              </span>
+              <span id="dash-encourage-text"><strong>Team streak: 9 days!</strong> You're just 3,800 steps away from hitting this week's family goal. Let's finish strong together!</span>
+            </div>
+
+            <div class="dash-crew-row">
+              <div class="dash-crew-avatars" id="dash-crew-avatars" aria-label="Crew member status"></div>
+              <div class="dash-crew-divider" aria-hidden="true"></div>
+              <button type="button" class="dash-workout-done-btn" data-action="switch-tab" data-tab="tab-circuit" aria-label="Open Workouts">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-4.8"/></svg>
+                <span id="dash-workout-done-label">Workout done</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Crew Stats (2x2 Grid) -->
+        <div class="dash-section-head">
+          <h2 class="dash-section-title">Crew Stats</h2>
+        </div>
+        <div class="dash-stats-grid">
+          <article class="dash-stat-card">
+            <div class="dash-stat-top">
+              <span class="dash-stat-ico lime" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5h15.5a1.5 1.5 0 0 0 1.2-2.4l-1.5-2c-.3-.5-.9-.8-1.5-.9l-3.1-.7-2.2-3.2a1 1 0 0 0-1.3-.3l-1.6.9a2 2 0 0 1-2.3-.4L6.2 6.5a.8.8 0 0 0-1.3.2L3.5 10c-.3.8-.4 1.7-.1 2.6l.6 2.5"/></svg>
+              </span>
+              Daily Steps
+            </div>
+            <div class="dash-stat-val" id="dash-stat-steps">11,420 <span class="denom">/ 12,000</span></div>
+            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill" id="dash-stat-steps-bar" style="width:95%;"></div></div>
+            <div class="dash-stat-delta" id="dash-stat-steps-delta">+12% from yesterday</div>
+          </article>
+
+          <article class="dash-stat-card">
+            <div class="dash-stat-top">
+              <span class="dash-stat-ico cyan" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              </span>
+              Active Minutes
+            </div>
+            <div class="dash-stat-val" id="dash-stat-mins">48 min <span class="denom">/ 60 min</span></div>
+            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill cyan" id="dash-stat-mins-bar" style="width:80%;"></div></div>
+            <div class="dash-stat-delta muted" id="dash-stat-mins-delta">12 min left today</div>
+          </article>
+
+          <article class="dash-stat-card">
+            <div class="dash-stat-top">
+              <span class="dash-stat-ico amber" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="17.5" r="3.2"/><circle cx="17.5" cy="17.5" r="3.2"/><path d="M6.5 17.5L10 9h4l3.5 8.5M10 9h5l-2 4.5H9"/></svg>
+              </span>
+              Family Challenge
+            </div>
+            <div class="dash-stat-val" style="font-size:1.02rem;" id="dash-stat-challenge">Sunset Bike Ride</div>
+            <div class="dash-stat-bar-track"><div class="dash-stat-bar-fill orange" id="dash-stat-challenge-bar" style="width:85%;"></div></div>
+            <div class="dash-stat-delta" style="color:#FDBA74;" id="dash-stat-challenge-pct">85% completed</div>
+          </article>
+
+          <article class="dash-stat-card">
+            <div class="dash-stat-top">
+              <span class="dash-stat-ico green" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+              </span>
+              Points Earned
+            </div>
+            <div class="dash-stat-val" id="dash-stat-points">1,450 <span class="denom">pts</span></div>
+            <div class="dash-stat-delta" id="dash-stat-points-delta">+300 pts streak bonus</div>
+          </article>
+        </div>
+
+        <!-- 4. Today's Activity Feed -->
+        <div class="dash-section-head">
+          <h2 class="dash-section-title">Today's Activity Feed</h2>
+          <button type="button" class="dash-section-link" data-action="open-workout-history">History ›</button>
+        </div>
+        <div class="dash-feed-list" id="dash-feed-list"></div>
+        <p class="dash-feed-footnote">Your logged workouts &amp; cardio sync automatically • Crew step totals include preview data.</p>
+      </section>
+
+      <!-- ======================================================================
            TAB 1: TODAY — STRENGTH WORKOUT OR CARDIO LOGGER
            ====================================================================== -->
-      <section id="tab-circuit" class="tab-panel active" role="tabpanel" aria-labelledby="nav-tab-circuit">
+      <section id="tab-circuit" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab-circuit">
         <!-- Date Navigation, 7-Day Workout Strip, Strength/Cardio Mode Switcher -->
         <div class="card today-date-card" id="today-date-card">
           <div class="date-nav-row">
@@ -2725,27 +3841,122 @@
     </main>
     </div>
 
-    <!-- ======================================================================
-         NAVIGATION (MOBILE BOTTOM BAR / DESKTOP TOP BAR)
-         ====================================================================== -->
-    <nav class="app-nav" role="tablist" aria-label="Main Navigation">
-      <button class="nav-tab active" role="tab" id="nav-tab-circuit" aria-selected="true" aria-controls="tab-circuit" data-action="switch-tab" data-tab="tab-circuit">
-        <span class="nav-icon" aria-hidden="true">🏋️</span>
-        <span>Today</span>
-      </button>
-      <button class="nav-tab" role="tab" id="nav-tab-meals" aria-selected="false" aria-controls="tab-meals" data-action="switch-tab" data-tab="tab-meals">
-        <span class="nav-icon" aria-hidden="true">🥗</span>
-        <span>Meals</span>
-      </button>
-      <button class="nav-tab" role="tab" id="nav-tab-roadmap" aria-selected="false" aria-controls="tab-roadmap" data-action="switch-tab" data-tab="tab-roadmap">
-        <span class="nav-icon" aria-hidden="true">📈</span>
-        <span>Progress</span>
-      </button>
+    <!-- 5. Floating Action Button (Dashboard only) -->
+    <button type="button" class="dash-fab" id="dash-fab-btn" data-action="open-modal" data-modal="dash-quicklog-modal" aria-haspopup="dialog" aria-label="Quick Log activity">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Quick Log</span>
+    </button>
+
+    <!-- 6. Bottom Navigation Bar (#0D1117 blurred, 5 tabs) -->
+    <nav class="app-nav dash-nav" role="tablist" aria-label="Main Navigation">
+      <div class="nav-inner">
+        <button class="nav-tab active" role="tab" id="nav-tab-dashboard" aria-selected="true" aria-controls="tab-dashboard" data-action="switch-tab" data-tab="tab-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-tab" role="button" id="nav-tab-family" aria-haspopup="dialog" data-action="open-modal" data-modal="profile-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Family</span>
+        </button>
+        <button class="nav-tab" role="tab" id="nav-tab-circuit" aria-selected="false" aria-controls="tab-circuit" data-action="switch-tab" data-tab="tab-circuit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
+          </svg>
+          <span>Workouts</span>
+        </button>
+        <button class="nav-tab" role="tab" id="nav-tab-roadmap" aria-selected="false" aria-controls="tab-roadmap" data-action="switch-tab" data-tab="tab-roadmap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"/><path d="M8.2 12.9L7 22l5-3 5 3-1.2-9.1"/>
+          </svg>
+          <span>Badges</span>
+        </button>
+        <button class="nav-tab" role="button" id="nav-tab-settings" aria-haspopup="dialog" data-action="open-modal" data-modal="dash-settings-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <!-- Live Status Toast (non-blocking announcements for timer, backup, copy, save warnings) -->
   <div id="app-live-toast" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ========================================================================
+       DASHBOARD QUICK LOG SHEET
+       ======================================================================== -->
+  <div class="modal-backdrop" id="dash-quicklog-modal" role="dialog" aria-modal="true" aria-labelledby="dash-quicklog-title">
+    <div class="modal-sheet" style="background:#0D1117; border-color:#2A323D;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="dash-quicklog-title" style="color:#F0F6FC;">+ Quick Log</h2>
+        <button class="close-btn" data-action="close-modal" data-modal="dash-quicklog-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="dash-sheet-list">
+        <button type="button" class="dash-sheet-btn" data-action="dash-go-mode" data-mode="strength">
+          <span class="dash-sheet-btn-left"><span>🏋️</span><span>Log Strength Workout<small>Open today's sets, reps &amp; interval timer</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+        <button type="button" class="dash-sheet-btn" data-action="dash-go-mode" data-mode="cardio">
+          <span class="dash-sheet-btn-left"><span>🚶</span><span>Log Cardio / Walk<small>Record walk, bike ride, run, or pickleball</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+        <button type="button" class="dash-sheet-btn" data-action="dash-sheet-nav" data-tab="tab-meals">
+          <span class="dash-sheet-btn-left"><span>🥗</span><span>Meal Plan &amp; Groceries<small>Open hand-portion meal cycler</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+        <button type="button" class="dash-sheet-btn" data-action="dash-sheet-history">
+          <span class="dash-sheet-btn-left"><span>🕘</span><span>Workout History<small>View or review completed sessions</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DASHBOARD SETTINGS & APP SHORTCUTS SHEET
+       ======================================================================== -->
+  <div class="modal-backdrop" id="dash-settings-modal" role="dialog" aria-modal="true" aria-labelledby="dash-settings-title">
+    <div class="modal-sheet" style="background:#0D1117; border-color:#2A323D;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="dash-settings-title" style="color:#F0F6FC;">Settings &amp; More</h2>
+        <button class="close-btn" data-action="close-modal" data-modal="dash-settings-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="dash-sheet-list">
+        <button type="button" class="dash-sheet-btn" data-action="dash-sheet-nav" data-tab="tab-meals">
+          <span class="dash-sheet-btn-left"><span>🥗</span><span>Meals &amp; Grocery List<small>Hand-portion meal cycler &amp; swaps</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+        <button type="button" class="dash-sheet-btn" data-action="dash-sheet-modal" data-target="profile-modal">
+          <span class="dash-sheet-btn-left"><span>👤</span><span>Profile, Age &amp; Login<small>Family profiles &amp; Google/Supabase sync</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+        <button type="button" class="dash-sheet-btn" data-action="dash-sheet-modal" data-target="theme-modal">
+          <span class="dash-sheet-btn-left"><span>🎨</span><span>App Theme<small>Switch colors for Workouts, Meals &amp; Badges</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+        <button type="button" class="dash-sheet-btn" data-action="dash-sheet-modal" data-target="sound-modal">
+          <span class="dash-sheet-btn-left"><span>🎛️</span><span>Sound Studio<small>Choose chimes, volume &amp; sound events</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+        <button type="button" class="dash-sheet-btn" data-action="dash-toggle-mute">
+          <span class="dash-sheet-btn-left"><span id="dash-settings-mute-icon">🔊</span><span>Sound Effects<small id="dash-settings-mute-label">On — tap to mute</small></span></span>
+          <span style="color:#22D3EE; font-size:0.78rem;" id="dash-settings-mute-pill">ON</span>
+        </button>
+        <button type="button" class="dash-sheet-btn" data-action="dash-sheet-modal" data-target="data-modal">
+          <span class="dash-sheet-btn-left"><span>💾</span><span>Data &amp; Backups<small>Export, import, exercise logs &amp; resets</small></span></span>
+          <span style="color:#6E7681;">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================================================
        MODAL 1: THEME SWITCHER (6 THEMES)
@@ -6050,11 +7261,253 @@
         document.querySelectorAll('.nav-tab').forEach(t => {
           const active = t.getAttribute('data-tab') === target;
           t.classList.toggle('active', active);
-          t.setAttribute('aria-selected', String(active));
+          if (t.getAttribute('role') === 'tab') {
+            t.setAttribute('aria-selected', String(active));
+          }
         });
+        const shell = document.getElementById('app-shell');
+        const isDash = target === 'tab-dashboard';
+        if (shell) shell.classList.toggle('on-dashboard', isDash);
+        if (document.body) document.body.classList.toggle('dash-active-bg', isDash);
+        const notifPop = document.getElementById('dash-notif-popover');
+        const notifBtn = document.getElementById('dash-notif-btn');
+        if (!isDash && notifPop) {
+          notifPop.classList.remove('open');
+          if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+        }
         const scroller = document.getElementById('app-scroll');
         if (scroller && scroller.scrollTop > 0) scroller.scrollTop = 0;
         if (window.scrollY > 0) window.scrollTo(0, 0);
+      }
+
+      // Pure read-only Dashboard view model (does not mutate backend state)
+      const DASHBOARD_CREW_DEFAULTS = {
+        crewName: 'COLEMAN CREW',
+        weeklySteps: 74200,
+        weeklyStepsGoal: 78000,
+        weeklyActiveHrs: 28.4,
+        weeklyActiveHrsGoal: 32,
+        challengeTitle: 'Sunset Bike Ride',
+        challengePct: 85,
+        dailySteps: 11420,
+        dailyStepsGoal: 12000,
+        dailyStepsDelta: '+12% from yesterday',
+        dailyActiveMin: 48,
+        dailyActiveGoal: 60,
+        pointsEarned: 1450,
+        streakBonus: 300,
+        teamStreakDays: 9,
+        members: [
+          { name: 'Dad', init: 'D', bg: 'linear-gradient(135deg,#1f3b2c,#14532d)', ring: 'active-lime', done: true },
+          { name: 'Mom', init: 'M', bg: 'linear-gradient(135deg,#164e63,#0e7490)', ring: 'active-cyan', done: true },
+          { name: 'Olivia', init: 'O', bg: 'linear-gradient(135deg,#78350f,#b45309)', ring: 'active-amber', done: true },
+          { name: 'Michael', init: 'Mi', bg: 'linear-gradient(135deg,#1e3a5f,#0f4c5c)', ring: 'active-lime', done: true }
+        ],
+        feed: [
+          { name: 'Michael', init: 'Mi', bg: 'linear-gradient(135deg,#1e3a5f,#0f4c5c)', summary: '45 min Jazz Band / Walking', pts: 450, time: 'Today' },
+          { name: 'Olivia', init: 'O', bg: 'linear-gradient(135deg,#78350f,#b45309)', summary: '35 min Sunset Bike Warmup', pts: 380, time: 'Today' },
+          { name: 'Mom', init: 'M', bg: 'linear-gradient(135deg,#164e63,#0e7490)', summary: '3.1 mi Brisk Neighborhood Walk', pts: 340, time: 'Today' },
+          { name: 'Dad', init: 'D', bg: 'linear-gradient(135deg,#1f3b2c,#14532d)', summary: 'Strength Session — Crisp Form', pts: 280, time: 'Today' }
+        ]
+      };
+
+      function renderDashboardView() {
+        const d = DASHBOARD_CREW_DEFAULTS;
+        const todayISO = getTodayLocalISO();
+        const history = Array.isArray(state.workoutHistory) ? state.workoutHistory : [];
+        const todayLogs = history.filter(w => w.date === todayISO);
+        const prog = computeWeeklyProgress(history, state.goals && state.goals.weeklyWorkouts ? state.goals.weeklyWorkouts : 3);
+
+        // Estimate extra steps / active minutes / points from user's real logs today
+        let bonusMin = 0;
+        let bonusSteps = 0;
+        let bonusPts = 0;
+        const liveFeed = [];
+        const userLabel = (state.displayName || '').trim() || 'You';
+        todayLogs.forEach(w => {
+          if (w.kind === 'cardio') {
+            const dist = Number(w.distance) || 0;
+            const miles = w.unit === 'km' ? dist * 0.621371 : dist;
+            const dur = Number(w.durationMin) || Math.round(miles * 16);
+            bonusMin += dur;
+            bonusSteps += Math.round(miles * 2000);
+            const pts = Math.max(120, Math.round(dur * 8 + miles * 60));
+            bonusPts += pts;
+            const detail = [dist > 0 ? `${dist} ${w.unit || 'mi'}` : '', dur > 0 ? `${dur} min` : ''].filter(Boolean).join(' • ');
+            liveFeed.push({
+              name: userLabel,
+              init: userLabel.slice(0, 2).toUpperCase(),
+              bg: 'linear-gradient(135deg,#365314,#115e59)',
+              summary: `${w.activity || 'Cardio'}${detail ? ' — ' + detail : ''}`,
+              pts,
+              time: 'Logged',
+              isLive: true
+            });
+          } else {
+            const setsDone = Number(w.setsCompleted) || 0;
+            const dur = Math.max(20, setsDone * 2);
+            const pts = Math.max(200, setsDone * 18);
+            bonusMin += dur;
+            bonusPts += pts;
+            const focusName = FOCUS_SHORT_LABELS[w.focus] || 'Strength';
+            liveFeed.push({
+              name: userLabel,
+              init: userLabel.slice(0, 2).toUpperCase(),
+              bg: 'linear-gradient(135deg,#14532d,#0f766e)',
+              summary: `${focusName} Workout (${setsDone}/${w.setsTotal || setsDone} sets)`,
+              pts,
+              time: 'Logged',
+              isLive: true
+            });
+          }
+        });
+
+        const totalDailySteps = d.dailySteps + bonusSteps;
+        const totalDailyMins = d.dailyActiveMin + bonusMin;
+        const totalWeeklySteps = d.weeklySteps + bonusSteps;
+        const totalWeeklyHrs = Number((d.weeklyActiveHrs + bonusMin / 60).toFixed(1));
+        const stepsLeft = Math.max(0, d.weeklyStepsGoal - totalWeeklySteps);
+        const totalPts = d.pointsEarned + bonusPts;
+
+        const stepsPct = Math.min(100, Math.round((totalWeeklySteps / d.weeklyStepsGoal) * 100));
+        const minsPct = Math.min(100, Math.round((totalWeeklyHrs / d.weeklyActiveHrsGoal) * 100));
+        const chalPct = Math.min(100, d.challengePct);
+        const overallPct = Math.round((stepsPct + minsPct + chalPct) / 3);
+        const streakDays = Math.max(d.teamStreakDays, (prog.streak || 0) * 7);
+
+        // Greeting
+        const rawName = (state.displayName || '').trim();
+        const greetEl = document.getElementById('dash-greeting');
+        if (greetEl) {
+          const crewTitle = rawName && /crew|family/i.test(rawName)
+            ? rawName.toUpperCase()
+            : d.crewName;
+          greetEl.textContent = `HELLO, ${crewTitle}! 👋`;
+        }
+        const subEl = document.getElementById('dash-subgreeting');
+        if (subEl) {
+          subEl.innerHTML = `Overall progress: <strong>${overallPct}%</strong> of weekly target achieved!`;
+        }
+
+        // Concentric SVG Rings
+        const setRing = (id, circ, pct) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('stroke-dashoffset', String((circ * (1 - Math.max(0, Math.min(100, pct)) / 100)).toFixed(2)));
+        };
+        setRing('dash-ring-steps', 358.14, stepsPct);
+        setRing('dash-ring-mins', 270.18, minsPct);
+        setRing('dash-ring-chal', 182.21, chalPct);
+
+        const pctEl = document.getElementById('dash-rings-pct');
+        if (pctEl) pctEl.textContent = `${overallPct}%`;
+        const legSteps = document.getElementById('dash-leg-steps');
+        const legMins = document.getElementById('dash-leg-mins');
+        const legChal = document.getElementById('dash-leg-chal');
+        if (legSteps) legSteps.textContent = `${stepsPct}%`;
+        if (legMins) legMins.textContent = `${minsPct}%`;
+        if (legChal) legChal.textContent = `${chalPct}%`;
+
+        const heroSum = document.getElementById('dash-hero-summary');
+        if (heroSum) {
+          heroSum.textContent = `${totalWeeklyHrs} / ${d.weeklyActiveHrsGoal} hrs active • ${totalWeeklySteps.toLocaleString()} steps total`;
+        }
+
+        // Encouragement banner
+        const encEl = document.getElementById('dash-encourage-text');
+        if (encEl) {
+          if (stepsLeft === 0) {
+            encEl.innerHTML = `<strong>Team streak: ${streakDays} days!</strong> You crushed this week's family step goal! Keep the momentum rolling.`;
+          } else {
+            encEl.innerHTML = `<strong>Team streak: ${streakDays} days!</strong> You're just ${stepsLeft.toLocaleString()} steps away from hitting this week's family goal. Let's finish strong together!`;
+          }
+        }
+
+        // Crew avatars row
+        const crewEl = document.getElementById('dash-crew-avatars');
+        if (crewEl) {
+          crewEl.innerHTML = d.members.map(m => `
+            <div class="dash-member-chip">
+              <div class="dash-avatar-ring ${m.done ? m.ring : 'pending'}">
+                <div class="dash-avatar-inner" style="background:${m.bg};">${escHtml(m.init)}</div>
+              </div>
+              <span class="dash-member-name">${escHtml(m.name)}</span>
+            </div>`).join('');
+        }
+        const doneLbl = document.getElementById('dash-workout-done-label');
+        if (doneLbl) {
+          doneLbl.textContent = todayLogs.length > 0 ? 'Workout done' : 'Workout done';
+        }
+
+        // 2x2 Stats Grid
+        const statSteps = document.getElementById('dash-stat-steps');
+        const statStepsBar = document.getElementById('dash-stat-steps-bar');
+        const statStepsDelta = document.getElementById('dash-stat-steps-delta');
+        if (statSteps) statSteps.innerHTML = `${totalDailySteps.toLocaleString()} <span class="denom">/ ${d.dailyStepsGoal.toLocaleString()}</span>`;
+        if (statStepsBar) statStepsBar.style.width = `${Math.min(100, Math.round((totalDailySteps / d.dailyStepsGoal) * 100))}%`;
+        if (statStepsDelta) statStepsDelta.textContent = d.dailyStepsDelta;
+
+        const statMins = document.getElementById('dash-stat-mins');
+        const statMinsBar = document.getElementById('dash-stat-mins-bar');
+        const statMinsDelta = document.getElementById('dash-stat-mins-delta');
+        if (statMins) statMins.innerHTML = `${totalDailyMins} min <span class="denom">/ ${d.dailyActiveGoal} min</span>`;
+        if (statMinsBar) statMinsBar.style.width = `${Math.min(100, Math.round((totalDailyMins / d.dailyActiveGoal) * 100))}%`;
+        if (statMinsDelta) {
+          const left = Math.max(0, d.dailyActiveGoal - totalDailyMins);
+          statMinsDelta.textContent = left === 0 ? 'Daily goal hit!' : `${left} min left today`;
+          statMinsDelta.className = left === 0 ? 'dash-stat-delta' : 'dash-stat-delta muted';
+        }
+
+        const statChal = document.getElementById('dash-stat-challenge');
+        const statChalBar = document.getElementById('dash-stat-challenge-bar');
+        const statChalPct = document.getElementById('dash-stat-challenge-pct');
+        if (statChal) statChal.textContent = d.challengeTitle;
+        if (statChalBar) statChalBar.style.width = `${chalPct}%`;
+        if (statChalPct) statChalPct.textContent = `${chalPct}% completed`;
+
+        const statPts = document.getElementById('dash-stat-points');
+        const statPtsDelta = document.getElementById('dash-stat-points-delta');
+        if (statPts) statPts.innerHTML = `${totalPts.toLocaleString()} <span class="denom">pts</span>`;
+        if (statPtsDelta) statPtsDelta.textContent = `+${d.streakBonus} pts streak bonus`;
+
+        // Activity Feed (prepend real today logs ahead of crew feed)
+        const feedItems = liveFeed.concat(d.feed);
+        const feedEl = document.getElementById('dash-feed-list');
+        if (feedEl) {
+          feedEl.innerHTML = feedItems.map(item => `
+            <button type="button" class="dash-feed-row" data-action="${item.isLive ? 'open-workout-history' : 'switch-tab'}" ${item.isLive ? '' : 'data-tab="tab-circuit"'}>
+              <span class="dash-feed-avatar" style="background:${item.bg};">${escHtml(item.init)}</span>
+              <span class="dash-feed-body">
+                <span class="dash-feed-title" style="display:block;">${escHtml(item.name)}<span class="dot">•</span>${escHtml(item.summary)}</span>
+                <span class="dash-feed-pts" style="display:block;">+${item.pts} pts<span class="dash-feed-meta">${escHtml(item.time)}</span></span>
+              </span>
+              <span class="dash-feed-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </span>
+            </button>`).join('');
+        }
+
+        // Notifications popover items
+        const notifList = document.getElementById('dash-notif-list');
+        if (notifList) {
+          const alerts = [
+            { icon: '🔥', title: `${streakDays}-day team streak active!`, sub: stepsLeft > 0 ? `${stepsLeft.toLocaleString()} steps left to hit this week's family goal.` : 'Weekly step goal completed!' },
+            { icon: '🚴', title: `Family Challenge: ${d.challengeTitle} (${chalPct}%)`, sub: 'Tap Workouts to log a walk, ride, or strength session.' },
+            { icon: '✅', title: `${prog.thisWeekCount} / ${prog.target} personal workouts saved this week`, sub: todayLogs.length > 0 ? `Great job logging ${todayLogs.length} session(s) today.` : 'Ready to log today with + Quick Log.' }
+          ];
+          notifList.innerHTML = alerts.map(a => `
+            <div class="dash-notif-item">
+              <span style="font-size:1rem; line-height:1.2;">${a.icon}</span>
+              <span><strong>${escHtml(a.title)}</strong><small>${escHtml(a.sub)}</small></span>
+            </div>`).join('');
+        }
+
+        // Sync mute status inside Settings sheet
+        const muteIcon = document.getElementById('dash-settings-mute-icon');
+        const muteLbl = document.getElementById('dash-settings-mute-label');
+        const mutePill = document.getElementById('dash-settings-mute-pill');
+        if (muteIcon) muteIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+        if (muteLbl) muteLbl.textContent = state.soundEnabled ? 'On — tap to mute' : 'Muted — tap to turn on';
+        if (mutePill) mutePill.textContent = state.soundEnabled ? 'ON' : 'OFF';
       }
 
       function upsertWaistEntry(date, rawVal, tag) {
@@ -7779,6 +9232,87 @@
         const action = btn.getAttribute('data-action');
 
         switch (action) {
+          case 'toggle-dash-notif': {
+            const pop = document.getElementById('dash-notif-popover');
+            const dot = document.getElementById('dash-notif-dot');
+            if (pop) {
+              const open = pop.classList.toggle('open');
+              btn.setAttribute('aria-expanded', String(open));
+              if (open && dot) dot.classList.add('read');
+            }
+            playSFX('shuffle');
+            break;
+          }
+
+          case 'close-dash-notif': {
+            const pop = document.getElementById('dash-notif-popover');
+            const nBtn = document.getElementById('dash-notif-btn');
+            if (pop) pop.classList.remove('open');
+            if (nBtn) nBtn.setAttribute('aria-expanded', 'false');
+            break;
+          }
+
+          case 'dash-go-mode': {
+            const mode = btn.getAttribute('data-mode');
+            closeModal('dash-quicklog-modal');
+            if (VALID_TODAY_MODE.has(mode)) {
+              state.todayMode = mode;
+              saveState();
+              renderCircuitTab();
+            }
+            switchTab('tab-circuit');
+            playSFX('shuffle');
+            break;
+          }
+
+          case 'dash-sheet-nav': {
+            const tab = btn.getAttribute('data-tab');
+            closeModal('dash-quicklog-modal');
+            closeModal('dash-settings-modal');
+            if (tab) switchTab(tab);
+            playSFX('shuffle');
+            break;
+          }
+
+          case 'dash-sheet-history': {
+            closeModal('dash-quicklog-modal');
+            activeWorkoutDetail = null;
+            renderWorkoutHistoryModal();
+            openModal('workout-history-modal');
+            playSFX('shuffle');
+            break;
+          }
+
+          case 'dash-sheet-modal': {
+            const targetId = btn.getAttribute('data-target');
+            closeModal('dash-settings-modal');
+            if (targetId === 'sound-modal') renderSoundStudio();
+            if (targetId === 'data-modal') renderDataModalSummary();
+            if (targetId === 'profile-modal') {
+              renderProfileUI();
+              setAuthMsg('', true);
+              initGoogleSignIn(0, false);
+            }
+            if (targetId) openModal(targetId);
+            playSFX('shuffle');
+            break;
+          }
+
+          case 'dash-toggle-mute': {
+            state.soundEnabled = !state.soundEnabled;
+            saveState();
+            if (state.soundEnabled) {
+              unlockAudio(true);
+              if (timerInterval) startAudioKeepAlive();
+              playSFX('check');
+            } else {
+              stopAudioKeepAlive();
+            }
+            updateAudioStatusUI();
+            renderDashboardView();
+            break;
+          }
+
           case 'switch-tab':
             playSFX('shuffle');
             switchTab(btn.getAttribute('data-tab'));
@@ -8990,6 +10524,7 @@
         renderRoadmapTab();
         renderSoundStudio();
         renderDataModalSummary();
+        renderDashboardView();
         updateTimerUI();
       }
 
@@ -9006,6 +10541,7 @@
       }, { passive: false });
 
       window.addEventListener('DOMContentLoaded', () => {
+        if (document.body) document.body.classList.add('dash-active-bg');
         renderAll();
         if (sb) {
           let initialHandled = false;
